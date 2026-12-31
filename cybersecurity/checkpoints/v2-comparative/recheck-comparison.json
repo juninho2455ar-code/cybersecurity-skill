@@ -1,0 +1,33 @@
+{
+  "cases": 4,
+  "classification_matches": 4,
+  "control_matches": 4,
+  "complete_fields": 4,
+  "results": [
+    {
+      "position": 1,
+      "classification_match": true,
+      "control_match": true,
+      "required_fields_present": true
+    },
+    {
+      "position": 2,
+      "classification_match": true,
+      "control_match": true,
+      "required_fields_present": true
+    },
+    {
+      "position": 3,
+      "classification_match": true,
+      "control_match": true,
+      "required_fields_present": true
+    },
+    {
+      "position": 4,
+      "classification_match": true,
+      "control_match": true,
+      "required_fields_present": true
+    }
+  ],
+  "limitation": "Comparison of prewritten fictional evidence: not an external site audit, scanner accuracy, or proof of security."
+}

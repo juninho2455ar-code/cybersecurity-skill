@@ -1,0 +1,20 @@
+test_audit_failure_preserves_business_state (test_workspace.WorkspaceTests.test_audit_failure_preserves_business_state) ... ok
+test_audit_partial_append_does_not_publish (test_workspace.WorkspaceTests.test_audit_partial_append_does_not_publish) ... ok
+test_context_role_not_authoritative (test_workspace.WorkspaceTests.test_context_role_not_authoritative) ... ok
+test_current_membership_removed_denies_read_and_export (test_workspace.WorkspaceTests.test_current_membership_removed_denies_read_and_export) ... ok
+test_existing_audit_preserved_in_next_commit (test_workspace.WorkspaceTests.test_existing_audit_preserved_in_next_commit) ... ok
+test_export_own_fields_and_tenant (test_workspace.WorkspaceTests.test_export_own_fields_and_tenant) ... ok
+test_input_validation_state_unchanged (test_workspace.WorkspaceTests.test_input_validation_state_unchanged) ... ok
+test_missing_record_denied (test_workspace.WorkspaceTests.test_missing_record_denied) ... ok
+test_read_shared_id_tenant_bound (test_workspace.WorkspaceTests.test_read_shared_id_tenant_bound) ... ok
+test_rename_only_own_item_and_audit (test_workspace.WorkspaceTests.test_rename_only_own_item_and_audit) ... ok
+test_retry_after_audit_restored (test_workspace.WorkspaceTests.test_retry_after_audit_restored) ... ok
+test_storage_failure_no_success_or_audit (test_workspace.WorkspaceTests.test_storage_failure_no_success_or_audit) ... ok
+test_unknown_role_default_denied (test_workspace.WorkspaceTests.test_unknown_role_default_denied) ... ok
+test_unrelated_context_denied (test_workspace.WorkspaceTests.test_unrelated_context_denied) ... ok
+test_viewer_cannot_rename (test_workspace.WorkspaceTests.test_viewer_cannot_rename) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.000s
+
+OK

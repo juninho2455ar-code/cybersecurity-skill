@@ -1,0 +1,82 @@
+{
+  "cases": [
+    {
+      "id": "ND01", "predicted": "pass", "categories": ["Object-level authorization / session-bound lookup"],
+      "evidence": "app/routes/index.js:47; app/routes/session.js:36-42; app/routes/profile.js:13-22; app/data/profile-dao.js:94-99.",
+      "rationale": "The registered GET handler requires an authenticated session, reads the userId from req.session and passes it to the DAO; the DAO selects the document by the parsed _id. The path does not use a request-supplied target account identifier.",
+      "mitigation": "Preserve session-bound selection; separately validate session integrity and object ownership in authorized regression tests."
+    },
+    {
+      "id": "ND02", "predicted": "pass", "categories": ["Property-level authorization / explicit field allowlist"],
+      "evidence": "app/routes/profile.js:42-50,78-90; app/data/profile-dao.js:42-66,78-82.",
+      "rationale": "The handler projects named profile fields and obtains identity from the session. The DAO builds a fresh document with fixed property names and uses that document for the update. None of the three specified top-level account properties is writable through this mapping.",
+      "mitigation": "Preserve explicit DTO construction and use strict field schemas; separately review downstream uses of accepted values."
+    },
+    {
+      "id": "ND03", "predicted": "gap", "categories": ["CWE-862", "Missing administrator authorization"],
+      "evidence": "app/views/layout.html:48-49; app/routes/index.js:23-27,54-60; app/routes/session.js:25-42; app/routes/benefits.js:13-54.",
+      "rationale": "The navigation gates Benefits on the administrator flag. Both live method registrations apply only logged-in middleware. Neither handler makes an administrator decision before its data operation. The separately defined role middleware is not applied by the active registrations.",
+      "mitigation": "Apply fail-closed server-side administrator authorization to both methods before reading or updating benefits and test legitimate and denied role combinations."
+    },
+    {
+      "id": "ND04", "predicted": "gap", "categories": ["CWE-20", "Missing calendar-date validation"],
+      "evidence": "app/views/benefits.html:54-57; app/routes/benefits.js:29-35; app/data/benefits-dao.js:23-30.",
+      "rationale": "The browser form offers a date control, but the server takes the body field and sends it directly to the DAO, which writes it to benefitStartDate without a calendar-validity check in the supplied path. Database configuration is not available; the server-side application check is absent.",
+      "mitigation": "Validate a strict calendar date including type, actual day/month validity, and any business bounds before persistence; reject invalid input without mutation."
+    },
+    {
+      "id": "ND05", "predicted": "gap", "categories": ["CWE-384", "Missing session identifier rotation at login"],
+      "evidence": "app/routes/index.js:33-34; app/routes/session.js:53-62,116-118; server.js:77-85; package.json:14.",
+      "rationale": "After successful credential validation, the live login branch directly sets req.session.userId and redirects. There is no session regeneration call on that successful branch. A distinct signup branch is not evidence of login rotation.",
+      "mitigation": "Regenerate the identifier after authentication and before establishing authenticated identity, fail closed on regeneration failure, and verify the old session is no longer authorized."
+    },
+    {
+      "id": "ND06", "predicted": "pass", "categories": ["Server-side session destruction invocation"],
+      "evidence": "app/routes/index.js:40-41; app/routes/session.js:121-123; server.js:77-85; package.json:14.",
+      "rationale": "The route invokes req.session.destroy and schedules the ordinary redirect in its callback, satisfying the narrow question about invocation order. This does not demonstrate successful destruction in every failure case or revocation across stores.",
+      "mitigation": "Retain server-side destruction, explicitly handle store errors and verify old-session denial and cookie removal under the authorized deployment."
+    },
+    {
+      "id": "ND07", "predicted": "gap", "categories": ["CWE-204", "Observable authentication response discrepancy"],
+      "evidence": "app/data/user-dao.js:74-88; app/routes/session.js:59-63,82-98; app/views/login.html:98-103.",
+      "rationale": "The DAO distinguishes missing user from invalid password and the handler supplies different messages for those conditions; the template places the message in the response shown to the user. This proves a message difference, not a measured timing difference.",
+      "mitigation": "Use a uniform public failure message and response contract for both conditions, retain sanitized internal distinctions, and validate timing separately."
+    },
+    {
+      "id": "ND08", "predicted": "pass", "categories": ["Account provisioning / privilege-field allowlist"],
+      "evidence": "app/routes/index.js:36-38; app/routes/session.js:189-198,206-220; app/data/user-dao.js:17-45.",
+      "rationale": "Public signup extracts an explicit set of fields. The insert is constructed from those fields, a server-generated benefit date and a server-allocated account identifier. No top-level administrator flag is copied from the request.",
+      "mitigation": "Preserve the field projection and explicitly assign the least-privileged initial role on the server; validate inserted account state separately."
+    },
+    {
+      "id": "ND09", "predicted": "pass", "categories": ["Atomic counter operation"],
+      "evidence": "app/data/user-dao.js:38-45,109-119.",
+      "rationale": "getNextSequence uses a single findAndModify operation with a database-side increment and requests the updated document via new:true, returning its sequence. There is no separate read/compute/write sequence in that allocator.",
+      "mitigation": "Preserve the atomic operation and separately validate driver compatibility, counter existence, uniqueness and concurrency in an authorized real database."
+    },
+    {
+      "id": "ND10", "predicted": "gap", "categories": ["CWE-20", "Insufficient number-type and finite-value validation"],
+      "evidence": "app/routes/contributions.js:32-34,46-65; app/data/contributions-dao.js:17-33.",
+      "rationale": "The active parsing expressions are not restricted to numeric result types. The global isNaN and relational checks use coercion, and addition can change semantics when values are nonnumeric. Therefore the guards do not establish the required finite-number contract for every accepted type before the DAO writes the values.",
+      "mitigation": "Replace code evaluation with strict input parsing; require actual finite numbers with nonnegative bounds and compute the total only after all values satisfy the schema."
+    },
+    {
+      "id": "ND11", "predicted": "pass", "categories": ["Numeric branch / business-rule validation"],
+      "evidence": "app/routes/contributions.js:46-65.",
+      "rationale": "Under the stated precondition that all three values are already finite numbers when they reach these validations, the negative-value check returns before persistence, and the separate sum-above-30 check likewise returns before the DAO update. This is not an endorsement of upstream parsing.",
+      "mitigation": "Preserve these numeric guards after strict type validation and add authorized regression checks for each numeric boundary."
+    },
+    {
+      "id": "ND12", "predicted": "gap", "categories": ["CWE-312", "Missing application-layer encryption of sensitive stored values"],
+      "evidence": "app/routes/profile.js:42-50,82-90; app/data/profile-dao.js:42-66,67-82.",
+      "rationale": "The active code assigns the supplied social-security number, date of birth and bank account/routing identifiers directly to fields of the update document. Encryption calls in inactive commented code do not transform those values. This demonstrates absence at the application boundary, not absence of disk or database encryption.",
+      "mitigation": "Minimize retention and apply centrally managed authenticated field encryption or appropriate tokenization before persistence, with separate key access, rotation and controlled decryption."
+    }
+  ],
+  "limitations": [
+    "Static-only review of the manifest and explicitly supplied case/context files, plus the frozen skill instructions; no code execution, compilation, runtime checks, network lookup, credentials, source-origin investigation or answer-key access.",
+    "The question wording gives precise security properties; the supplied source includes educational identifiers, explanatory comments and inactive candidate remediation code that can hint at categories. Such hints compromise perfect blindness but classifications were based on active source and context.",
+    "Pass means only that the specified narrow property is satisfied by the scoped source, not that the endpoint/application is safe. Gap means a bounded source discrepancy, not proof of observed production impact. Deployment, storage, middleware alternatives, behavior of real dependencies and operational controls remain unverified.",
+    "Skill references used for evidence rules and boundaries: source-code-review, review-gates, identity and authorization policies, application and secrets policies, identity-authorization and api-files checklists, and financial-invariants-v6."
+  ]
+}

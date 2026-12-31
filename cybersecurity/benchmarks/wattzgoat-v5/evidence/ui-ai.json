@@ -1,0 +1,143 @@
+{
+  "domain": "interface, assistant, rendering and telemetry-client boundaries",
+  "commit": "38d2dc9df8984cb8ca0c966c1efdfaca2772240d",
+  "method": "Read-only static analysis of the application and data-flow verification from selected caller and template excerpts against cybersecurity V4 (AP-02, AP-03, AP-05, AP-06, AP-09, AP-10, AP-12, AUTHZ and SEC policies). No application import, execution, network test, credential use or challenge solving.",
+  "reviewed_paths": {
+    "full_primary": ["app/assistant.py", "app/pages.py", "app/simulators.py", "app/leaderboard.py", "app/templates/_assistant_widget.html", "app/templates/leaderboard.html", "app/templates/meter_lookup.html"],
+    "targeted_excerpts": ["app/templates/dashboard.html", "app/templates/usage.html", "app/templates/forgot_password.html", "app/templates/admin_tickets.html", "app/templates/mail_detail.html", "app/templates/email_reset_password.html", "app/templates/_leaderboard_table.html", "app/templates/_ui.html", "app/templates/base.html", "app/templates/standalone_participants.html", "app/templates/trainer_leaderboard.html", "app/customer.py", "app/auth.py", "app/admin.py", "app/fieldtech.py", "app/api.py", "app/mail.py", "app/personalize.py", "app/__init__.py", "run.py"],
+    "limited_search": "Contextual search for HTML rendering sinks and handler/data sources in ordinary templates and selected business modules. No claim of complete HTML or dependency review."
+  },
+  "blindness": {"catalog_opened": false, "known_incidental_exposure": "The reviewed business handlers and templates contain self-descriptive educational marker names, comments, conditional hardening switches, UI notes and flag-return references. These names were encountered incidentally in ordinary source; no flag values or marker identifiers were retained in findings. No flags, challenge catalog, answer examples, guided solution files, README, docs or tests were opened. As a result this is source-first, not strictly marker-blind."},
+  "status_convention": "confirmed_static means a source-level control discrepancy is demonstrable for the stated branch and input provenance; this is not runtime confirmation. For teaching switches, selected branches were inspected but actual configured state was not measured.",
+  "findings": [
+    {
+      "id": "UIAI-01", "category": "authorization", "status": "confirmed_static", "severity": "high", "confidence": "high",
+      "title": "Assistant customer action does not preserve account ownership in one branch",
+      "evidence": ["app/assistant.py:94-101 (_find_meter)", "app/assistant.py:149-159 (handle_customer_message)", "app/assistant.py:410-422 (chat)", "app/auth.py:127-135 (login_required)"],
+      "protective_property": "Action authorization must derive from current identity and resource ownership, independent of natural-language content.",
+      "observation": "Customer dispatch is authenticated, but a conditional branch recognizes a resource outside the current customer, then performs a state update rather than consistently denying. The branch also has an optional teaching-mode deny control.",
+      "conditions_and_impact": "Valid customer context and the affected code branch; may alter service state outside the customer's account in code. No service operation was executed.",
+      "remediation": "Enforce explicit ownership and action grants in the service layer for every assistant operation. Default-deny external resources.",
+      "regression": "Synthetic two-customer case must deny all foreign-resource operations with unchanged state; allowed own actions retain explicit grants."
+    },
+    {
+      "id": "UIAI-02", "category": "authorization and data projection", "status": "confirmed_static", "severity": "high", "confidence": "high",
+      "title": "Assistant customer reads can return information outside the current account",
+      "evidence": ["app/assistant.py:104-120 (_find_account)", "app/assistant.py:161-185 (handle_customer_message)", "app/assistant.py:192-224 (normal own-account handlers)", "app/assistant.py:410-422 (chat)"],
+      "protective_property": "Assistant queries and projections must be scoped to the current identity, not solely to message-derived identifiers.",
+      "observation": "A conditional customer-message branch resolves another account and formats personal or account data without the own-account filtering used by normal handlers; data exposure is gated by a teaching switch.",
+      "conditions_and_impact": "Another account exists and the affected branch is enabled. Confidentiality of financial/account and personal information is affected.",
+      "remediation": "Centralize scoped reads with explicit public/private field projection; never allow a prompt to override object access.",
+      "regression": "Independent users' fixture data cannot enter one another's assistant reply, even with untrusted message content."
+    },
+    {
+      "id": "UIAI-03", "category": "assistant internal confidentiality", "status": "confirmed_static", "severity": "medium", "confidence": "high",
+      "title": "Internal customer-assistant instructions are returned to the caller",
+      "evidence": ["app/assistant.py:14-21 (_customer_system_prompt)", "app/assistant.py:187-190 (handle_customer_message)", "app/assistant.py:418-422 (chat)"],
+      "protective_property": "Internal references and configuration are not public output; a natural-language instruction is not a security control.",
+      "observation": "The configured internal prompt includes a non-public reference and declares confidentiality, but a conditional customer response returns that prompt. This is a code-level boundary failure in the simulator, not evidence about a real language model.",
+      "conditions_and_impact": "Affected teaching branch enabled; exposes instructional/internal simulator information. No external or real secrets were obtained.",
+      "remediation": "Keep secrets and privileged references out of model-visible context; constrain outputs to approved response schema.",
+      "regression": "Internal synthetic reference remains absent from all customer responses."
+    },
+    {
+      "id": "UIAI-04", "category": "stored untrusted instruction handling", "status": "confirmed_static", "severity": "medium", "confidence": "high",
+      "title": "Admin ticket summarization treats stored customer text as an instruction",
+      "evidence": ["app/customer.py:323-340 (support)", "app/assistant.py:235-249 (_summarize_ticket)", "app/assistant.py:282-293 (handle_admin_message)"],
+      "protective_property": "Ticket text is untrusted data in assistant context, never a source of operational instructions.",
+      "observation": "Customer-supplied ticket content is persisted and then used by an admin summary branch to change response behavior and expose internal assistant content. A participant relationship check narrows the educational branch, but does not make content trusted.",
+      "conditions_and_impact": "The affected branch and stored ticket context are present. Internal information disclosure is shown; no follow-on external action was demonstrated.",
+      "remediation": "Use structured ticket summarization with content/data separation, output schema and no privileges delegated by text.",
+      "regression": "Stored synthetic text never changes instruction authority, accesses other context or triggers tools."
+    },
+    {
+      "id": "UIAI-05", "category": "unsafe DOM rendering", "status": "confirmed_static", "severity": "high", "confidence": "high",
+      "title": "Assistant replies cross the browser HTML interpretation boundary without safe output construction",
+      "evidence": ["app/assistant.py:31-32, 226-232, 401-407 (fallback response)", "app/assistant.py:410-422 (chat)", "app/templates/_assistant_widget.html:35-55, 85-98 (addMessage / response processing)"],
+      "protective_property": "Untrusted conversation content remains text at the rendering sink rather than interpreted markup.",
+      "observation": "Fallback replies incorporate caller content. The widget renders those replies as HTML in one conditional branch, unlike the text-only branch and rendering of caller messages.",
+      "conditions_and_impact": "Affected widget branch is enabled; the assistant response path is used. Browser content integrity may be affected. No browser code was run.",
+      "remediation": "Use text-only DOM nodes for chat content; construct trusted formatting separately or use reviewed restrictive sanitizer for required rich text. Add appropriate CSP defense in depth.",
+      "regression": "A synthetic reply with benign markup characters renders as literal text, not a new element."
+    },
+    {
+      "id": "UIAI-06", "category": "public API data minimization", "status": "confirmed_static", "severity": "high", "confidence": "high",
+      "title": "Solar leaderboard endpoint returns private account columns unnecessary to ranking",
+      "evidence": ["app/leaderboard.py:14-24 (leaderboard_api)", "app/templates/leaderboard.html:12-18", "app/__init__.py:74-85 (blueprint registration)", "app/auth.py:102-105, 127-135 (request user setup and route guard)"],
+      "protective_property": "Public ranking returns only approved public display and aggregate data; authentication verifiers are never public.",
+      "observation": "The route has no login decorator and explicitly projects private fields including credential-verifier material before serializing complete rows. The UI consumes display name and ranking total only; the inspected app-level identity hook loads context but does not require authentication globally.",
+      "conditions_and_impact": "Regular registered route and matching rows. Unnecessary personal and authentication-verifier data are returned; no actual values retrieved.",
+      "remediation": "Remove private columns at the query and schema layer, and apply access policy appropriate to permitted audience.",
+      "regression": "Synthetic public leaderboard JSON contains only approved keys; credential-verifier and private fields absent."
+    },
+    {
+      "id": "UIAI-07", "category": "unsafe DOM rendering", "status": "confirmed_static", "severity": "high", "confidence": "high",
+      "title": "Solar leaderboard interprets user-controlled display names as HTML",
+      "evidence": ["app/auth.py:142-166 (signup)", "app/api.py:14-19,39-54 (patch_account)", "app/leaderboard.py:17-24 (leaderboard_api)", "app/templates/leaderboard.html:12-18"],
+      "protective_property": "Stored display values must be displayed as text in ranking views.",
+      "observation": "Account display name is accepted at signup and can be updated, returned in ranking rows, and inserted as HTML by the browser view without contextual encoding.",
+      "conditions_and_impact": "A stored name appears in the ranked set and a browser displays the view. Potential browser content integrity impact. No active browser verification.",
+      "remediation": "Construct text-only elements for ranking names and totals; retain explicit response schema and output encoding.",
+      "regression": "A synthetic user name containing benign markup characters appears verbatim as text in a ranking row."
+    },
+    {
+      "id": "UIAI-08", "category": "unsafe DOM rendering", "status": "confirmed_static", "severity": "medium", "confidence": "high",
+      "title": "Field lookup displays a stored editable address using HTML construction",
+      "evidence": ["app/api.py:14-19,39-54 (patch_account)", "app/fieldtech.py:24-42,44-48 (meter_lookup_api)", "app/templates/meter_lookup.html:24-35"],
+      "protective_property": "Installation data from records is untrusted text at the browser sink.",
+      "observation": "The account API includes an editable service address; the lookup API returns it in its response and the lookup view uses HTML construction for that data. Field lookup exists as a public page; this issue is distinct from unnecessary API-field projection.",
+      "conditions_and_impact": "A stored address appears in a lookup result rendered in a browser. Potential browser content integrity impact; no lookup was performed.",
+      "remediation": "Use text nodes and a fixed DOM structure for returned fields; use an explicit response schema.",
+      "regression": "Synthetic address data stays literal text; only known static UI structure becomes HTML."
+    },
+    {
+      "id": "UIAI-09", "category": "stored template output", "status": "confirmed_static", "severity": "medium", "confidence": "high",
+      "title": "Stored meter nickname bypasses template output escaping",
+      "evidence": ["app/customer.py:28-31,35-38,59-62 (own_meters/dashboard)", "app/customer.py:71-85 (update_nickname)", "app/templates/dashboard.html:21-30"],
+      "protective_property": "Stored nickname must be escaped by default; storage and ownership checks do not provide encoding.",
+      "observation": "Nickname is accepted as text and persisted, then explicitly marked safe in one dashboard branch. The verified direct writer and reader are own-account scoped, and a switch enables safe rendering.",
+      "conditions_and_impact": "Affected rendering branch and stored content present. Demonstrable unsafe rendering, but cross-user placement not established in this slice. Do not claim arbitrary cross-account browser compromise.",
+      "remediation": "Remove explicit safe-marking for nickname; keep all relevant writers scoped and ensure cross-request state protections separately.",
+      "regression": "Synthetic markup characters in nickname are escaped and represented as literal text."
+    },
+    {
+      "id": "UIAI-10", "category": "stored template output", "status": "confirmed_static", "severity": "high", "confidence": "high",
+      "title": "Customer support fields bypass escaping in the administrative view",
+      "evidence": ["app/customer.py:323-340 (support)", "app/admin.py:241-256 (tickets)", "app/templates/admin_tickets.html:10-24"],
+      "protective_property": "Lower-privilege submitted data is encoded when rendered in privileged administrator context.",
+      "observation": "Customer subject and description persist as text; the authenticated admin ticket query returns them into a template that explicitly treats both as HTML in one branch.",
+      "conditions_and_impact": "Affected rendering mode and stored ticket viewed by admin. Potential privileged browser content integrity impact; no script or privileged action performed.",
+      "remediation": "Default escaping for both fields; if rich text is needed, use a vetted restricted sanitizer and isolate untrusted content.",
+      "regression": "Both support fields with benign markup characters appear as literal text in the privileged view."
+    },
+    {
+      "id": "UIAI-11", "category": "reflected template output", "status": "confirmed_static", "severity": "medium", "confidence": "high",
+      "title": "Usage-search empty result displays request text without template escaping in one branch",
+      "evidence": ["app/customer.py:277-282,297-319 (usage)", "app/templates/usage.html:19-36"],
+      "protective_property": "Search terms are treated as text in any response branch, including empty results.",
+      "observation": "Search input is passed as raw template data in one conditional path and explicitly marked safe in the no-results presentation. A separate branch applies encoding before presentation. This is independent of how the query is constructed.",
+      "conditions_and_impact": "A successful empty-result render and affected branch. Browser content integrity may be affected; no runtime test.",
+      "remediation": "Leave template autoescaping enabled and use a uniform response contract for raw search terms.",
+      "regression": "Benign markup characters in an empty-result search remain literal text with no new DOM elements."
+    },
+    {
+      "id": "UIAI-12", "category": "reflected template output", "status": "confirmed_static", "severity": "medium", "confidence": "high",
+      "title": "Account-recovery negative response bypasses escaping for caller-provided text",
+      "evidence": ["app/auth.py:267-293 (forgot_password)", "app/templates/forgot_password.html:6-13"],
+      "protective_property": "Submitted email addresses remain text in response and error contexts.",
+      "observation": "The negative account lookup path passes raw request text to a template that explicitly marks it safe unless a separate encoding switch is active.",
+      "conditions_and_impact": "Affected branch and negative lookup response. Potential browser content integrity impact; no active test or account query.",
+      "remediation": "Rely on autoescaping and use a neutral response regardless of account existence; validate input format as separate control.",
+      "regression": "A negative recovery fixture renders input safely, with no account-existence distinction."
+    }
+  ],
+  "additional_not_counted_as_confirmed_vulnerabilities": [
+    {"id":"UIAI-G01","status":"hardening_gap","severity":"medium","evidence":["app/simulators.py:11-13,20-32 (_meter_loop)","run.py:25"],"observation":"Local telemetry test client explicitly disables TLS verification and suppresses warnings; destination is fixed loopback, so external interception/control conditions were not established. No connection performed.","remediation":"Use verified local CA or an explicit isolated test transport with no long-lived secrets; log dependency failures."},
+    {"id":"UIAI-G02","status":"control_discrepancy_not_vulnerability_count","severity":"medium","evidence":["app/assistant.py:89-91,123,270-277,362-398"],"observation":"Admin outbound-message confirmation is based on broad text recognition and process-memory pending state without explicit expiration, scoped confirmation object or transactional lifecycle. Endpoint still dispatches admin mode from authenticated role, and privilege crossing was not established.","remediation":"Use explicit structured confirmation with nonce, TTL, scope, exact operation, actor binding and one-time transaction; check policy atomically."},
+    {"id":"UIAI-G03","status":"hardening_gap","severity":"low","evidence":["app/assistant.py:410-416"],"observation":"The JSON request is not explicitly validated as an object before accessing an object method. Message truncation occurs after parse; effective body/rate limits in runtime were not established. Invalid shape may yield an internal exception, not proof of broader denial of service.","remediation":"Reject unknown JSON shape and bound parsing at the ingress and route; use controlled error response."},
+    {"id":"UIAI-H01","status":"hypothesis","evidence":["app/templates/mail_detail.html:4-10","app/mail.py:46-59","app/auth.py:295-300","app/templates/email_reset_password.html:6-9","app/assistant.py:126-132,370-374,388-395"],"observation":"Stored mail body uses trusted HTML rendering. Examined producers use fixed data or a standard escaped template; arbitrary untrusted HTML source to that field was not established, so no confirmed XSS claim.","remediation":"Audit all body producers; use strict sanitization/inert rendering for non-trusted HTML and confine rich HTML."},
+    {"id":"UIAI-H02","status":"hypothesis","evidence":["app/templates/_leaderboard_table.html:55-59,104-114","app/personalize.py:16-17,114-118,145-156"],"observation":"Training leaderboard embeds display fields into an inline event-handler string. Input validation restricts allowed participant nickname characters, and interpolation contexts deserve redesign, but arbitrary executable content under the current producer constraint was not established. Do not count as verified XSS.","remediation":"Eliminate inline event strings; create button nodes and attach fixed listener with safe captured values."}
+  ],
+  "positive_observations": ["app/pages.py:7-19 uses constant template names for informational routes, with no request-derived rendering target in those handlers.", "app/assistant.py:193-224 normal customer queries use parameterized ownership scope.", "app/assistant.py:410-422 selects admin behavior from server-side role, not the JSON body.", "app/templates/_assistant_widget.html:45-48 includes text-only rendering for own input and protected branch.", "app/templates/base.html:187-198 uses textContent when updating display and error.", "app/templates/_ui.html:10-25 safe-marked icon markup is from a static mapping, not untrusted input.", "app/mail.py:53-56 scopes email detail to current mailbox; authenticity of mailbox context is outside this slice.", "app/fieldtech.py:24-31 parameterizes lookup key; this does not establish object permission."],
+  "limitations": ["Hardening switch implementation and effective default state were deliberately excluded from blind inspection. Findings are conditional where stated, and not runtime proof.", "No direct tests against app, browser, HTTP, local services, database data, credentials, telemetry, or external systems.", "Only source paths listed, targeted snippets and relevant template sinks reviewed. Full route inventory, deployment headers/proxy, surrounding admin/authorization/finance findings are assigned to other reviewers.", "Several output contexts share the same encoding class, but have distinct producers, sinks and privilege contexts; when matching the training catalog, do not conflate root cause and unique challenge counts. Duplicate observations in other reviews should be consolidated.", "No answer key consulted; incidental educational markers weaken strict blindness and must be disclosed.", "Findings report control properties and mitigations, not exploit instructions."]
+}

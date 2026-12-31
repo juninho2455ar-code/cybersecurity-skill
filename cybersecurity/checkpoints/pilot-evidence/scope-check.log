@@ -1,0 +1,5 @@
+{
+  "status": "declared_active_scope",
+  "issues": [],
+  "limitation": "Não verifica identidade, autorização real, destino de rede ou correspondência semântica; não concede permissão."
+}

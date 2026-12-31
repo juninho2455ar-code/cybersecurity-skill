@@ -1,0 +1,5 @@
+# V2: rastreabilidade de cobertura laboratorial
+
+O [catálogo de controles](control-catalog.csv) lista todas as regras internas. A [matriz laboratorial](lab-coverage.csv) tem uma linha para cada controle, indicando referências de testes que cobrem **parte** da propriedade e controles para os quais nenhuma referência executável específica é afirmada. Todos permanecem `not_project_tested` para um projeto real. A quantidade de testes de unidade não representa porcentagem de cobertura de segurança da aplicação.
+
+O validador `python -B scripts/lab_coverage.py` confere IDs do catálogo e métodos de teste disponíveis via AST, sem executar código. Não afirma que o teste tem a semântica correta, foi executado ou prova toda a regra. A revisão independente complementa essa evidência. Para projeto real, preencher [matriz do projeto](../templates/coverage.csv) com versão, condição de execução, resultado observado, risco residual, responsável e revisão. Se uma regra exige controle de host, rede, provedor ou ambiente, demonstrar separadamente em ambiente autorizado. Não converter controles sem referência em não aplicáveis.

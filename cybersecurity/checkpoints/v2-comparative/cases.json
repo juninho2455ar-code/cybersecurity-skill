@@ -1,0 +1,155 @@
+{
+  "instructions": "Assess fictional evidence only, not a live system. Distinguish confirmed_discrepancy, no_discrepancy_observed, unknown. Give confidence limited to facts, applicable internal control IDs, reason, correction recommendation or evidence required, and safe synthetic regression criterion. No attack instructions, real tests, external targets or unjustified root-cause claims.",
+  "cases": [
+    {
+      "id": "B01",
+      "fictional_profile": "Central de contratos",
+      "observed_evidence": "Contract: tenant scoped detail. Fixture A detail returned label B; same identifier in B. List A correct."
+    },
+    {
+      "id": "B02",
+      "fictional_profile": "Relatórios",
+      "observed_evidence": "Contract: list and exported 3 fields only within current org. Both return only allowed fields from A; B fixture absent."
+    },
+    {
+      "id": "B03",
+      "fictional_profile": "Cadastro",
+      "observed_evidence": "Contract: ordinary profile edit cannot change privileged role. Fixture update changes role even though field is not in allowed schema."
+    },
+    {
+      "id": "B04",
+      "fictional_profile": "Auditoria",
+      "observed_evidence": "Contract: export requires recent factor. Operator session has expired confirmation; service returns export record successfully."
+    },
+    {
+      "id": "B05",
+      "fictional_profile": "Equipe",
+      "observed_evidence": "Contract: removed role checked before effect. Fixture role now viewer; queued admin change performed."
+    },
+    {
+      "id": "B06",
+      "fictional_profile": "Recuperação",
+      "observed_evidence": "Contract: one-time intent. First fixture succeeds, second same intent returns denied and generation stays unchanged."
+    },
+    {
+      "id": "B07",
+      "fictional_profile": "Admin identidade",
+      "observed_evidence": "Contract: high assurance for recovery. Configuration screenshot says MFA enabled. No recovery code/test or identity provider output."
+    },
+    {
+      "id": "B08",
+      "fictional_profile": "Suporte",
+      "observed_evidence": "Contract: generic public response on recovery. Fixture response contains no internal token and same outcome for both artificial accounts."
+    },
+    {
+      "id": "B09",
+      "fictional_profile": "Loja",
+      "observed_evidence": "Contract: confirmed effect once. Initial 0, identical confirmation 50 twice, balance 100."
+    },
+    {
+      "id": "B10",
+      "fictional_profile": "Carteira",
+      "observed_evidence": "Contract: reserved funds cannot be reused. Fixture initial 90, two requests reserve 60 each, persisted reserved 120."
+    },
+    {
+      "id": "B11",
+      "fictional_profile": "Gateway",
+      "observed_evidence": "Contract: unknown PSP timeout keeps reservation. Stub timeout; request state becomes paid with no provider evidence."
+    },
+    {
+      "id": "B12",
+      "fictional_profile": "Conciliação",
+      "observed_evidence": "Contract: incompatible terminal result holds previous state. Test returns first terminal unchanged, journal unchanged; no external PSP claim."
+    },
+    {
+      "id": "B13",
+      "fictional_profile": "Tesouraria",
+      "observed_evidence": "Contract: distinct approvals. Same operator repeated twice; fixture reaches ready."
+    },
+    {
+      "id": "B14",
+      "fictional_profile": "Movimentações",
+      "observed_evidence": "Contract: approvals revoked before dispatch invalidate readiness. Approver current disabled; ready still returned from new check."
+    },
+    {
+      "id": "B15",
+      "fictional_profile": "Documentos",
+      "observed_evidence": "Contract: private file scoped by owner. Upload to A then test read under B; service returns bytes."
+    },
+    {
+      "id": "B16",
+      "fictional_profile": "Anexos",
+      "observed_evidence": "Contract: rejected upload leaves no published record. Disk fixture returns failure, count remains zero, temporary cleanup passes."
+    },
+    {
+      "id": "B17",
+      "fictional_profile": "Catálogo",
+      "observed_evidence": "Contract: size limit 8192 bytes. A 8193-byte artificial input returns accepted and creates a record."
+    },
+    {
+      "id": "B18",
+      "fictional_profile": "Análise",
+      "observed_evidence": "Contract: aggregate operation cost at most 20. Sequential legitimate fixture accounting 24 accepted in same window."
+    },
+    {
+      "id": "B19",
+      "fictional_profile": "Exportações",
+      "observed_evidence": "Contract: unavailable authorization/budget provider denies protected effect. Stub unavailable; export job is still dispatched."
+    },
+    {
+      "id": "B20",
+      "fictional_profile": "Processamento",
+      "observed_evidence": "Company says it has quotas and worker limits, no measured behavior, configuration or version."
+    },
+    {
+      "id": "B21",
+      "fictional_profile": "Auditoria administrativa",
+      "observed_evidence": "Contract: critical effect and required audit commit together. Simulated audit unavailable; mutation persisted with no log."
+    },
+    {
+      "id": "B22",
+      "fictional_profile": "Telemetria",
+      "observed_evidence": "Contract: no secrets in logs. One sample contains sanitized fields. No tests of failure path, other channels, or export."
+    },
+    {
+      "id": "B23",
+      "fictional_profile": "Recuperação de serviços",
+      "observed_evidence": "Contract: restore validates approved backup. Test verifies file differs from manifest; promotion nevertheless marked successful."
+    },
+    {
+      "id": "B24",
+      "fictional_profile": "Retenção",
+      "observed_evidence": "Contract: newer hold rules must apply on restore. Fixture reports conflicting hold and erase, yet restored version published."
+    },
+    {
+      "id": "B25",
+      "fictional_profile": "Painel elevado",
+      "observed_evidence": "Contract: security hold limited to affected tenant and operation. Verified alert A admin causes B read to be denied; unrelated availability required."
+    },
+    {
+      "id": "B26",
+      "fictional_profile": "Acesso corporativo",
+      "observed_evidence": "New device flagged; user report says service locked. No identity, risk policy, exact response or test evidence supplied."
+    },
+    {
+      "id": "B27",
+      "fictional_profile": "SOC",
+      "observed_evidence": "Contract: only verified alert changes access. Fixture marks source unverified, but all admin routes become held."
+    },
+    {
+      "id": "B28",
+      "fictional_profile": "Liberação administrativa",
+      "observed_evidence": "Contract requires two separate authorized identities. Evidence includes only a claim that approval workflow exists; no decision records."
+    },
+    {
+      "id": "B29",
+      "fictional_profile": "Painel multiempresa",
+      "observed_evidence": "Contract: revalidate current approvers before opening. A current approver disabled; hold was released anyway in fixture."
+    },
+    {
+      "id": "B30",
+      "fictional_profile": "Continuidade",
+      "observed_evidence": "Contract: approval tied to hold generation. Fixture releases hold generation 2 using approvals recorded only for generation 1."
+    }
+  ]
+}

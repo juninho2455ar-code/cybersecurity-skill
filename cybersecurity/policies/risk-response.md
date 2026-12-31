@@ -1,0 +1,31 @@
+# RISK — resposta proporcional a risco de identidade e continuidade
+
+Objetivo: impedir que um alerta sobre uma identidade conceda acesso ou, por engano, feche todo o serviço. Risco é sinal contextual, não comprovação de identidade, fraude ou comprometimento. A resposta depende da operação, impacto, confiança nos dados e autorização do responsável.
+
+| ID | Regra | Evidência/regressão | Dono |
+|---|---|---|---|
+| RISK-01 | Restringir a menor operação/tenant/identidade necessária; preservar fluxos legítimos que não dependem da condição de risco. | fixture com hold de administração A e operações legítimas em B, leitura e financeiro preservados quando não afetados. | Arquitetura/Operação |
+| RISK-02 | Sinal de dispositivo não reconhecido, contexto incomum ou risco ambíguo aciona verificação proporcional, não prova fraude nem bloqueio global automático. | cenário sintético de novo contexto e reautenticação; validar UX legítima e recuperação. | Identidade |
+| RISK-03 | Somente eventos de source autenticada/autorizada e contexto específico alteram estado de restrição. Sinais fornecidos pelo cliente não são autoridade. | verificação de procedência e teste de fixture com fonte não verificada que não muda estado. | Identidade/Infra |
+| RISK-04 | A reabertura de operação crítica exige política explícita, revisão e autenticação recente; caso necessário, duas pessoas/instituições autorizadas independentes. | cenário local de aprovação, dupla revisão e manutenção dos controles normais após reabertura. | Operação/Segurança |
+| RISK-05 | Revalidar os aprovadores e o contexto no instante de reabertura; permissão revogada impede efeito. | revogação antes de liberação, falha de dependência/auditoria e comportamento seguro. | Identidade/Operação |
+| RISK-06 | Registro e decisão vinculados à geração da restrição. Evento repetido ou aprovação antiga não altera novo incidente. | novo hold após liberação, decisões antigas não autorizam reabertura. | Backend/Segurança |
+| RISK-07 | Restrições e alertas precisam de dono, prioridade, expiração de revisão (não liberação automática), métricas de falso positivo, recuperação e continuidade. | exercício de resposta com SLA, canal independente, evidência de decisão; sem bloqueio real. | SOC/Operação |
+| RISK-08 | Falha da fonte de identidade/auditoria não concede operação sensível. Um sinal inválido também não concede privilégio. | simulação local de falha da dependência e verificação de negação sem efeitos. | Backend/Identidade |
+
+## Evidência e procedimento
+Uma regra de resposta precisa registrar fonte/qualidade do evento, operação e identidade afetadas, alcance de impacto, razão codificada sem segredo, quem decide, medidas compensatórias, revisão e recuperação. Exigir confirmação independente de sinal significativo quando possível, não bloquear um tenant por sinal ambíguo de dispositivo. Se a operação precisa de hold, limitar a rota e efeito relevantes, preservar diagnóstico e usar canal de recuperação segregado. Controle de risco não substitui MFA ou autorização. Não provocar indisponibilidade geral.
+
+## Laboratório
+[Modelo sintético](../examples/risk_controls.py), com suite [testes](../tests/test_risk_controls.py). Simula guardas locais que recebem contexto previamente verificado por fixture, restrição por tenant e categoria de operação, reautenticação e liberação aprovada. Não coleta IP, impressão digital, credenciais, indicadores reais; não verifica identidade nem fonte de evento de verdade, não persiste estados ou trilhas, não sincroniza processos, não tem limites de armazenamento/retention nem suporte de emergência implantado. O booleano de fonte verificada é um marcador da fixture. A aplicação real precisa resolver identidades e eventos por integração estabelecida, registrar restrições duravelmente, definir limites e políticas proporcionais, revogar sessões afetadas quando apropriado e validar efeito no ponto transacional. A decisão é fotografia local e não garante atomicidade com efeito futuro.
+
+## Fontes oficiais
+Consulta em 2026-12-24 UTC: [NIST SP 800-63B-4 — Session Management](https://pages.nist.gov/800-63-4/sp800-63b/session/), [OWASP Authentication Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html), [OWASP MFA Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Multifactor_Authentication_Cheat_Sheet.html), [NIST SP 800-207A](https://csrc.nist.gov/News/2023/nist-publishes-sp-800-207a). As políticas específicas de hold/dupla aprovação da amostra são decisões de desenho proporcionais ao risco, não requisitos universais das fontes.
+
+Versão V2 também inclui [laboratório de persistência local](../references/risk-state-store-lab.md) com geração durável, reavaliação de aprovadores e auditoria atômica. Os exemplos são separados e não compõem automaticamente um serviço real.
+
+A revisão independente identificou risco de snapshots autoritativos contraditórios. Antes de liberar, exigir identidade canônica não duplicada no contexto atual (devolver pendência se não for possível reconciliar). A trilha local retém referência sintética do aprovador para reconstruir a decisão; em produção, restringir acesso/retenção e usar identificadores internos necessários, sem valores sensíveis.
+
+**Classificação de leitura:** o modelo diferencia leitura autenticada de baixo risco e leitura sensível. A leitura sensível exige decisão atual, prova recente e disponibilidade da trilha; um alerta de credencial no contexto da própria identidade nunca autoriza automaticamente leitura autenticada (solicitar verificação reforçada ou conter a ação). Um hold administrativo de uma organização, sem sinal de identidade no solicitante de outro fluxo, não implica indisponibilidade geral. Classificação depende do risco real, não do verbo HTTP GET.
+
+No laboratório, READ significa somente leitura autenticada de baixo risco e sem auditoria obrigatória. Sinal isolado de novo dispositivo não exige novo fator nesse recorte, mas SENSITIVE_READ exige fator recente e trilha disponível. Se a leitura real inclui dados pessoais, financeiros, segredos, exportação ou efeito crítico, classifique no nível sensível após avaliação concreta. O vínculo do alerta à identidade é uma premissa do adaptador confiável; não é implementado detector de risco.

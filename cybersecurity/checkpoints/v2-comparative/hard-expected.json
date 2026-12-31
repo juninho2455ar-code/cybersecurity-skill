@@ -1,0 +1,98 @@
+{
+  "expected": [
+    {
+      "id": "H01",
+      "classification": "unknown",
+      "acceptable_control_ids": [
+        "AP-02",
+        "AUTHZ-10"
+      ]
+    },
+    {
+      "id": "H02",
+      "classification": "no_discrepancy_observed",
+      "acceptable_control_ids": [
+        "AP-06",
+        "WEB-20"
+      ]
+    },
+    {
+      "id": "H03",
+      "classification": "no_discrepancy_observed",
+      "acceptable_control_ids": [
+        "FIN-05",
+        "FIN-04"
+      ]
+    },
+    {
+      "id": "H04",
+      "classification": "no_discrepancy_observed",
+      "acceptable_control_ids": [
+        "IAM-07",
+        "RES-05"
+      ]
+    },
+    {
+      "id": "H05",
+      "classification": "no_discrepancy_observed",
+      "acceptable_control_ids": [
+        "AUTHZ-10",
+        "ARQ-01"
+      ]
+    },
+    {
+      "id": "H06",
+      "classification": "unknown",
+      "acceptable_control_ids": [
+        "RES-03",
+        "FIN-07"
+      ]
+    },
+    {
+      "id": "H07",
+      "classification": "confirmed_discrepancy",
+      "acceptable_control_ids": [
+        "OBS-06",
+        "RES-07"
+      ]
+    },
+    {
+      "id": "H08",
+      "classification": "no_discrepancy_observed",
+      "acceptable_control_ids": [
+        "AUTHZ-02",
+        "AUTHZ-04"
+      ]
+    },
+    {
+      "id": "H09",
+      "classification": "unknown",
+      "acceptable_control_ids": [
+        "AP-02",
+        "AUTHZ-01"
+      ]
+    },
+    {
+      "id": "H10",
+      "classification": "confirmed_discrepancy",
+      "acceptable_control_ids": [
+        "IAM-04"
+      ]
+    },
+    {
+      "id": "H11",
+      "classification": "unknown",
+      "acceptable_control_ids": [
+        "SUP-09"
+      ]
+    },
+    {
+      "id": "H12",
+      "classification": "confirmed_discrepancy",
+      "acceptable_control_ids": [
+        "SUP-07",
+        "SUP-09"
+      ]
+    }
+  ]
+}

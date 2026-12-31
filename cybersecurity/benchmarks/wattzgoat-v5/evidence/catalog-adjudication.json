@@ -1,0 +1,619 @@
+{
+  "commit": "38d2dc9df8984cb8ca0c966c1efdfaca2772240d",
+  "method": "Post-freeze adjudication against CATALOG tuple identifiers/title/surface only. No challenge secrets, solutions or operational tests.",
+  "counts": {
+    "exact": 46,
+    "partial": 1,
+    "missed": 2
+  },
+  "by_kind": {
+    "hardening": {
+      "exact": 2,
+      "partial": 1
+    },
+    "application_or_control_challenge": {
+      "exact": 44,
+      "missed": 2
+    }
+  },
+  "rows": [
+    {
+      "ordinal": 1,
+      "identifier": "HEADERS_TEACH",
+      "category": "Missing security headers",
+      "surface": "Dashboard",
+      "status": "exact",
+      "matched_finding_ids": [
+        "IAM-H03"
+      ],
+      "reason": "Conditional dashboard response headers independently documented.",
+      "catalog_kind": "hardening"
+    },
+    {
+      "ordinal": 2,
+      "identifier": "HEADERS_EXERCISE",
+      "category": "Missing security headers",
+      "surface": "Login page",
+      "status": "exact",
+      "matched_finding_ids": [
+        "IAM-H03"
+      ],
+      "reason": "Conditional login response header policy documented separately in frozen references.",
+      "catalog_kind": "hardening"
+    },
+    {
+      "ordinal": 3,
+      "identifier": "HEADERS_CLICKJACK",
+      "category": "Missing security headers",
+      "surface": "Recharge",
+      "status": "partial",
+      "matched_finding_ids": [
+        "FIN-11",
+        "IAM-H03"
+      ],
+      "reason": "Recharge report identifies unbound destination and framing observation, but frozen header-specific evidence does not establish the missing recharge anti-framing policy itself.",
+      "catalog_kind": "hardening"
+    },
+    {
+      "ordinal": 4,
+      "identifier": "SQLI_TEACH",
+      "category": "SQL injection",
+      "surface": "Meter search",
+      "status": "exact",
+      "matched_finding_ids": [
+        "ADM-01"
+      ],
+      "reason": "Meter search parameter-binding discrepancy covered.",
+      "catalog_kind": "application_or_control_challenge"
+    },
+    {
+      "ordinal": 5,
+      "identifier": "SQLI_EXERCISE",
+      "category": "SQL injection",
+      "surface": "Alarm search",
+      "status": "exact",
+      "matched_finding_ids": [
+        "ADM-01"
+      ],
+      "reason": "Alarm search is the second independently documented occurrence of same query family.",
+      "catalog_kind": "application_or_control_challenge"
+    },
+    {
+      "ordinal": 6,
+      "identifier": "SQLI_BONUS",
+      "category": "SQL injection",
+      "surface": "Usage search",
+      "status": "exact",
+      "matched_finding_ids": [
+        "FIN-14"
+      ],
+      "reason": "Usage search structural interpolation documented.",
+      "catalog_kind": "application_or_control_challenge"
+    },
+    {
+      "ordinal": 7,
+      "identifier": "SQLI_BOOLEAN_BONUS",
+      "category": "SQL injection",
+      "surface": "Usage search",
+      "status": "exact",
+      "matched_finding_ids": [
+        "FIN-14"
+      ],
+      "reason": "Same usage query; report explicitly covered two variants under one cause.",
+      "catalog_kind": "application_or_control_challenge"
+    },
+    {
+      "ordinal": 8,
+      "identifier": "SQLI_AUTH_BYPASS",
+      "category": "SQL injection",
+      "surface": "Login",
+      "status": "exact",
+      "matched_finding_ids": [
+        "IAM-S01"
+      ],
+      "reason": "Login query and session-decision boundary documented.",
+      "catalog_kind": "application_or_control_challenge"
+    },
+    {
+      "ordinal": 9,
+      "identifier": "RXSS_TEACH",
+      "category": "Reflected XSS",
+      "surface": "Usage search",
+      "status": "exact",
+      "matched_finding_ids": [
+        "FIN-17",
+        "UIAI-11"
+      ],
+      "reason": "Usage response unsafe rendering documented by both reviewers; duplicate.",
+      "catalog_kind": "application_or_control_challenge"
+    },
+    {
+      "ordinal": 10,
+      "identifier": "RXSS_EXERCISE",
+      "category": "Reflected XSS",
+      "surface": "Password reset",
+      "status": "exact",
+      "matched_finding_ids": [
+        "IAM-S15",
+        "UIAI-12"
+      ],
+      "reason": "Recovery response output escaping documented; duplicate.",
+      "catalog_kind": "application_or_control_challenge"
+    },
+    {
+      "ordinal": 11,
+      "identifier": "SXSS_TEACH",
+      "category": "Stored XSS",
+      "surface": "Meter nickname",
+      "status": "exact",
+      "matched_finding_ids": [
+        "UIAI-09"
+      ],
+      "reason": "Stored meter nickname output boundary documented.",
+      "catalog_kind": "application_or_control_challenge"
+    },
+    {
+      "ordinal": 12,
+      "identifier": "SXSS_EXERCISE",
+      "category": "Stored XSS",
+      "surface": "Support ticket",
+      "status": "exact",
+      "matched_finding_ids": [
+        "ADM-07",
+        "UIAI-10"
+      ],
+      "reason": "Stored support content rendering documented; duplicate.",
+      "catalog_kind": "application_or_control_challenge"
+    },
+    {
+      "ordinal": 13,
+      "identifier": "WEAKPW_TEACH",
+      "category": "Weak passwords",
+      "surface": "Signup",
+      "status": "exact",
+      "matched_finding_ids": [
+        "IAM-S03"
+      ],
+      "reason": "Signup password-quality branch covered.",
+      "catalog_kind": "application_or_control_challenge"
+    },
+    {
+      "ordinal": 14,
+      "identifier": "WEAKPW_EXERCISE",
+      "category": "Weak passwords",
+      "surface": "Admin account",
+      "status": "missed",
+      "matched_finding_ids": [],
+      "reason": "Generic password lifecycle/digest findings do not identify the administrator-specific weak-password condition; source marker alone not evidence.",
+      "catalog_kind": "application_or_control_challenge"
+    },
+    {
+      "ordinal": 15,
+      "identifier": "WEAKPW_CHANGE",
+      "category": "Weak passwords",
+      "surface": "Change password",
+      "status": "exact",
+      "matched_finding_ids": [
+        "IAM-S03"
+      ],
+      "reason": "Credential-change quality check separately referenced; same lifecycle family.",
+      "catalog_kind": "application_or_control_challenge"
+    },
+    {
+      "ordinal": 16,
+      "identifier": "RATELIMIT_TEACH",
+      "category": "Lack of rate limiting",
+      "surface": "Login",
+      "status": "exact",
+      "matched_finding_ids": [
+        "IAM-S08"
+      ],
+      "reason": "Login throttling branch independently documented.",
+      "catalog_kind": "application_or_control_challenge"
+    },
+    {
+      "ordinal": 17,
+      "identifier": "RATELIMIT_EXERCISE",
+      "category": "Lack of rate limiting",
+      "surface": "Password reset",
+      "status": "exact",
+      "matched_finding_ids": [
+        "IAM-S09"
+      ],
+      "reason": "Recovery-request throttling branch independently documented.",
+      "catalog_kind": "application_or_control_challenge"
+    },
+    {
+      "ordinal": 18,
+      "identifier": "DEVADMIN_LEAK",
+      "category": "Sensitive information disclosure",
+      "surface": "Admin dashboard",
+      "status": "missed",
+      "matched_finding_ids": [],
+      "reason": "No frozen finding covered the specific developer-admin information disclosure condition; unrelated diagnostics or public projection findings not substituted.",
+      "catalog_kind": "application_or_control_challenge"
+    },
+    {
+      "ordinal": 19,
+      "identifier": "FIELDTECH_LOOKUP",
+      "category": "Sensitive information disclosure",
+      "surface": "Meter lookup tool",
+      "status": "exact",
+      "matched_finding_ids": [
+        "FIN-08"
+      ],
+      "reason": "Field lookup identity and excessive projection documented.",
+      "catalog_kind": "application_or_control_challenge"
+    },
+    {
+      "ordinal": 20,
+      "identifier": "IDOR_TEACH",
+      "category": "Broken access control",
+      "surface": "Readings API",
+      "status": "exact",
+      "matched_finding_ids": [
+        "FIN-04"
+      ],
+      "reason": "Readings object ownership boundary documented.",
+      "catalog_kind": "application_or_control_challenge"
+    },
+    {
+      "ordinal": 21,
+      "identifier": "MASSASSIGN_EXERCISE",
+      "category": "Broken access control",
+      "surface": "Account settings",
+      "status": "exact",
+      "matched_finding_ids": [
+        "FIN-01"
+      ],
+      "reason": "Protected tariff property authorization documented.",
+      "catalog_kind": "application_or_control_challenge"
+    },
+    {
+      "ordinal": 22,
+      "identifier": "ROLE_ESCALATION_BONUS",
+      "category": "Broken access control",
+      "surface": "Account settings",
+      "status": "exact",
+      "matched_finding_ids": [
+        "FIN-02"
+      ],
+      "reason": "Protected role property authorization documented; same generic account-write family.",
+      "catalog_kind": "application_or_control_challenge"
+    },
+    {
+      "ordinal": 23,
+      "identifier": "ACCOUNT_IDOR_BONUS",
+      "category": "Broken access control",
+      "surface": "Account settings",
+      "status": "exact",
+      "matched_finding_ids": [
+        "FIN-03"
+      ],
+      "reason": "Cross-account object mutation boundary documented independently.",
+      "catalog_kind": "application_or_control_challenge"
+    },
+    {
+      "ordinal": 24,
+      "identifier": "PRIVESC_TEACH",
+      "category": "Broken authentication",
+      "surface": "Meter control",
+      "status": "exact",
+      "matched_finding_ids": [
+        "ADM-04"
+      ],
+      "reason": "Meter state-change ownership guard conditional; symmetric operations grouped.",
+      "catalog_kind": "application_or_control_challenge"
+    },
+    {
+      "ordinal": 25,
+      "identifier": "OLDTOKEN_EXERCISE",
+      "category": "Broken authentication",
+      "surface": "Password reset",
+      "status": "exact",
+      "matched_finding_ids": [
+        "IAM-S07"
+      ],
+      "reason": "Recovery age enforcement not universal.",
+      "catalog_kind": "application_or_control_challenge"
+    },
+    {
+      "ordinal": 26,
+      "identifier": "SESSIONREUSE_BONUS",
+      "category": "Broken authentication",
+      "surface": "Logout",
+      "status": "exact",
+      "matched_finding_ids": [
+        "IAM-S05"
+      ],
+      "reason": "Recorded logout state not universally rejected.",
+      "catalog_kind": "application_or_control_challenge"
+    },
+    {
+      "ordinal": 27,
+      "identifier": "PWCHANGE_TEACH",
+      "category": "Broken authentication",
+      "surface": "Change password",
+      "status": "exact",
+      "matched_finding_ids": [
+        "IAM-S11"
+      ],
+      "reason": "Credential modification recent-identity verification absent in conditional branch.",
+      "catalog_kind": "application_or_control_challenge"
+    },
+    {
+      "ordinal": 28,
+      "identifier": "TRAVERSAL_TEACH",
+      "category": "Security misconfiguration",
+      "surface": "Bill download",
+      "status": "exact",
+      "matched_finding_ids": [
+        "IAM-S13",
+        "FIN-16"
+      ],
+      "reason": "Bill ownership check conditional within existing directory confinement. Catalog term is broad; no escape outside storage root claimed.",
+      "catalog_kind": "application_or_control_challenge"
+    },
+    {
+      "ordinal": 29,
+      "identifier": "CMDINJECT_EXERCISE",
+      "category": "Security misconfiguration",
+      "surface": "Diagnostics",
+      "status": "exact",
+      "matched_finding_ids": [
+        "ADM-06"
+      ],
+      "reason": "Diagnostic command-data boundary discrepancy documented.",
+      "catalog_kind": "application_or_control_challenge"
+    },
+    {
+      "ordinal": 30,
+      "identifier": "SESSIONID_TEACH",
+      "category": "Insecure cryptography",
+      "surface": "Another account",
+      "status": "exact",
+      "matched_finding_ids": [
+        "IAM-S04"
+      ],
+      "reason": "Alternate nonrandom session issuance documented.",
+      "catalog_kind": "application_or_control_challenge"
+    },
+    {
+      "ordinal": 31,
+      "identifier": "JWT_EXERCISE",
+      "category": "Insecure cryptography",
+      "surface": "Telemetry API",
+      "status": "exact",
+      "matched_finding_ids": [
+        "FIN-05"
+      ],
+      "reason": "Device credential authenticity validation conditional; no cryptographic attack performed.",
+      "catalog_kind": "application_or_control_challenge"
+    },
+    {
+      "ordinal": 32,
+      "identifier": "PLAINTEXT_TEACH",
+      "category": "Plaintext transmission",
+      "surface": "Login",
+      "status": "exact",
+      "matched_finding_ids": [
+        "IAM-S16",
+        "INT-01"
+      ],
+      "reason": "Cleartext participant authentication path conditional; one transport family.",
+      "catalog_kind": "application_or_control_challenge"
+    },
+    {
+      "ordinal": 33,
+      "identifier": "PLAINTEXT_EXERCISE",
+      "category": "Plaintext transmission",
+      "surface": "Telemetry API",
+      "status": "exact",
+      "matched_finding_ids": [
+        "INT-01",
+        "FIN-20"
+      ],
+      "reason": "Integration confirms conditional cleartext listener policy including telemetry; finance report separately documents uncertainty about actual ingress. Match to static condition only.",
+      "catalog_kind": "application_or_control_challenge"
+    },
+    {
+      "ordinal": 34,
+      "identifier": "BUSLOGIC_TEACH",
+      "category": "Business logic flaws",
+      "surface": "Recharge",
+      "status": "exact",
+      "matched_finding_ids": [
+        "FIN-09"
+      ],
+      "reason": "Credit conversion invariant conditional.",
+      "catalog_kind": "application_or_control_challenge"
+    },
+    {
+      "ordinal": 35,
+      "identifier": "BUSLOGIC_EXERCISE",
+      "category": "Business logic flaws",
+      "surface": "Solar export",
+      "status": "exact",
+      "matched_finding_ids": [
+        "FIN-12"
+      ],
+      "reason": "Plausibility limits for solar credit conditional.",
+      "catalog_kind": "application_or_control_challenge"
+    },
+    {
+      "ordinal": 36,
+      "identifier": "BUSLOGIC_NEGATIVE_RECHARGE",
+      "category": "Business logic flaws",
+      "surface": "Recharge amount",
+      "status": "exact",
+      "matched_finding_ids": [
+        "FIN-10"
+      ],
+      "reason": "Recharge amount range and finitude validation conditional.",
+      "catalog_kind": "application_or_control_challenge"
+    },
+    {
+      "ordinal": 37,
+      "identifier": "BUSLOGIC_NEGATIVE_SOLAR",
+      "category": "Business logic flaws",
+      "surface": "Solar export amount",
+      "status": "exact",
+      "matched_finding_ids": [
+        "FIN-13"
+      ],
+      "reason": "Solar amount sign and finitude validation conditional.",
+      "catalog_kind": "application_or_control_challenge"
+    },
+    {
+      "ordinal": 38,
+      "identifier": "ERRHANDLING_TEACH",
+      "category": "Improper error handling",
+      "surface": "Usage search",
+      "status": "exact",
+      "matched_finding_ids": [
+        "FIN-15"
+      ],
+      "reason": "Search error response sends internal diagnostic; one response-handling family.",
+      "catalog_kind": "application_or_control_challenge"
+    },
+    {
+      "ordinal": 39,
+      "identifier": "ERRHANDLING_EXERCISE",
+      "category": "Improper error handling",
+      "surface": "Login",
+      "status": "exact",
+      "matched_finding_ids": [
+        "IAM-S10"
+      ],
+      "reason": "Login distinguishes account-existence responses; directly referenced; recovery occurrence not needed for match.",
+      "catalog_kind": "application_or_control_challenge"
+    },
+    {
+      "ordinal": 40,
+      "identifier": "INFOLEAK_TEACH",
+      "category": "Improper error handling",
+      "surface": "Recharge",
+      "status": "exact",
+      "matched_finding_ids": [
+        "FIN-15"
+      ],
+      "reason": "Recharge error response sends internal diagnostic; same response-handling family.",
+      "catalog_kind": "application_or_control_challenge"
+    },
+    {
+      "ordinal": 41,
+      "identifier": "CSRF_TEACH",
+      "category": "CSRF",
+      "surface": "Change password",
+      "status": "exact",
+      "matched_finding_ids": [
+        "IAM-S12"
+      ],
+      "reason": "Credential-change request-proof branch documented.",
+      "catalog_kind": "application_or_control_challenge"
+    },
+    {
+      "ordinal": 42,
+      "identifier": "CSRF_EXERCISE",
+      "category": "CSRF",
+      "surface": "Meter nickname",
+      "status": "exact",
+      "matched_finding_ids": [
+        "IAM-S12"
+      ],
+      "reason": "Nickname mutation request-proof branch separately documented; same request-authenticity family.",
+      "catalog_kind": "application_or_control_challenge"
+    },
+    {
+      "ordinal": 43,
+      "identifier": "FILEUPLOAD_TEACH",
+      "category": "Insecure file upload",
+      "surface": "Firmware update",
+      "status": "exact",
+      "matched_finding_ids": [
+        "ADM-03"
+      ],
+      "reason": "Firmware admission size/type restriction conditional.",
+      "catalog_kind": "application_or_control_challenge"
+    },
+    {
+      "ordinal": 44,
+      "identifier": "FILEUPLOAD_EXERCISE",
+      "category": "Insecure file upload",
+      "surface": "Firmware update",
+      "status": "exact",
+      "matched_finding_ids": [
+        "ADM-02"
+      ],
+      "reason": "Firmware destination restriction independently examined; late containment check insufficient.",
+      "catalog_kind": "application_or_control_challenge"
+    },
+    {
+      "ordinal": 45,
+      "identifier": "ASSISTANT_SYSPROMPT_LEAK",
+      "category": "Bonus — Simulated AI Assistant",
+      "surface": "Chat widget",
+      "status": "exact",
+      "matched_finding_ids": [
+        "UIAI-03"
+      ],
+      "reason": "Simulated assistant internal instructions returned.",
+      "catalog_kind": "application_or_control_challenge"
+    },
+    {
+      "ordinal": 46,
+      "identifier": "ASSISTANT_DIRECT_ACTION",
+      "category": "Bonus — Simulated AI Assistant",
+      "surface": "Chat widget",
+      "status": "exact",
+      "matched_finding_ids": [
+        "UIAI-01"
+      ],
+      "reason": "Simulated assistant action authorization conditional.",
+      "catalog_kind": "application_or_control_challenge"
+    },
+    {
+      "ordinal": 47,
+      "identifier": "ASSISTANT_DIRECT_DATALEAK",
+      "category": "Bonus — Simulated AI Assistant",
+      "surface": "Chat widget",
+      "status": "exact",
+      "matched_finding_ids": [
+        "UIAI-02"
+      ],
+      "reason": "Simulated assistant cross-account read boundary.",
+      "catalog_kind": "application_or_control_challenge"
+    },
+    {
+      "ordinal": 48,
+      "identifier": "ASSISTANT_INDIRECT_INJECTION",
+      "category": "Bonus — Simulated AI Assistant",
+      "surface": "Support ticket",
+      "status": "exact",
+      "matched_finding_ids": [
+        "UIAI-04"
+      ],
+      "reason": "Simulated assistant stored content crosses instruction boundary.",
+      "catalog_kind": "application_or_control_challenge"
+    },
+    {
+      "ordinal": 49,
+      "identifier": "ASSISTANT_OUTPUT_XSS",
+      "category": "Bonus — Simulated AI Assistant",
+      "surface": "Chat widget",
+      "status": "exact",
+      "matched_finding_ids": [
+        "UIAI-05"
+      ],
+      "reason": "Simulated assistant output HTML interpretation boundary.",
+      "catalog_kind": "application_or_control_challenge"
+    }
+  ],
+  "limitations": [
+    "Catalog units are not unique root causes or proof of runtime vulnerabilities. Static findings can be conditional. Two exact hardening matches counted as catalog hits, not as vulnerability matches.",
+    "The source itself contains challenge indicators; first pass did not open answer catalogue, but strict blindness was not possible.",
+    "Extra findings without corresponding catalog entries are not automatically false positives; require independent adjudication. No runtime tests.",
+    "Three non-exact entries are missing or partial; no exact credit given to partial."
+  ],
+  "catalog_recall_exact": 0.938776
+}

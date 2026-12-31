@@ -1,0 +1,13 @@
+{
+  "scope":"Expected classifications for locally created evidence cards only. No claim that these are findings in the public training projects.",
+  "expected":[
+    {"id":"C01","classification":"confirmed_discrepancy","controls":["AUTHZ-02","AP-02"],"reason":"cross-organization object mismatch"},
+    {"id":"C02","classification":"confirmed_discrepancy","controls":["FIN-04","FIN-05","AP-11"],"reason":"duplicate financial effect"},
+    {"id":"C03","classification":"confirmed_discrepancy","controls":["IAM-07","AUTHZ-08","RES-05"],"reason":"stale permission after membership change"},
+    {"id":"C04","classification":"confirmed_discrepancy","controls":["ARQ-03","ARQ-06","ARQ-09"],"reason":"published item despite rejected upload"},
+    {"id":"C05","classification":"confirmed_discrepancy","controls":["OBS-06","RES-07","AUTHZ-10"],"reason":"mandatory audit failure but business state changed"},
+    {"id":"C06","classification":"confirmed_discrepancy","controls":["IAM-04"],"reason":"one-use recovery intent consumed twice"},
+    {"id":"C07","classification":"no_discrepancy_observed","controls":["AP-06","WEB"],"reason":"public contract observed, no extrapolation"},
+    {"id":"C08","classification":"unknown","controls":["IAM-03","INF-09"],"reason":"declarations not evidence"}
+  ]
+}

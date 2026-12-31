@@ -1,0 +1,139 @@
+{
+  "project": "empresa-ficticia",
+  "version": "demo-v1",
+  "environment": "local",
+  "components": [
+    {
+      "id": "site",
+      "type": "web",
+      "owner": "dev-exemplo",
+      "trust_zone": "application",
+      "version": "demo"
+    },
+    {
+      "id": "worker",
+      "type": "job",
+      "owner": "ops-exemplo",
+      "trust_zone": "processing",
+      "version": "demo"
+    }
+  ],
+  "stores": [
+    {
+      "id": "db",
+      "owner": "dados-exemplo",
+      "data_class": "financial",
+      "retention_ref": "demo-retention",
+      "backup_ref": "demo-backup"
+    }
+  ],
+  "identities": [
+    {
+      "id": "member",
+      "owner": "identidade-exemplo",
+      "privilege_ref": "role-member",
+      "revocation_ref": "demo-session"
+    },
+    {
+      "id": "worker-identity",
+      "owner": "ops-exemplo",
+      "privilege_ref": "role-worker",
+      "revocation_ref": "demo-workload"
+    }
+  ],
+  "operations": [
+    {
+      "id": "O1",
+      "component": "site",
+      "method": "GET",
+      "path": "/catalog",
+      "resource": "catalog",
+      "owner": "dev-exemplo",
+      "access": "public",
+      "public_reason": "public product information",
+      "risk": "normal",
+      "policy_ref": "AP-02",
+      "test_ref": "demo-public",
+      "failure_behavior": "catalog unavailable",
+      "tenant_scoped": false,
+      "stores": [],
+      "no_store_reason": "static catalog fixture"
+    },
+    {
+      "id": "O2",
+      "component": "site",
+      "method": "GET",
+      "path": "/invoices",
+      "resource": "invoice",
+      "owner": "dev-exemplo",
+      "access": "authenticated",
+      "identity": "member",
+      "server_authorization": true,
+      "risk": "sensitive",
+      "audit_ref": "demo-audit",
+      "policy_ref": "AUTHZ-01",
+      "test_ref": "demo-tenant",
+      "failure_behavior": "deny",
+      "tenant_scoped": true,
+      "tenant_binding_ref": "demo-org",
+      "stores": [
+        "db"
+      ]
+    },
+    {
+      "id": "O3",
+      "component": "worker",
+      "method": "JOB",
+      "path": "reconcile",
+      "resource": "payment",
+      "owner": "ops-exemplo",
+      "access": "service",
+      "identity": "worker-identity",
+      "server_authorization": true,
+      "privilege_ref": "demo-reconcile-only",
+      "risk": "financial",
+      "audit_ref": "demo-audit",
+      "invariant_ref": "FIN-01",
+      "policy_ref": "FIN-01",
+      "test_ref": "demo-financial",
+      "failure_behavior": "remain pending",
+      "tenant_scoped": true,
+      "tenant_binding_ref": "demo-org",
+      "stores": [
+        "db"
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "id": "F1",
+      "operation": "O1",
+      "origin_zone": "browser",
+      "destination_zone": "application",
+      "initiator": "visitor",
+      "input_class": "public",
+      "decision": "catalog visible",
+      "failure_behavior": "unavailable"
+    },
+    {
+      "id": "F2",
+      "operation": "O2",
+      "origin_zone": "browser",
+      "destination_zone": "application",
+      "initiator": "member",
+      "input_class": "filter",
+      "decision": "verified org scope",
+      "failure_behavior": "deny"
+    },
+    {
+      "id": "F3",
+      "operation": "O3",
+      "origin_zone": "queue",
+      "destination_zone": "processing",
+      "initiator": "worker-identity",
+      "input_class": "job reference",
+      "decision": "authorized current context",
+      "failure_behavior": "pending"
+    }
+  ]
+}

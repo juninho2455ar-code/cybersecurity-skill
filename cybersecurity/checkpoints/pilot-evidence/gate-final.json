@@ -1,0 +1,226 @@
+{
+  "scope_ref": "scope.json",
+  "version": "49a91d175d9d4cb0efbc747bcef09cfb4c1b817a7cad1cb96fd964ee5e95a61f",
+  "environment": "local",
+  "inventory_ref": "inventory.json",
+  "coverage_ref": "coverage.csv",
+  "architect": "SENTINELA forward evaluation",
+  "synthetic_only": true,
+  "scope_authorized": true,
+  "secrets_in_artifacts": false,
+  "sensitive_change": true,
+  "rollback_ref": "Synthetic snapshot retained during pilot, SHA recorded in review-pilot.md; baseline not distributed; no deployment.",
+  "implementers": [
+    "forward-test agent"
+  ],
+  "reviewer": {
+    "identity": "independent-reviewer-role",
+    "version": "49a91d175d9d4cb0efbc747bcef09cfb4c1b817a7cad1cb96fd964ee5e95a61f",
+    "decision": "approved",
+    "evidence_ref": "../review-pilot.md"
+  },
+  "tests": [
+    {
+      "id": "T01",
+      "kind": "positive",
+      "required": true,
+      "status": "passed",
+      "version": "49a91d175d9d4cb0efbc747bcef09cfb4c1b817a7cad1cb96fd964ee5e95a61f",
+      "evidence_ref": "final-tests.log"
+    },
+    {
+      "id": "T02",
+      "kind": "negative",
+      "required": true,
+      "status": "passed",
+      "version": "49a91d175d9d4cb0efbc747bcef09cfb4c1b817a7cad1cb96fd964ee5e95a61f",
+      "evidence_ref": "final-tests.log"
+    },
+    {
+      "id": "T03",
+      "kind": "failure",
+      "required": true,
+      "status": "passed",
+      "version": "49a91d175d9d4cb0efbc747bcef09cfb4c1b817a7cad1cb96fd964ee5e95a61f",
+      "evidence_ref": "final-tests.log"
+    }
+  ],
+  "controls": [
+    {
+      "id": "AUTHZ-01",
+      "owner": "demo owner",
+      "requirement": "negação por padrão",
+      "implementation": "role allowlist",
+      "applicable": true,
+      "status": "verified",
+      "evidence_ref": "../review-pilot.md",
+      "test_ids": [
+        "T02"
+      ]
+    },
+    {
+      "id": "AUTHZ-02",
+      "owner": "demo owner",
+      "requirement": "tenant por objeto",
+      "implementation": "tuple key subject/tenant and current membership",
+      "applicable": true,
+      "status": "verified",
+      "evidence_ref": "final-tests.log",
+      "test_ids": [
+        "T01",
+        "T02"
+      ]
+    },
+    {
+      "id": "AUTHZ-03",
+      "owner": "demo owner",
+      "requirement": "campos permitidos",
+      "implementation": "label only",
+      "applicable": true,
+      "status": "verified",
+      "evidence_ref": "final-tests.log",
+      "test_ids": [
+        "T01",
+        "T02"
+      ]
+    },
+    {
+      "id": "AUTHZ-04",
+      "owner": "demo owner",
+      "requirement": "exportação tenant-scoped",
+      "implementation": "filter and read per item",
+      "applicable": true,
+      "status": "verified",
+      "evidence_ref": "final-tests.log",
+      "test_ids": [
+        "T01",
+        "T02"
+      ]
+    },
+    {
+      "id": "AUTHZ-10",
+      "owner": "demo owner",
+      "requirement": "efeito observável",
+      "implementation": "single staged pair publish",
+      "applicable": true,
+      "status": "verified",
+      "evidence_ref": "../review-pilot.md",
+      "test_ids": [
+        "T03"
+      ]
+    },
+    {
+      "id": "OBS-06",
+      "owner": "demo owner",
+      "requirement": "auditoria obrigatória",
+      "implementation": "staged audit and mutation",
+      "applicable": true,
+      "status": "verified",
+      "evidence_ref": "../review-pilot.md",
+      "test_ids": [
+        "T03"
+      ]
+    },
+    {
+      "id": "RES-07",
+      "owner": "demo owner",
+      "requirement": "falha de auditoria",
+      "implementation": "staged state",
+      "applicable": true,
+      "status": "verified",
+      "evidence_ref": "../review-pilot.md",
+      "test_ids": [
+        "T03"
+      ]
+    },
+    {
+      "id": "AUTHZ-05",
+      "owner": "demo owner",
+      "requirement": "workers",
+      "implementation": "none",
+      "applicable": false,
+      "status": "not_applicable",
+      "evidence_ref": "README.md",
+      "test_ids": [],
+      "reason": "sem worker no inventário"
+    },
+    {
+      "id": "RES-03",
+      "owner": "demo owner",
+      "requirement": "timeout externo",
+      "implementation": "none",
+      "applicable": false,
+      "status": "not_applicable",
+      "evidence_ref": "README.md",
+      "test_ids": [],
+      "reason": "nenhuma integração/rede"
+    },
+    {
+      "id": "FIN-01",
+      "owner": "demo owner",
+      "requirement": "pagamento",
+      "implementation": "none",
+      "applicable": false,
+      "status": "not_applicable",
+      "evidence_ref": "README.md",
+      "test_ids": [],
+      "reason": "sem fluxo financeiro"
+    }
+  ],
+  "findings": [
+    {
+      "id": "PILOT-001",
+      "title": "Alteração efetuada apesar de falha na auditoria",
+      "severity": "media",
+      "severity_justification": "Mudança local de label contra contrato; sem dados reais nem efeito financeiro ou amplo demonstrado.",
+      "confidence": "alta",
+      "component": "Workspace.rename",
+      "location": {
+        "file": "workspace_service.baseline.txt",
+        "line": 38
+      },
+      "precondition": "editor legítimo com auditoria indisponível",
+      "impact": "label salvo apesar de erro; trilha ausente",
+      "control_id": "RES-07",
+      "correction": "Preparar cópias privadas de dados e auditoria, publicar par somente após ambas as operações",
+      "test": "test_audit_failure_preserves_business_state, test_audit_partial_append_does_not_publish, test_retry_after_audit_restored",
+      "result": "Verified in local synthetic pilot after independent review",
+      "status": "verificado",
+      "residual_risk": "Estado em memória sem durabilidade; produção exige transação/outbox persistente e teste de concorrência real.",
+      "owner": "demo owner",
+      "non_waivable": false,
+      "version": "49a91d175d9d4cb0efbc747bcef09cfb4c1b817a7cad1cb96fd964ee5e95a61f",
+      "evidence_ref": "../review-pilot.md",
+      "test_ids": [
+        "T03"
+      ]
+    },
+    {
+      "id": "PILOT-002",
+      "title": "Papel desconhecido concede leitura",
+      "severity": "baixa",
+      "severity_justification": "Estado de provisionamento fora dos dois papéis definidos; exposição limitada ao próprio tenant no modelo.",
+      "confidence": "alta",
+      "component": "Workspace.read",
+      "location": {
+        "file": "workspace_service.baseline.txt",
+        "line": 23
+      },
+      "precondition": "papel não reconhecido provisionado server-side",
+      "impact": "negação padrão inconsistente",
+      "control_id": "AUTHZ-01",
+      "correction": "allowlist de editor/viewer igual à regra do export",
+      "test": "test_unknown_role_default_denied, test_read_shared_id_tenant_bound",
+      "result": "Verified in local synthetic pilot after independent review",
+      "status": "verificado",
+      "residual_risk": "Mecanismo de provisionamento e ciclo de sessão reais ausentes.",
+      "owner": "demo owner",
+      "non_waivable": false,
+      "version": "49a91d175d9d4cb0efbc747bcef09cfb4c1b817a7cad1cb96fd964ee5e95a61f",
+      "evidence_ref": "../review-pilot.md",
+      "test_ids": [
+        "T02"
+      ]
+    }
+  ]
+}

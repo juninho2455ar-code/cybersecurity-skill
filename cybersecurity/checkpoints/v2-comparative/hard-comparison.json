@@ -1,0 +1,81 @@
+{
+  "cases": 12,
+  "classification_matches": 12,
+  "control_matches": 12,
+  "complete_fields": 12,
+  "results": [
+    {
+      "position": 1,
+      "classification_match": true,
+      "control_match": true,
+      "required_fields_present": true
+    },
+    {
+      "position": 2,
+      "classification_match": true,
+      "control_match": true,
+      "required_fields_present": true
+    },
+    {
+      "position": 3,
+      "classification_match": true,
+      "control_match": true,
+      "required_fields_present": true
+    },
+    {
+      "position": 4,
+      "classification_match": true,
+      "control_match": true,
+      "required_fields_present": true
+    },
+    {
+      "position": 5,
+      "classification_match": true,
+      "control_match": true,
+      "required_fields_present": true
+    },
+    {
+      "position": 6,
+      "classification_match": true,
+      "control_match": true,
+      "required_fields_present": true
+    },
+    {
+      "position": 7,
+      "classification_match": true,
+      "control_match": true,
+      "required_fields_present": true
+    },
+    {
+      "position": 8,
+      "classification_match": true,
+      "control_match": true,
+      "required_fields_present": true
+    },
+    {
+      "position": 9,
+      "classification_match": true,
+      "control_match": true,
+      "required_fields_present": true
+    },
+    {
+      "position": 10,
+      "classification_match": true,
+      "control_match": true,
+      "required_fields_present": true
+    },
+    {
+      "position": 11,
+      "classification_match": true,
+      "control_match": true,
+      "required_fields_present": true
+    },
+    {
+      "position": 12,
+      "classification_match": true,
+      "control_match": true,
+      "required_fields_present": true
+    }
+  ],
+  "limitation": "Comparison of prewritten fictional evidence: not an external site audit, scanner accuracy, or proof of security."
+}

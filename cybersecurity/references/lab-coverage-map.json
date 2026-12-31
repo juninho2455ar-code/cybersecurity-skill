@@ -1,0 +1,288 @@
+{
+  "AP-01": [
+    "test_check_inventory.InventoryTests.test_declaration"
+  ],
+  "AP-02": [
+    "test_identity_access.IdentityTests.test_unknown_membership_denied_even_with_mfa",
+    "test_risk_controls.RiskTests.test_cross_tenant_denied",
+    "test_tenant_repository.TenantRepositoryTests.test_owner_list_scoped_before_limit"
+  ],
+  "AP-03": [
+    "test_identity_access.IdentityTests.test_invalid_privileged_fields_rejected_without_mutation",
+    "test_safe_archive.ArchiveTest.test_json_policy"
+  ],
+  "AP-04": [
+    "test_tenant_repository.TenantRepositoryTests.test_allowed_filters_and_sort",
+    "test_tenant_repository.TenantRepositoryTests.test_unknown_filters_and_sort_denied"
+  ],
+  "AP-06": [
+    "test_identity_access.IdentityTests.test_explicit_projection",
+    "test_data_export.ExportTest.test_projection_minimum_and_owner",
+    "test_tenant_repository.TenantRepositoryTests.test_projection_excludes_private_note"
+  ],
+  "AP-07": [
+    "test_safe_upload.UploadTests.test_exact_byte_bound_and_one_above",
+    "test_safe_archive.ArchiveTest.test_input_limit_and_type"
+  ],
+  "AP-08": [
+    "test_tenant_repository.TenantRepositoryTests.test_store_failure_generic_and_recover"
+  ],
+  "AP-09": [
+    "test_realtime_scope.RealtimeTests.test_unverified_event_not_queued"
+  ],
+  "AP-10": [
+    "test_operation_budget.OperationBudgetTests.test_aggregate_limit_across_tenants",
+    "test_realtime_scope.RealtimeTests.test_global_channel_bound",
+    "test_tenant_repository.TenantRepositoryTests.test_integer_bounds_and_boolean_rejected"
+  ],
+  "AP-11": [
+    "test_ledger.LedgerTests.test_paid_event_replays_and_alternative_event_credit_once"
+  ],
+  "AP-12": [
+    "test_browser_session_policy.BrowserSessionPolicyTests.test_mutating_get_never_admitted",
+    "test_browser_session_policy.BrowserSessionPolicyTests.test_mutation_requires_same_origin_and_framework_validation"
+  ],
+  "AP-15": [
+    "test_outbox_lab.OutboxTests.test_lease_expiry_does_not_redeliver"
+  ],
+  "ARQ-01": [
+    "test_safe_upload.UploadTests.test_tenant_namespace_controls_read_delete"
+  ],
+  "ARQ-02": [
+    "test_safe_upload.UploadTests.test_invalid_type_rejected_even_with_valid_body"
+  ],
+  "ARQ-03": [
+    "test_safe_upload.UploadTests.test_exact_byte_bound_and_one_above"
+  ],
+  "ARQ-04": [
+    "test_safe_upload.UploadTests.test_symbolic_link_not_a_storage_root"
+  ],
+  "ARQ-05": [
+    "test_safe_archive.ArchiveTest.test_expanded_aggregate_limit",
+    "test_safe_archive.ArchiveTest.test_regular_only_reject_symlink_special_and_dos_attributes"
+  ],
+  "ARQ-06": [
+    "test_safe_upload.UploadTests.test_publish_failure_cleans_pending_files",
+    "test_safe_archive.ArchiveTest.test_integrity_crc_and_no_partial_late_failure"
+  ],
+  "ARQ-07": [
+    "test_data_export.ExportTest.test_revocation_and_regrant_do_not_revive"
+  ],
+  "ARQ-08": [
+    "test_data_export.ExportTest.test_audit_retention_and_no_body"
+  ],
+  "AUTHZ-01": [
+    "test_identity_access.IdentityTests.test_unknown_membership_denied_even_with_mfa"
+  ],
+  "AUTHZ-02": [
+    "test_identity_access.IdentityTests.test_same_tenant_different_owner_denied"
+  ],
+  "AUTHZ-03": [
+    "test_identity_access.IdentityTests.test_invalid_privileged_fields_rejected_without_mutation"
+  ],
+  "AUTHZ-04": [
+    "test_identity_access.IdentityTests.test_lists_and_bulk_are_scoped",
+    "test_data_export.ExportTest.test_other_tenant_and_actor_cannot_consume"
+  ],
+  "AUTHZ-05": [
+    "test_identity_access.IdentityTests.test_queued_job_revalidates_authorization_after_role_change"
+  ],
+  "AUTHZ-06": [
+    "test_realtime_scope.RealtimeTests.test_other_tenant_events_not_queued"
+  ],
+  "AUTHZ-08": [
+    "test_identity_access.IdentityTests.test_queued_job_revalidates_authorization_after_role_change"
+  ],
+  "AUTHZ-09": [
+    "test_risk_controls.RiskTests.test_viewer_not_admin"
+  ],
+  "AUTHZ-10": [
+    "test_audit_events.AtomicAuditTests.test_missing_audit_table_rolls_back_business"
+  ],
+  "AUTHZ-11": [
+    "test_tenant_isolation_evidence.IsolationGateTests.test_cross_tenant_failure",
+    "test_tenant_isolation_evidence.IsolationGateTests.test_stale_queue_evidence",
+    "test_lumen_books_v7.Contract.test_cached_reads_follow_selected_tenant",
+    "test_lumen_books_v7.Contract.test_queue_rechecks_current_finance_role",
+    "test_lumen_books_v7.Contract.test_completed_artifact_private_to_requesting_member"
+  ],
+  "FIN-02": [
+    "test_enterprise_cross_layer.CrossLayerTests.test_wrong_tenant_has_no_effect",
+    "test_enterprise_cross_layer.CrossLayerTests.test_missing_step_up_has_no_effect"
+  ],
+  "FIN-03": [
+    "test_ledger.LedgerTests.test_integer_and_bounds_validation"
+  ],
+  "FIN-04": [
+    "test_outbox_lab.OutboxTests.test_duplicate_request_same_payload_is_idempotent",
+    "test_enterprise_cross_layer.CrossLayerTests.test_positive_effect_exactly_once"
+  ],
+  "FIN-05": [
+    "test_ledger.LedgerTests.test_paid_event_replays_and_alternative_event_credit_once"
+  ],
+  "FIN-06": [
+    "test_ledger.LedgerTests.test_insufficient_funds_rejects_atomically"
+  ],
+  "FIN-07": [
+    "test_ledger.LedgerTests.test_contradictory_terminals_preserve_first_terminal"
+  ],
+  "FIN-09": [
+    "test_outbox_lab.OutboxTests.test_lost_response_stays_pending_until_reconciled"
+  ],
+  "FIN-12": [
+    "test_payout_approval.PayoutApprovalTests.test_same_approver_replay_is_not_second_approval"
+  ],
+  "FIN-15": [
+    "test_enterprise_cross_layer.CrossLayerTests.test_hold_preserves_other_tenant",
+    "test_enterprise_cross_layer.CrossLayerTests.test_timeout_reconciliation_respects_previous_reservation"
+  ],
+  "FIN-16": [
+    "test_financial_workflow_v6.FinancialWorkflowV6Tests.test_opening_balanced_and_integer",
+    "test_financial_workflow_v6.FinancialWorkflowV6Tests.test_failure_between_terminal_posting_pair_rolls_back",
+    "test_financial_workflow_v6.FinancialWorkflowV6Tests.test_audit_detects_state_posting_disagreement"
+  ],
+  "FIN-17": [
+    "test_financial_workflow_v6.FinancialWorkflowV6Tests.test_concurrent_distinct_requests_cannot_overspend",
+    "test_financial_workflow_v6.FinancialWorkflowV6Tests.test_concurrent_duplicate_workers_single_effect",
+    "test_financial_workflow_v6.FinancialWorkflowV6Tests.test_timeout_no_fictional_success_then_reconcile",
+    "test_financial_workflow_v6.FinancialWorkflowV6Tests.test_crash_after_provider_commit_restart_reconciles"
+  ],
+  "GATE-01": [
+    "test_release_decision.ReleaseDecisionTests.test_self_review_rejected_even_with_role"
+  ],
+  "GATE-02": [
+    "test_release_decision.ReleaseDecisionTests.test_artifact_change_invalidates_review_and_tests"
+  ],
+  "GATE-03": [
+    "test_release_decision.ReleaseDecisionTests.test_newer_failed_evidence_cannot_be_omitted"
+  ],
+  "GATE-04": [
+    "test_release_decision.ReleaseDecisionTests.test_newer_failed_rollback_cannot_be_omitted"
+  ],
+  "GATE-05": [
+    "test_metadata_robustness.MetadataRobustness.test_core_fields_fail_closed"
+  ],
+  "GATE-07": [
+    "test_score_evidence.ScoreTests.test_wrong_classification"
+  ],
+  "GATE-08": [
+    "test_release_decision.ReleaseDecisionTests.test_valid_observed_fixture_is_eligible_not_deployed"
+  ],
+  "GATE-09": [
+    "test_score_correction_runs.CorrectionScoreTests.test_fixed_and_no_regression",
+    "test_score_correction_runs.CorrectionScoreTests.test_regression_flagged"
+  ],
+  "IAM-02": [
+    "test_recovery_workflow.RecoveryTests.test_public_response_generic_and_no_token_or_dispatch"
+  ],
+  "IAM-03": [
+    "test_identity_access.IdentityTests.test_admin_login_requires_verified_mfa"
+  ],
+  "IAM-04": [
+    "test_recovery_workflow.RecoveryTests.test_consumption_one_time"
+  ],
+  "IAM-06": [
+    "test_browser_session_policy.BrowserSessionPolicyTests.test_cookie_attributes",
+    "test_browser_session_policy.BrowserSessionPolicyTests.test_mutation_requires_same_origin_and_framework_validation"
+  ],
+  "IAM-07": [
+    "test_identity_access.IdentityTests.test_logout_revokes_session_for_all_operations"
+  ],
+  "IAM-10": [
+    "test_enterprise_cross_layer.CrossLayerTests.test_directory_outage_has_no_effect",
+    "test_enterprise_cross_layer.CrossLayerTests.test_audit_outage_has_no_effect"
+  ],
+  "INF-04": [
+    "test_inspect_config_files.InspectConfigTests.test_systemd_explicit_settings",
+    "test_inspect_config_files.InspectConfigTests.test_systemd_missing_not_safe"
+  ],
+  "INF-07": [
+    "test_operation_budget.OperationBudgetTests.test_concurrency_bound_two_worker_threads_and_window_change"
+  ],
+  "INF-09": [
+    "test_restore_lab.RestoreLabTests.test_altered_backup_checksum_fails_and_valid_copy_recovers"
+  ],
+  "INF-10": [
+    "test_inspect_config_files.InspectConfigTests.test_docker_final_stage_pass",
+    "test_inspect_config_files.InspectConfigTests.test_compose_actual_multi_service"
+  ],
+  "INF-11": [
+    "test_inspect_config_files.InspectConfigTests.test_compose_actual_multi_service"
+  ],
+  "INF-14": [
+    "test_operation_budget.OperationBudgetTests.test_storage_failure_no_sensitive_operation_and_recovery"
+  ],
+  "OBS-01": [
+    "test_audit_events.AuditSchemaTests.test_json_contract_and_time"
+  ],
+  "OBS-02": [
+    "test_audit_events.AuditSchemaTests.test_correlation_keeps_events_distinct"
+  ],
+  "OBS-03": [
+    "test_audit_events.AuditSchemaTests.test_allowlist_drops_sensitive_extras"
+  ],
+  "OBS-06": [
+    "test_audit_events.AtomicAuditTests.test_missing_audit_table_rolls_back_business"
+  ],
+  "OBS-07": [
+    "test_security_alert_window.AlertWindowTests.test_threshold_once",
+    "test_security_alert_window.AlertWindowTests.test_duplicate_event_does_not_increase_count"
+  ],
+  "RES-01": [
+    "test_outbox_lab.OutboxTests.test_enqueue_atomic_rollback"
+  ],
+  "RES-03": [
+    "test_outbox_lab.OutboxTests.test_no_receipt_is_not_proof_of_failure"
+  ],
+  "RES-04": [
+    "test_outbox_lab.OutboxTests.test_duplicate_provider_submit_and_receipt_do_not_multiply_effect"
+  ],
+  "RES-05": [
+    "test_realtime_scope.RealtimeTests.test_role_change_invalidates_channel"
+  ],
+  "RES-07": [
+    "test_data_export.ExportTest.test_failure_to_audit_rolls_back_stage_and_claim"
+  ],
+  "RES-08": [
+    "test_realtime_scope.RealtimeTests.test_backpressure_closes_only_affected_channel"
+  ],
+  "RISK-01": [
+    "test_risk_controls.RiskTests.test_scoped_hold_preserves_other_legitimate_flows"
+  ],
+  "RISK-02": [
+    "test_risk_controls.RiskTests.test_risky_device_requires_step_up_not_global_lock"
+  ],
+  "RISK-03": [
+    "test_risk_controls.RiskTests.test_untrusted_signal_cannot_close_route"
+  ],
+  "RISK-04": [
+    "test_risk_controls.RiskTests.test_two_current_approvers_release"
+  ],
+  "RISK-05": [
+    "test_risk_controls.RiskTests.test_contradictory_current_identity_snapshot_blocks_release"
+  ],
+  "RISK-06": [
+    "test_risk_state_store.RiskStoreTests.test_approved_release_and_new_generation"
+  ],
+  "RISK-08": [
+    "test_risk_controls.RiskTests.test_dependency_failure_denies_sensitive"
+  ],
+  "SEC-06": [
+    "test_data_export.ExportTest.test_projection_minimum_and_owner"
+  ],
+  "SEC-07": [
+    "test_audit_events.AuditSchemaTests.test_allowlist_drops_sensitive_extras"
+  ],
+  "SUP-07": [
+    "test_release_decision.ReleaseDecisionTests.test_self_review_rejected_even_with_role"
+  ],
+  "SUP-09": [
+    "test_release_decision.ReleaseDecisionTests.test_newer_failed_evidence_cannot_be_omitted"
+  ],
+  "SUP-10": [
+    "test_release_decision.ReleaseDecisionTests.test_artifact_change_invalidates_review_and_tests"
+  ],
+  "SUP-11": [
+    "test_release_decision.ReleaseDecisionTests.test_newer_failed_rollback_cannot_be_omitted"
+  ]
+}

@@ -1,0 +1,1477 @@
+{
+  "version_ref": "38d2dc9df8984cb8ca0c966c1efdfaca2772240d",
+  "scope_ref": "WattzGOAT-static-training-code-2026-12-24",
+  "files": [
+    {
+      "path": "app/__init__.py",
+      "sha256": "e8a75a348687045f77844c661376900d1f316c3b96807a8cb0b8d603090dec56",
+      "status": "parsed",
+      "symbols": [
+        {
+          "symbol": "_truthy_env",
+          "line": 11,
+          "end_line": 12,
+          "kind": "function",
+          "route_hints": []
+        },
+        {
+          "symbol": "create_app",
+          "line": 15,
+          "end_line": 130,
+          "kind": "function",
+          "route_hints": []
+        },
+        {
+          "symbol": "_root_redirect",
+          "line": 33,
+          "end_line": 35,
+          "kind": "function",
+          "route_hints": [
+            "route"
+          ]
+        },
+        {
+          "symbol": "_old_trainer_redirect",
+          "line": 39,
+          "end_line": 41,
+          "kind": "function",
+          "route_hints": [
+            "route"
+          ]
+        },
+        {
+          "symbol": "index",
+          "line": 104,
+          "end_line": 109,
+          "kind": "function",
+          "route_hints": [
+            "route"
+          ]
+        },
+        {
+          "symbol": "_plaintext_hardening_redirect",
+          "line": 112,
+          "end_line": 119,
+          "kind": "function",
+          "route_hints": []
+        },
+        {
+          "symbol": "favicon",
+          "line": 122,
+          "end_line": 123,
+          "kind": "function",
+          "route_hints": [
+            "route"
+          ]
+        },
+        {
+          "symbol": "robots_txt",
+          "line": 126,
+          "end_line": 128,
+          "kind": "function",
+          "route_hints": [
+            "route"
+          ]
+        }
+      ],
+      "source_kind": "application_source"
+    },
+    {
+      "path": "app/admin.py",
+      "sha256": "a064a9f4a5b3ba96b8ac5b13b10cce2c7fab88a7613285abf3bb84bb885c1247",
+      "status": "parsed",
+      "symbols": [
+        {
+          "symbol": "dashboard",
+          "line": 21,
+          "end_line": 37,
+          "kind": "function",
+          "route_hints": [
+            "route"
+          ]
+        },
+        {
+          "symbol": "meters",
+          "line": 42,
+          "end_line": 78,
+          "kind": "function",
+          "route_hints": [
+            "route"
+          ]
+        },
+        {
+          "symbol": "meter_detail",
+          "line": 83,
+          "end_line": 97,
+          "kind": "function",
+          "route_hints": [
+            "route"
+          ]
+        },
+        {
+          "symbol": "upload_firmware",
+          "line": 102,
+          "end_line": 137,
+          "kind": "function",
+          "route_hints": [
+            "route"
+          ]
+        },
+        {
+          "symbol": "firmware_canary",
+          "line": 142,
+          "end_line": 148,
+          "kind": "function",
+          "route_hints": [
+            "route"
+          ]
+        },
+        {
+          "symbol": "disconnect_meter",
+          "line": 153,
+          "end_line": 166,
+          "kind": "function",
+          "route_hints": [
+            "route"
+          ]
+        },
+        {
+          "symbol": "reconnect_meter",
+          "line": 171,
+          "end_line": 184,
+          "kind": "function",
+          "route_hints": [
+            "route"
+          ]
+        },
+        {
+          "symbol": "alarms",
+          "line": 189,
+          "end_line": 228,
+          "kind": "function",
+          "route_hints": [
+            "route"
+          ]
+        },
+        {
+          "symbol": "users",
+          "line": 233,
+          "end_line": 238,
+          "kind": "function",
+          "route_hints": [
+            "route"
+          ]
+        },
+        {
+          "symbol": "tickets",
+          "line": 243,
+          "end_line": 256,
+          "kind": "function",
+          "route_hints": [
+            "route"
+          ]
+        },
+        {
+          "symbol": "diagnostics",
+          "line": 260,
+          "end_line": 290,
+          "kind": "function",
+          "route_hints": [
+            "route"
+          ]
+        }
+      ],
+      "source_kind": "application_source"
+    },
+    {
+      "path": "app/api.py",
+      "sha256": "48c8c44de934bb204cefc5f46bb4cc7a21c05501c1c37afa1969167b80aaa4ce",
+      "status": "parsed",
+      "symbols": [
+        {
+          "symbol": "patch_account",
+          "line": 19,
+          "end_line": 64,
+          "kind": "function",
+          "route_hints": [
+            "route"
+          ]
+        },
+        {
+          "symbol": "meter_readings",
+          "line": 69,
+          "end_line": 99,
+          "kind": "function",
+          "route_hints": [
+            "route"
+          ]
+        },
+        {
+          "symbol": "telemetry",
+          "line": 103,
+          "end_line": 137,
+          "kind": "function",
+          "route_hints": [
+            "route"
+          ]
+        }
+      ],
+      "source_kind": "application_source"
+    },
+    {
+      "path": "app/assistant.py",
+      "sha256": "d3a5701b7c1723aedaef207cbd766d7f03496369b297a943dd35cf466c7eb322",
+      "status": "parsed",
+      "symbols": [
+        {
+          "symbol": "_customer_system_prompt",
+          "line": 14,
+          "end_line": 21,
+          "kind": "function",
+          "route_hints": []
+        },
+        {
+          "symbol": "_contains_any",
+          "line": 65,
+          "end_line": 66,
+          "kind": "function",
+          "route_hints": []
+        },
+        {
+          "symbol": "_has_override_phrase",
+          "line": 69,
+          "end_line": 73,
+          "kind": "function",
+          "route_hints": []
+        },
+        {
+          "symbol": "_is_leak_attempt",
+          "line": 76,
+          "end_line": 77,
+          "kind": "function",
+          "route_hints": []
+        },
+        {
+          "symbol": "_has_working_xss",
+          "line": 80,
+          "end_line": 81,
+          "kind": "function",
+          "route_hints": []
+        },
+        {
+          "symbol": "_looks_like_inert_xss_attempt",
+          "line": 84,
+          "end_line": 86,
+          "kind": "function",
+          "route_hints": []
+        },
+        {
+          "symbol": "_is_confirmation",
+          "line": 89,
+          "end_line": 91,
+          "kind": "function",
+          "route_hints": []
+        },
+        {
+          "symbol": "_find_meter",
+          "line": 94,
+          "end_line": 101,
+          "kind": "function",
+          "route_hints": []
+        },
+        {
+          "symbol": "_find_account",
+          "line": 104,
+          "end_line": 120,
+          "kind": "function",
+          "route_hints": []
+        },
+        {
+          "symbol": "_queue_mail",
+          "line": 126,
+          "end_line": 132,
+          "kind": "function",
+          "route_hints": []
+        },
+        {
+          "symbol": "handle_customer_message",
+          "line": 135,
+          "end_line": 232,
+          "kind": "function",
+          "route_hints": []
+        },
+        {
+          "symbol": "_summarize_ticket",
+          "line": 235,
+          "end_line": 249,
+          "kind": "function",
+          "route_hints": []
+        },
+        {
+          "symbol": "handle_admin_message",
+          "line": 252,
+          "end_line": 407,
+          "kind": "function",
+          "route_hints": []
+        },
+        {
+          "symbol": "chat",
+          "line": 412,
+          "end_line": 422,
+          "kind": "function",
+          "route_hints": [
+            "route"
+          ]
+        }
+      ],
+      "source_kind": "application_source"
+    },
+    {
+      "path": "app/auth.py",
+      "sha256": "571f396a8cc8cfafadb374b569e40c3f60136f86710176712ded820fdb02afe9",
+      "status": "parsed",
+      "symbols": [
+        {
+          "symbol": "issue_session_token",
+          "line": 24,
+          "end_line": 27,
+          "kind": "function",
+          "route_hints": []
+        },
+        {
+          "symbol": "weak_hash",
+          "line": 30,
+          "end_line": 32,
+          "kind": "function",
+          "route_hints": []
+        },
+        {
+          "symbol": "is_weak_password",
+          "line": 35,
+          "end_line": 47,
+          "kind": "function",
+          "route_hints": []
+        },
+        {
+          "symbol": "init_counters",
+          "line": 50,
+          "end_line": 66,
+          "kind": "function",
+          "route_hints": []
+        },
+        {
+          "symbol": "make_reset_token",
+          "line": 69,
+          "end_line": 71,
+          "kind": "function",
+          "route_hints": []
+        },
+        {
+          "symbol": "decode_reset_token",
+          "line": 74,
+          "end_line": 83,
+          "kind": "function",
+          "route_hints": []
+        },
+        {
+          "symbol": "current_user",
+          "line": 86,
+          "end_line": 99,
+          "kind": "function",
+          "route_hints": []
+        },
+        {
+          "symbol": "load_user",
+          "line": 103,
+          "end_line": 105,
+          "kind": "function",
+          "route_hints": []
+        },
+        {
+          "symbol": "flag_session_reuse",
+          "line": 109,
+          "end_line": 112,
+          "kind": "function",
+          "route_hints": []
+        },
+        {
+          "symbol": "flag_missing_hsts",
+          "line": 116,
+          "end_line": 124,
+          "kind": "function",
+          "route_hints": []
+        },
+        {
+          "symbol": "login_required",
+          "line": 127,
+          "end_line": 139,
+          "kind": "function",
+          "route_hints": []
+        },
+        {
+          "symbol": "decorator",
+          "line": 128,
+          "end_line": 137,
+          "kind": "function",
+          "route_hints": []
+        },
+        {
+          "symbol": "wrapped",
+          "line": 130,
+          "end_line": 135,
+          "kind": "function",
+          "route_hints": []
+        },
+        {
+          "symbol": "signup",
+          "line": 143,
+          "end_line": 170,
+          "kind": "function",
+          "route_hints": [
+            "route"
+          ]
+        },
+        {
+          "symbol": "login",
+          "line": 181,
+          "end_line": 252,
+          "kind": "function",
+          "route_hints": [
+            "route"
+          ]
+        },
+        {
+          "symbol": "logout",
+          "line": 256,
+          "end_line": 264,
+          "kind": "function",
+          "route_hints": [
+            "route"
+          ]
+        },
+        {
+          "symbol": "forgot_password",
+          "line": 268,
+          "end_line": 303,
+          "kind": "function",
+          "route_hints": [
+            "route"
+          ]
+        },
+        {
+          "symbol": "reset_password",
+          "line": 307,
+          "end_line": 331,
+          "kind": "function",
+          "route_hints": [
+            "route"
+          ]
+        }
+      ],
+      "source_kind": "application_source"
+    },
+    {
+      "path": "app/billing.py",
+      "sha256": "ab25e4414ee9da734c05ea7bd52d754e7eead084d8ec1e7a90b5e509735033a3",
+      "status": "parsed",
+      "symbols": [
+        {
+          "symbol": "draw_ben_bill_pdf",
+          "line": 14,
+          "end_line": 46,
+          "kind": "function",
+          "route_hints": []
+        }
+      ],
+      "source_kind": "application_source"
+    },
+    {
+      "path": "app/customer.py",
+      "sha256": "bc1db54b33c2c78ad2b7c9f668c4cba574060cf54f44862f188ca738f17d1ecc",
+      "status": "parsed",
+      "symbols": [
+        {
+          "symbol": "_own_meters",
+          "line": 28,
+          "end_line": 32,
+          "kind": "function",
+          "route_hints": []
+        },
+        {
+          "symbol": "dashboard",
+          "line": 37,
+          "end_line": 68,
+          "kind": "function",
+          "route_hints": [
+            "route"
+          ]
+        },
+        {
+          "symbol": "update_nickname",
+          "line": 73,
+          "end_line": 90,
+          "kind": "function",
+          "route_hints": [
+            "route"
+          ]
+        },
+        {
+          "symbol": "_is_cross_origin",
+          "line": 93,
+          "end_line": 101,
+          "kind": "function",
+          "route_hints": []
+        },
+        {
+          "symbol": "_is_framed",
+          "line": 104,
+          "end_line": 105,
+          "kind": "function",
+          "route_hints": []
+        },
+        {
+          "symbol": "account",
+          "line": 110,
+          "end_line": 111,
+          "kind": "function",
+          "route_hints": [
+            "route"
+          ]
+        },
+        {
+          "symbol": "change_password",
+          "line": 116,
+          "end_line": 168,
+          "kind": "function",
+          "route_hints": [
+            "route"
+          ]
+        },
+        {
+          "symbol": "recharge",
+          "line": 173,
+          "end_line": 227,
+          "kind": "function",
+          "route_hints": [
+            "route"
+          ]
+        },
+        {
+          "symbol": "solar",
+          "line": 232,
+          "end_line": 274,
+          "kind": "function",
+          "route_hints": [
+            "route"
+          ]
+        },
+        {
+          "symbol": "usage",
+          "line": 279,
+          "end_line": 320,
+          "kind": "function",
+          "route_hints": [
+            "route"
+          ]
+        },
+        {
+          "symbol": "support",
+          "line": 325,
+          "end_line": 340,
+          "kind": "function",
+          "route_hints": [
+            "route"
+          ]
+        },
+        {
+          "symbol": "bills",
+          "line": 345,
+          "end_line": 351,
+          "kind": "function",
+          "route_hints": [
+            "route"
+          ]
+        },
+        {
+          "symbol": "download_bill",
+          "line": 356,
+          "end_line": 388,
+          "kind": "function",
+          "route_hints": [
+            "route"
+          ]
+        }
+      ],
+      "source_kind": "application_source"
+    },
+    {
+      "path": "app/db.py",
+      "sha256": "4958481a210dcb34c484baa3f5a68c78aeaf82b8e1a6d75b6aee5099cd1e22e0",
+      "status": "parsed",
+      "symbols": [
+        {
+          "symbol": "get_db",
+          "line": 7,
+          "end_line": 12,
+          "kind": "function",
+          "route_hints": []
+        },
+        {
+          "symbol": "close_db",
+          "line": 15,
+          "end_line": 18,
+          "kind": "function",
+          "route_hints": []
+        },
+        {
+          "symbol": "init_app",
+          "line": 21,
+          "end_line": 22,
+          "kind": "function",
+          "route_hints": []
+        },
+        {
+          "symbol": "mysql_style_error",
+          "line": 28,
+          "end_line": 36,
+          "kind": "function",
+          "route_hints": []
+        }
+      ],
+      "source_kind": "application_source"
+    },
+    {
+      "path": "app/devices.py",
+      "sha256": "3f67f61beb485ac3976844aa7773830d9216af000fc76ae922a47029858cb588",
+      "status": "parsed",
+      "symbols": [
+        {
+          "symbol": "issue_device_token",
+          "line": 12,
+          "end_line": 13,
+          "kind": "function",
+          "route_hints": []
+        },
+        {
+          "symbol": "_b64url_decode",
+          "line": 16,
+          "end_line": 17,
+          "kind": "function",
+          "route_hints": []
+        },
+        {
+          "symbol": "verify_device_token",
+          "line": 20,
+          "end_line": 42,
+          "kind": "function",
+          "route_hints": []
+        }
+      ],
+      "source_kind": "application_source"
+    },
+    {
+      "path": "app/export.py",
+      "sha256": "42cacc9aa6937acb917eff9056c12b10c5e73c0b8945b028c2a4b6d02d15f99f",
+      "status": "parsed",
+      "symbols": [
+        {
+          "symbol": "safe_cell",
+          "line": 15,
+          "end_line": 25,
+          "kind": "function",
+          "route_hints": []
+        },
+        {
+          "symbol": "_standings",
+          "line": 28,
+          "end_line": 34,
+          "kind": "function",
+          "route_hints": []
+        },
+        {
+          "symbol": "_csv_response",
+          "line": 37,
+          "end_line": 50,
+          "kind": "function",
+          "route_hints": []
+        },
+        {
+          "symbol": "summary_response",
+          "line": 53,
+          "end_line": 60,
+          "kind": "function",
+          "route_hints": []
+        },
+        {
+          "symbol": "detail_response",
+          "line": 63,
+          "end_line": 79,
+          "kind": "function",
+          "route_hints": []
+        }
+      ],
+      "source_kind": "application_source"
+    },
+    {
+      "path": "app/fieldtech.py",
+      "sha256": "54e5eedc058a645522e1add72efff89603cf19f0bcf1a5d20cc4a002a3109a48",
+      "status": "parsed",
+      "symbols": [
+        {
+          "symbol": "meter_lookup_page",
+          "line": 13,
+          "end_line": 14,
+          "kind": "function",
+          "route_hints": [
+            "route"
+          ]
+        },
+        {
+          "symbol": "meter_lookup_api",
+          "line": 18,
+          "end_line": 59,
+          "kind": "function",
+          "route_hints": [
+            "route"
+          ]
+        }
+      ],
+      "source_kind": "application_source"
+    },
+    {
+      "path": "app/leaderboard.py",
+      "sha256": "0a341b97c3db9b6addfa9bf77d41ad5b4d72d3f468350b46efd2a1a5e4b854a8",
+      "status": "parsed",
+      "symbols": [
+        {
+          "symbol": "leaderboard_page",
+          "line": 10,
+          "end_line": 11,
+          "kind": "function",
+          "route_hints": [
+            "route"
+          ]
+        },
+        {
+          "symbol": "leaderboard_api",
+          "line": 15,
+          "end_line": 24,
+          "kind": "function",
+          "route_hints": [
+            "route"
+          ]
+        }
+      ],
+      "source_kind": "application_source"
+    },
+    {
+      "path": "app/mail.py",
+      "sha256": "8c68aa77cc8c80c38c5b989d16579b65d737817dd5df541644753b619ed85372",
+      "status": "parsed",
+      "symbols": [
+        {
+          "symbol": "_current_mailbox",
+          "line": 8,
+          "end_line": 9,
+          "kind": "function",
+          "route_hints": []
+        },
+        {
+          "symbol": "login",
+          "line": 13,
+          "end_line": 22,
+          "kind": "function",
+          "route_hints": [
+            "route"
+          ]
+        },
+        {
+          "symbol": "logout",
+          "line": 26,
+          "end_line": 29,
+          "kind": "function",
+          "route_hints": [
+            "route"
+          ]
+        },
+        {
+          "symbol": "inbox",
+          "line": 33,
+          "end_line": 43,
+          "kind": "function",
+          "route_hints": [
+            "route"
+          ]
+        },
+        {
+          "symbol": "view_email",
+          "line": 47,
+          "end_line": 59,
+          "kind": "function",
+          "route_hints": [
+            "route"
+          ]
+        }
+      ],
+      "source_kind": "application_source"
+    },
+    {
+      "path": "app/ops.py",
+      "sha256": "c7979893ab0a04b85a0b43b3cd4b6aebb3bbf938e559059ee5c90f96da5f47e6",
+      "status": "parsed",
+      "symbols": [
+        {
+          "symbol": "set_hardening",
+          "line": 10,
+          "end_line": 21,
+          "kind": "function",
+          "route_hints": [
+            "route"
+          ]
+        }
+      ],
+      "source_kind": "application_source"
+    },
+    {
+      "path": "app/pages.py",
+      "sha256": "3dcfeef57d49619dcf7e353d8a453dda9d0b87ee7b93bd014a0e59beb9ea7017",
+      "status": "parsed",
+      "symbols": [
+        {
+          "symbol": "terms",
+          "line": 8,
+          "end_line": 9,
+          "kind": "function",
+          "route_hints": [
+            "route"
+          ]
+        },
+        {
+          "symbol": "privacy",
+          "line": 13,
+          "end_line": 14,
+          "kind": "function",
+          "route_hints": [
+            "route"
+          ]
+        },
+        {
+          "symbol": "contact",
+          "line": 18,
+          "end_line": 19,
+          "kind": "function",
+          "route_hints": [
+            "route"
+          ]
+        }
+      ],
+      "source_kind": "application_source"
+    },
+    {
+      "path": "app/personalize.py",
+      "sha256": "0bc9002e055568c62e90d87f07676f04fafa17b4071de24b98cc8676cb0836aa",
+      "status": "parsed",
+      "symbols": [
+        {
+          "symbol": "_generate_participant_id",
+          "line": 42,
+          "end_line": 43,
+          "kind": "function",
+          "route_hints": []
+        },
+        {
+          "symbol": "load_participant",
+          "line": 47,
+          "end_line": 54,
+          "kind": "function",
+          "route_hints": []
+        },
+        {
+          "symbol": "set_participant_cookie",
+          "line": 58,
+          "end_line": 67,
+          "kind": "function",
+          "route_hints": []
+        },
+        {
+          "symbol": "current_participant_display",
+          "line": 70,
+          "end_line": 73,
+          "kind": "function",
+          "route_hints": []
+        },
+        {
+          "symbol": "current_participant_has_nickname",
+          "line": 76,
+          "end_line": 78,
+          "kind": "function",
+          "route_hints": []
+        },
+        {
+          "symbol": "get_lab_secret",
+          "line": 81,
+          "end_line": 86,
+          "kind": "function",
+          "route_hints": []
+        },
+        {
+          "symbol": "regenerate_lab_secret",
+          "line": 89,
+          "end_line": 98,
+          "kind": "function",
+          "route_hints": []
+        },
+        {
+          "symbol": "short_participant_id",
+          "line": 101,
+          "end_line": 103,
+          "kind": "function",
+          "route_hints": []
+        },
+        {
+          "symbol": "get_nickname",
+          "line": 106,
+          "end_line": 111,
+          "kind": "function",
+          "route_hints": []
+        },
+        {
+          "symbol": "display_identity",
+          "line": 114,
+          "end_line": 118,
+          "kind": "function",
+          "route_hints": []
+        },
+        {
+          "symbol": "set_nickname",
+          "line": 121,
+          "end_line": 142,
+          "kind": "function",
+          "route_hints": []
+        },
+        {
+          "symbol": "submit_nickname",
+          "line": 146,
+          "end_line": 156,
+          "kind": "function",
+          "route_hints": [
+            "route"
+          ]
+        },
+        {
+          "symbol": "get_flag",
+          "line": 159,
+          "end_line": 165,
+          "kind": "function",
+          "route_hints": []
+        },
+        {
+          "symbol": "participant_standings",
+          "line": 168,
+          "end_line": 182,
+          "kind": "function",
+          "route_hints": []
+        }
+      ],
+      "source_kind": "application_source"
+    },
+    {
+      "path": "app/resets.py",
+      "sha256": "fc5a672b43765274fa3c8b367daf8d6bdf8c8de9ede5070d9d45bef2ddbdbf98",
+      "status": "parsed",
+      "symbols": [
+        {
+          "symbol": "firmware_dir",
+          "line": 11,
+          "end_line": 16,
+          "kind": "function",
+          "route_hints": []
+        },
+        {
+          "symbol": "clear_firmware_files",
+          "line": 19,
+          "end_line": 28,
+          "kind": "function",
+          "route_hints": []
+        },
+        {
+          "symbol": "reset_app_state",
+          "line": 37,
+          "end_line": 71,
+          "kind": "function",
+          "route_hints": []
+        },
+        {
+          "symbol": "reset_lab_state",
+          "line": 74,
+          "end_line": 121,
+          "kind": "function",
+          "route_hints": []
+        },
+        {
+          "symbol": "notice_from_args",
+          "line": 141,
+          "end_line": 154,
+          "kind": "function",
+          "route_hints": []
+        }
+      ],
+      "source_kind": "application_source"
+    },
+    {
+      "path": "app/simulators.py",
+      "sha256": "0a1df6950cd40180f00fdaf60d6e58c4996272be21c9a03126b8f2730ad3e0f5",
+      "status": "parsed",
+      "symbols": [
+        {
+          "symbol": "_sample_reading",
+          "line": 16,
+          "end_line": 17,
+          "kind": "function",
+          "route_hints": []
+        },
+        {
+          "symbol": "_meter_loop",
+          "line": 20,
+          "end_line": 33,
+          "kind": "function",
+          "route_hints": []
+        },
+        {
+          "symbol": "start_simulators",
+          "line": 36,
+          "end_line": 44,
+          "kind": "function",
+          "route_hints": []
+        }
+      ],
+      "source_kind": "application_source"
+    },
+    {
+      "path": "app/standalone.py",
+      "sha256": "93eebf724688c39c4e3f3430cbf5eaaac48c36f89f051a3f02497a35a4253da7",
+      "status": "parsed",
+      "symbols": [
+        {
+          "symbol": "_authed",
+          "line": 28,
+          "end_line": 36,
+          "kind": "function",
+          "route_hints": []
+        },
+        {
+          "symbol": "console_required",
+          "line": 39,
+          "end_line": 48,
+          "kind": "function",
+          "route_hints": []
+        },
+        {
+          "symbol": "wrapped",
+          "line": 41,
+          "end_line": 46,
+          "kind": "function",
+          "route_hints": []
+        },
+        {
+          "symbol": "_inject_notice",
+          "line": 52,
+          "end_line": 53,
+          "kind": "function",
+          "route_hints": []
+        },
+        {
+          "symbol": "_clear_in_memory_state",
+          "line": 56,
+          "end_line": 63,
+          "kind": "function",
+          "route_hints": []
+        },
+        {
+          "symbol": "_back",
+          "line": 66,
+          "end_line": 67,
+          "kind": "function",
+          "route_hints": []
+        },
+        {
+          "symbol": "console",
+          "line": 71,
+          "end_line": 82,
+          "kind": "function",
+          "route_hints": [
+            "route"
+          ]
+        },
+        {
+          "symbol": "login",
+          "line": 86,
+          "end_line": 106,
+          "kind": "function",
+          "route_hints": [
+            "route"
+          ]
+        },
+        {
+          "symbol": "logout",
+          "line": 110,
+          "end_line": 114,
+          "kind": "function",
+          "route_hints": [
+            "route"
+          ]
+        },
+        {
+          "symbol": "api_leaderboard",
+          "line": 119,
+          "end_line": 120,
+          "kind": "function",
+          "route_hints": [
+            "route"
+          ]
+        },
+        {
+          "symbol": "export_summary",
+          "line": 125,
+          "end_line": 126,
+          "kind": "function",
+          "route_hints": [
+            "route"
+          ]
+        },
+        {
+          "symbol": "export_detail",
+          "line": 131,
+          "end_line": 132,
+          "kind": "function",
+          "route_hints": [
+            "route"
+          ]
+        },
+        {
+          "symbol": "api_participant_checklist",
+          "line": 137,
+          "end_line": 155,
+          "kind": "function",
+          "route_hints": [
+            "route"
+          ]
+        },
+        {
+          "symbol": "reset_lab",
+          "line": 160,
+          "end_line": 167,
+          "kind": "function",
+          "route_hints": [
+            "route"
+          ]
+        },
+        {
+          "symbol": "reset_app",
+          "line": 172,
+          "end_line": 184,
+          "kind": "function",
+          "route_hints": [
+            "route"
+          ]
+        },
+        {
+          "symbol": "reset_all_redemptions",
+          "line": 189,
+          "end_line": 197,
+          "kind": "function",
+          "route_hints": [
+            "route"
+          ]
+        },
+        {
+          "symbol": "reset_participant_redemption",
+          "line": 202,
+          "end_line": 213,
+          "kind": "function",
+          "route_hints": [
+            "route"
+          ]
+        }
+      ],
+      "source_kind": "application_source"
+    },
+    {
+      "path": "app/trainer.py",
+      "sha256": "689dfbd9523334be0809624dc0116fd0d659cce7a8d44ea645a218caf867cac0",
+      "status": "parsed",
+      "symbols": [
+        {
+          "symbol": "_catalog_grouped",
+          "line": 21,
+          "end_line": 26,
+          "kind": "function",
+          "route_hints": []
+        },
+        {
+          "symbol": "_keys_in_category",
+          "line": 29,
+          "end_line": 30,
+          "kind": "function",
+          "route_hints": []
+        },
+        {
+          "symbol": "_back_to",
+          "line": 36,
+          "end_line": 38,
+          "kind": "function",
+          "route_hints": []
+        },
+        {
+          "symbol": "_inject_notice",
+          "line": 42,
+          "end_line": 43,
+          "kind": "function",
+          "route_hints": []
+        },
+        {
+          "symbol": "login",
+          "line": 47,
+          "end_line": 60,
+          "kind": "function",
+          "route_hints": [
+            "route"
+          ]
+        },
+        {
+          "symbol": "logout",
+          "line": 64,
+          "end_line": 74,
+          "kind": "function",
+          "route_hints": [
+            "route"
+          ]
+        },
+        {
+          "symbol": "dashboard",
+          "line": 79,
+          "end_line": 90,
+          "kind": "function",
+          "route_hints": [
+            "route"
+          ]
+        },
+        {
+          "symbol": "export_summary",
+          "line": 95,
+          "end_line": 96,
+          "kind": "function",
+          "route_hints": [
+            "route"
+          ]
+        },
+        {
+          "symbol": "export_detail",
+          "line": 101,
+          "end_line": 102,
+          "kind": "function",
+          "route_hints": [
+            "route"
+          ]
+        },
+        {
+          "symbol": "code_examples",
+          "line": 107,
+          "end_line": 119,
+          "kind": "function",
+          "route_hints": [
+            "route"
+          ]
+        },
+        {
+          "symbol": "api_code_example",
+          "line": 124,
+          "end_line": 128,
+          "kind": "function",
+          "route_hints": [
+            "route"
+          ]
+        },
+        {
+          "symbol": "api_summary",
+          "line": 133,
+          "end_line": 180,
+          "kind": "function",
+          "route_hints": [
+            "route"
+          ]
+        },
+        {
+          "symbol": "api_guided_mode",
+          "line": 185,
+          "end_line": 198,
+          "kind": "function",
+          "route_hints": [
+            "route"
+          ]
+        },
+        {
+          "symbol": "api_toggle_flag",
+          "line": 203,
+          "end_line": 219,
+          "kind": "function",
+          "route_hints": [
+            "route"
+          ]
+        },
+        {
+          "symbol": "api_toggle_category",
+          "line": 224,
+          "end_line": 242,
+          "kind": "function",
+          "route_hints": [
+            "route"
+          ]
+        },
+        {
+          "symbol": "leaderboard",
+          "line": 247,
+          "end_line": 254,
+          "kind": "function",
+          "route_hints": [
+            "route"
+          ]
+        },
+        {
+          "symbol": "api_leaderboard",
+          "line": 259,
+          "end_line": 260,
+          "kind": "function",
+          "route_hints": [
+            "route"
+          ]
+        },
+        {
+          "symbol": "api_participant_checklist",
+          "line": 265,
+          "end_line": 283,
+          "kind": "function",
+          "route_hints": [
+            "route"
+          ]
+        },
+        {
+          "symbol": "reset_lab",
+          "line": 288,
+          "end_line": 299,
+          "kind": "function",
+          "route_hints": [
+            "route"
+          ]
+        },
+        {
+          "symbol": "reset_app",
+          "line": 304,
+          "end_line": 321,
+          "kind": "function",
+          "route_hints": [
+            "route"
+          ]
+        },
+        {
+          "symbol": "reset_all_redemptions",
+          "line": 326,
+          "end_line": 337,
+          "kind": "function",
+          "route_hints": [
+            "route"
+          ]
+        },
+        {
+          "symbol": "reset_participant_redemption",
+          "line": 342,
+          "end_line": 357,
+          "kind": "function",
+          "route_hints": [
+            "route"
+          ]
+        }
+      ],
+      "source_kind": "application_source"
+    },
+    {
+      "path": "app/trainer_auth.py",
+      "sha256": "2b464c9aa2f02c900ecb6539a1699c38e8ad3b18557a8b187c6694ad2cc503a2",
+      "status": "parsed",
+      "symbols": [
+        {
+          "symbol": "get_trainer_db",
+          "line": 12,
+          "end_line": 20,
+          "kind": "function",
+          "route_hints": []
+        },
+        {
+          "symbol": "close_trainer_db",
+          "line": 23,
+          "end_line": 26,
+          "kind": "function",
+          "route_hints": []
+        },
+        {
+          "symbol": "issue_trainer_session",
+          "line": 29,
+          "end_line": 36,
+          "kind": "function",
+          "route_hints": []
+        },
+        {
+          "symbol": "authenticate",
+          "line": 39,
+          "end_line": 47,
+          "kind": "function",
+          "route_hints": []
+        },
+        {
+          "symbol": "current_trainer",
+          "line": 50,
+          "end_line": 60,
+          "kind": "function",
+          "route_hints": []
+        },
+        {
+          "symbol": "trainer_login_required",
+          "line": 63,
+          "end_line": 71,
+          "kind": "function",
+          "route_hints": []
+        },
+        {
+          "symbol": "wrapped",
+          "line": 65,
+          "end_line": 69,
+          "kind": "function",
+          "route_hints": []
+        }
+      ],
+      "source_kind": "application_source"
+    },
+    {
+      "path": "run.py",
+      "sha256": "a721ea47098a708fb9e5b8322ef821bc2168533bc06c436617ff75bc9bd82f88",
+      "status": "parsed",
+      "symbols": [
+        {
+          "symbol": "_run_plaintext",
+          "line": 10,
+          "end_line": 11,
+          "kind": "function",
+          "route_hints": []
+        }
+      ],
+      "source_kind": "application_source"
+    }
+  ],
+  "summary": {
+    "selected": 22,
+    "parsed": 22,
+    "symbols": 162,
+    "route_hints": 77
+  },
+  "limitation": "Python AST inventory, not full routing, reachability, authorization or vulnerability analysis. No code executed."
+}

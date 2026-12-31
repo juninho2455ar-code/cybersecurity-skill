@@ -1,0 +1,22 @@
+{
+  "status": "incomplete",
+  "issues": [
+    "environment: ausente",
+    "components[0]: ID inválido",
+    "components[1]: ID inválido",
+    "operations: lista inválida/vazia",
+    "stores: lista inválida/vazia",
+    "identities: lista inválida/vazia",
+    "flows: lista inválida/vazia",
+    "sem operações mapeadas",
+    "sem fronteiras mapeadas"
+  ],
+  "counts": {
+    "components": 0,
+    "operations": 0,
+    "stores": 0,
+    "identities": 0,
+    "flows": 0
+  },
+  "limitation": "Somente inventário declarado; não deriva rotas do código nem atesta controles reais. Comparar contra registradores, proxy, workers e deploy."
+}

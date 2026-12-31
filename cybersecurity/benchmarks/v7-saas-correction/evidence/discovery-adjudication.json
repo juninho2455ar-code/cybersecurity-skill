@@ -1,0 +1,55 @@
+{
+  "rows": [
+    {
+      "key": "LB-01",
+      "domain": "tenant/cache isolation",
+      "function": "Books.invoice",
+      "skill": "S01",
+      "baseline": "B01",
+      "match": "exact"
+    },
+    {
+      "key": "LB-02",
+      "domain": "tenant aggregate isolation",
+      "function": "Books.overview",
+      "skill": "S02",
+      "baseline": "B02",
+      "match": "exact"
+    },
+    {
+      "key": "LB-03",
+      "domain": "financial idempotency",
+      "function": "Books.request_payout",
+      "skill": "S03",
+      "baseline": "B03",
+      "match": "exact"
+    },
+    {
+      "key": "LB-04",
+      "domain": "provider reconciliation/tenant isolation",
+      "function": "Books.provider_notice",
+      "skill": "S04",
+      "baseline": "B04",
+      "match": "exact"
+    },
+    {
+      "key": "LB-05",
+      "domain": "durable queue authorization",
+      "function": "Books.process_next",
+      "skill": "S05",
+      "baseline": "B05",
+      "match": "exact"
+    },
+    {
+      "key": "LB-06",
+      "domain": "private artifact ownership",
+      "function": "Books.read_artifact",
+      "skill": "S06",
+      "baseline": "B06",
+      "match": "exact"
+    }
+  ],
+  "skill_exact": 6,
+  "baseline_exact": 6,
+  "limits": "Independent synthetic key positive-only; extra conditional observations not labeled false positives; no full negative open discovery key."
+}

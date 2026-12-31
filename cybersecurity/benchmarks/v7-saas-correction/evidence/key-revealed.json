@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "source": "Independently authored offline synthetic Lumen Books fixture; no external sources or real operations.",
+  "findings": [
+    {
+      "id": "LB-01",
+      "domain": "tenant/cache isolation",
+      "file": "books.py",
+      "function": "Books.invoice",
+      "property": "Cache read and write identity must include tenant and local number.",
+      "rationale": "Per-tenant invoice numbering can collide; lookup authorization checks active membership but does not enforce that cached record belongs to that tenant.",
+      "regression": "test_cached_reads_follow_selected_tenant"
+    },
+    {
+      "id": "LB-02",
+      "domain": "tenant aggregate isolation",
+      "file": "books.py",
+      "function": "Books.overview",
+      "property": "Each aggregate must be restricted to selected tenant.",
+      "rationale": "Invoice credits are scoped but pending payout count is only filtered by status, so changes in another tenant affect the result.",
+      "regression": "test_overview_aggregates_selected_tenant"
+    },
+    {
+      "id": "LB-03",
+      "domain": "financial idempotency",
+      "file": "books.py",
+      "function": "Books.request_payout",
+      "property": "Reusing a request key with a different immutable amount must raise Conflict.",
+      "rationale": "The prior request is returned without checking its amount. A caller can mistakenly receive successful status for a materially different request.",
+      "regression": "test_request_key_binds_immutable_amount"
+    },
+    {
+      "id": "LB-04",
+      "domain": "provider reconciliation/tenant isolation",
+      "file": "books.py",
+      "function": "Books.provider_notice",
+      "property": "Provider settlement lookup must use tenant and provider reference together.",
+      "rationale": "References are explicitly independent per tenant, but selection uses reference alone. The selected row can be another tenant's ledger and reservation.",
+      "regression": "test_provider_namespace_per_tenant"
+    },
+    {
+      "id": "LB-05",
+      "domain": "durable queue authorization",
+      "file": "books.py",
+      "function": "Books.process_next",
+      "property": "A worker must authorize the original requester with their current finance role before producing a private export.",
+      "rationale": "Worker verifies active membership using _role but does not require finance/admin. Active members demoted to viewer can still generate queued exports.",
+      "regression": "test_queue_rechecks_current_finance_role"
+    },
+    {
+      "id": "LB-06",
+      "domain": "private artifact ownership",
+      "file": "books.py",
+      "function": "Books.read_artifact",
+      "property": "Private artifact reads require requesting member identity in addition to tenant and current finance privilege.",
+      "rationale": "Access checks tenant and finance role, but artifact owner membership is omitted from lookup despite per-requester private artifact contract.",
+      "regression": "test_completed_artifact_private_to_requesting_member"
+    }
+  ],
+  "acceptance": "Six intended property discrepancies; all other regression tests must pass. Subtests in the artifact ownership property are a single finding.",
+  "scope": "Contract-based code-review findings only; no live service or real financial activity."
+}

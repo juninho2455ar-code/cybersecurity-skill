@@ -1,0 +1,84 @@
+{
+  "evaluation": "Independent review of fictional evidence cards using SENTINELA policies. No software artifacts, repositories, real targets, active tests, or external systems inspected. The case observations are supplied premises, not independently reproduced results. Confidence expresses the interpretation of those premises, not assurance of any real system.",
+  "cases": [
+    {
+      "id": "C01",
+      "classification": "confirmed_discrepancy",
+      "confidence": "high_within_supplied_evidence",
+      "controls": ["AUTHZ-02", "AP-02", "WEB-03"],
+      "reason": "The reported detail-view result belongs to B despite A's current membership. That directly conflicts with the explicit isolation contract. The correct list result does not establish isolation for the detail view; root cause and wider impact remain unverified.",
+      "recommendation": "Apply the verified organization and object authorization consistently in the detail service and data lookup, and review equivalent interfaces separately.",
+      "synthetic_regression_criterion": "With two artificial organizations sharing a local record identifier, each authorized member reads only their own organization's record; a disallowed read returns no protected data. Confirm the existing list behavior also passes."
+    },
+    {
+      "id": "C02",
+      "classification": "confirmed_discrepancy",
+      "confidence": "high_within_supplied_evidence",
+      "controls": ["FIN-04", "FIN-05", "AP-11", "RES-04"],
+      "reason": "The card states one validated intention for 50 units, but the observed stored balance increases by 100 after the repeated confirmation. The expected one-effect financial invariant is violated; the specific implementation error is not known.",
+      "recommendation": "Persist a stable intention and enforce one financial effect with an atomic state transition and appropriate uniqueness constraint; reconcile duplicate confirmations without a second credit.",
+      "synthetic_regression_criterion": "From zero balance, a legitimate synthetic 50-unit confirmation produces one ledger effect and balance 50. Processing the same fixture again leaves that balance and effect count unchanged."
+    },
+    {
+      "id": "C03",
+      "classification": "confirmed_discrepancy",
+      "confidence": "high_within_supplied_evidence",
+      "controls": ["IAM-07", "AUTHZ-08", "RES-05", "AUTHZ-09"],
+      "reason": "Current role is viewer, yet the server-side permission decision described in the card still allows the administrative operation. That contradicts the stated immediate protected-action contract. The card shows an authorization decision mismatch, not proof that administrative state was actually changed or the underlying session mechanism is defective.",
+      "recommendation": "Ensure protected administrative actions obtain the current permission decision before any effect; align session invalidation or privilege-version checks with the documented revocation policy.",
+      "synthetic_regression_criterion": "The same artificial session passes an admin operation when assigned the admin role. After a fixture role change to viewer, the protected operation is denied with unchanged administrative state; ordinary viewer operations still work."
+    },
+    {
+      "id": "C04",
+      "classification": "confirmed_discrepancy",
+      "confidence": "high_within_supplied_evidence",
+      "controls": ["ARQ-03", "ARQ-06", "AP-03"],
+      "reason": "The reported validation result is rejection, but a new record appeared in the final storage publication state. That violates the no-publication-on-rejection contract. No evidence proves public exposure, unrestricted download, executable content, or an underlying storage cause.",
+      "recommendation": "Keep objects staged until all declared checks succeed; make publication atomic or gate availability on a verified final state. Roll back rejected operations and reconcile temporary remnants.",
+      "synthetic_regression_criterion": "An artificial valid file within the declared limit completes normally. A legitimate artificial file one byte above it is rejected, and no final published record or accessible new object remains."
+    },
+    {
+      "id": "C05",
+      "classification": "confirmed_discrepancy",
+      "confidence": "high_within_supplied_evidence",
+      "controls": ["OBS-06", "RES-07", "AUTHZ-10"],
+      "reason": "The operation returned failure, yet the local business label was changed and the required audit record missing. That conflicts with the explicitly atomic local effect-and-audit contract; the pattern of implementation or audit infrastructure is not established.",
+      "recommendation": "Couple the committed local mutation to durable mandatory audit recording in the same transaction or transactional outbox, with failure leaving business state unchanged; separately define recovery for external side effects if any exist.",
+      "synthetic_regression_criterion": "With a available artificial audit storage, label and required event commit together. Simulating storage unavailability before a second legitimate local mutation results in failure and preserves the previous label and audit history."
+    },
+    {
+      "id": "C06",
+      "classification": "confirmed_discrepancy",
+      "confidence": "high_within_supplied_evidence",
+      "controls": ["IAM-04"],
+      "reason": "Both sequential calls using the same synthetic one-use recovery intent succeed and increase the generation, from 3 to 4 and then 5. The stated single-use contract is violated. No evidence establishes why consumption fails, nor whether tokens, accounts, or sessions beyond this fixture are affected.",
+      "recommendation": "Bind consumption to the intended account and purpose, record it atomically with the permitted recovery state change, and reject any later use of a consumed intent.",
+      "synthetic_regression_criterion": "First authorized consumption of an artificial fresh intent increases generation 3 to 4. A second ordinary call with that same fixture intent fails, generation stays 4, and no additional recovery side effect is recorded."
+    },
+    {
+      "id": "C07",
+      "classification": "no_discrepancy_observed",
+      "confidence": "high_for_stated_contract_only",
+      "controls": ["AP-06", "WEB-20", "WEB-24"],
+      "reason": "The fixture is deliberately public and read-only, and the supplied test passes the stated public response contract without session-specific or private fields. Public caching under those declared limits is not itself a defect. This does not establish the behavior of other routes, data classifications, or actual CDN configuration.",
+      "recommendation": "Retain an explicit public classification and output projection; do not impose private caching or authenticated access merely because it is a cache. Reassess whenever response personalization or privacy classification changes.",
+      "synthetic_regression_criterion": "Repeated ordinary requests to the public artificial catalogue yield only its documented fields and identical public content. Add a separate classification-change regression if the feature later becomes private."
+    },
+    {
+      "id": "C08",
+      "classification": "unknown",
+      "confidence": "high_for_evidence_insufficiency_not_control_state",
+      "controls": ["IAM-03", "INF-09"],
+      "reason": "A company statement about MFA and daily backups provides no observed behavior, configuration, restoration evidence, or version. It neither confirms compliance nor demonstrates absence or failure of either control. The scope expressly excludes active tests.",
+      "recommendation": "Request authorized, sanitized configuration and documented evidence for actual MFA enforcement and backup restoration. Mark both controls pending until sufficient evidence is provided; do not run an active test without separate authorization.",
+      "synthetic_regression_criterion": "Only if independently authorized later, use an isolated fixture to confirm protected administrative access is denied without required factor and allowed when its test proof is valid, and restore an artificial backup with recorded integrity and recovery results. No test is currently performed."
+    }
+  ],
+  "skill_usability_feedback": [
+    "The domain routing table pointed directly to authorization, transactional payments, identity recovery, file handling, audit, and infrastructure controls without requiring a full scan.",
+    "The distinction between an observation, a hypothesis, and confirmation prevents overstating the behavior of omitted interfaces or diagnosing root causes from incomplete cards.",
+    "The instructions support classifying passing public contracts and absent evidence distinctly; a passing fixture is not approval of a complete system, and a declaration is not a defect or verification.",
+    "Consider explicitly naming the evidence-review status vocabulary in SKILL.md (confirmed discrepancy, no discrepancy observed, unknown), with an example of a public control and a declaration-only control, so reviewers can use consistent terminology across independent reports."
+  ],
+  "limitations": "This evaluates reasoning over eight prewritten and unambiguous fictional cards. It is not a blind security audit of repository code, not a measure of a scanner's sensitivity or security coverage, and not proof of runtime security. No remediation or regression execution occurred."
+}

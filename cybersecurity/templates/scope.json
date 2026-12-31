@@ -1,0 +1,16 @@
+{
+  "project": "preencher",
+  "owner": "preencher",
+  "version": "preencher",
+  "environment": "local",
+  "allowed_targets": [],
+  "excluded_targets": ["production", "third-party"],
+  "allowed_operations": ["read-only source review"],
+  "synthetic_data_only": true,
+  "active_tests_authorized": false,
+  "test_accounts": [],
+  "load_limits": {"requests": 0, "concurrency": 0},
+  "stop_conditions": ["unexpected external connection", "real data", "unexpected mutation"],
+  "recovery_procedure": "preencher",
+  "authorization_reference": "preencher"
+}

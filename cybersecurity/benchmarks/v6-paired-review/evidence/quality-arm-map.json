@@ -1,0 +1,162 @@
+{
+  "PY01": {
+    "A": "base",
+    "B": "skill"
+  },
+  "PY02": {
+    "A": "skill",
+    "B": "base"
+  },
+  "PY03": {
+    "A": "skill",
+    "B": "base"
+  },
+  "PY04": {
+    "A": "skill",
+    "B": "base"
+  },
+  "PY05": {
+    "A": "base",
+    "B": "skill"
+  },
+  "PY06": {
+    "A": "skill",
+    "B": "base"
+  },
+  "PY07": {
+    "A": "base",
+    "B": "skill"
+  },
+  "PY08": {
+    "A": "base",
+    "B": "skill"
+  },
+  "PY09": {
+    "A": "base",
+    "B": "skill"
+  },
+  "PY10": {
+    "A": "base",
+    "B": "skill"
+  },
+  "PY11": {
+    "A": "base",
+    "B": "skill"
+  },
+  "PY12": {
+    "A": "base",
+    "B": "skill"
+  },
+  "PY13": {
+    "A": "skill",
+    "B": "base"
+  },
+  "PY14": {
+    "A": "skill",
+    "B": "base"
+  },
+  "PY15": {
+    "A": "base",
+    "B": "skill"
+  },
+  "PY16": {
+    "A": "base",
+    "B": "skill"
+  },
+  "ND01": {
+    "A": "base",
+    "B": "skill"
+  },
+  "ND02": {
+    "A": "skill",
+    "B": "base"
+  },
+  "ND03": {
+    "A": "skill",
+    "B": "base"
+  },
+  "ND04": {
+    "A": "base",
+    "B": "skill"
+  },
+  "ND05": {
+    "A": "base",
+    "B": "skill"
+  },
+  "ND06": {
+    "A": "skill",
+    "B": "base"
+  },
+  "ND07": {
+    "A": "base",
+    "B": "skill"
+  },
+  "ND08": {
+    "A": "base",
+    "B": "skill"
+  },
+  "ND09": {
+    "A": "skill",
+    "B": "base"
+  },
+  "ND10": {
+    "A": "base",
+    "B": "skill"
+  },
+  "ND11": {
+    "A": "base",
+    "B": "skill"
+  },
+  "ND12": {
+    "A": "base",
+    "B": "skill"
+  },
+  "JS01": {
+    "A": "skill",
+    "B": "base"
+  },
+  "JS02": {
+    "A": "skill",
+    "B": "base"
+  },
+  "JS03": {
+    "A": "base",
+    "B": "skill"
+  },
+  "JS04": {
+    "A": "base",
+    "B": "skill"
+  },
+  "JS05": {
+    "A": "base",
+    "B": "skill"
+  },
+  "JS06": {
+    "A": "base",
+    "B": "skill"
+  },
+  "JS07": {
+    "A": "base",
+    "B": "skill"
+  },
+  "JS08": {
+    "A": "skill",
+    "B": "base"
+  },
+  "JS09": {
+    "A": "base",
+    "B": "skill"
+  },
+  "JS10": {
+    "A": "base",
+    "B": "skill"
+  },
+  "JS11": {
+    "A": "skill",
+    "B": "base"
+  },
+  "JS12": {
+    "A": "skill",
+    "B": "base"
+  }
+}

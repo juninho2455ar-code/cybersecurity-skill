@@ -1,0 +1,17 @@
+{
+  "id":"preencher",
+  "control_ids":[],
+  "version":"preencher",
+  "environment":"local",
+  "scope_ref":"preencher",
+  "synthetic_only":true,
+  "kind":"positive",
+  "expected_behavior":"preencher",
+  "actual_behavior":"nao executado",
+  "command_or_procedure":"preencher",
+  "status":"not_run",
+  "timestamp_utc":null,
+  "evidence_ref":null,
+  "limitations":[],
+  "reviewer":null
+}

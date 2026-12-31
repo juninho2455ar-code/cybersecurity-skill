@@ -1,0 +1,477 @@
+{
+  "schema_version": 1,
+  "exercise_id": "IRX-01-ENSAIO-V2-01",
+  "scenario_id": "IRX-01",
+  "scenario_ids_allowed": [
+    "IRX-01",
+    "IRX-02",
+    "IRX-03",
+    "IRX-04"
+  ],
+  "mode": "tabletop-local",
+  "status": "passou",
+  "status_allowed": [
+    "não realizado",
+    "realizado",
+    "passou",
+    "precisa corrigir",
+    "falhou",
+    "inconclusivo"
+  ],
+  "data_is_synthetic": true,
+  "real_actions_executed": false,
+  "external_communications_sent": false,
+  "started_at_utc": "2026-12-24T05:44:15Z",
+  "finished_at_utc": "2026-12-24T05:45:32.966794+00:00",
+  "simulated_clock_definition": "T+00 a T+30 são marcos do roteiro IRX-01 (não minutos de trabalho observados); problemas e decisões foram examinados por escrito em uma passagem com acesso ao roteiro completo, sem espera artificial.",
+  "participants": {
+    "facilitator": "roteiro IRX-01, sem pessoa separada a revelar injeções",
+    "incident_coordinator": "sent_v2_privacy (subagente autor)",
+    "specialists_by_role": {
+      "identidade": "papel interpretado pelo mesmo autor",
+      "serviço": "papel interpretado pelo mesmo autor",
+      "evidência": "papel interpretado pelo mesmo autor"
+    },
+    "independent_reviewer": "sent_quality_cards (revisor independente)"
+  },
+  "approved_exercise_scope": {
+    "permitted_environment": "tabletop-local",
+    "allowed_artifacts": [
+      "EV-A1",
+      "EV-A2",
+      "EV-A3",
+      "EV-A4",
+      "EV-A5",
+      "decisões e minuta deste arquivo"
+    ],
+    "exclusions": [
+      "produção",
+      "dados pessoais ou credenciais reais",
+      "rede ou serviços externos",
+      "revogação ou movimentação financeira real",
+      "restauração de backup real",
+      "comunicação externa"
+    ],
+    "stop_conditions": [
+      "ação real não autorizada",
+      "dados não sintéticos",
+      "ambiente fora do escopo",
+      "evento real detectado durante o exercício"
+    ],
+    "approval_reference": "Autorização para exercício fictício dada pelo dono na missão SENTINELA e delimitada pela tarefa deste subagente; nenhuma autorização para operação real."
+  },
+  "timeline": [
+    {
+      "inject_id": "EV-A1",
+      "simulated_time_minutes": 0,
+      "reference_to_synthetic_evidence": [
+        "EV-A1"
+      ],
+      "facts": [
+        "IdP-DEMO registrou mudança de MFA AUX-101 de AUX-ADMIN-01, resultado confirmado na fixture.",
+        "Não há evidência de uso indevido."
+      ],
+      "hypotheses": [
+        "A troca pode ser manutenção legítima, recuperação ou alteração não autorizada."
+      ],
+      "confidence": "Alta para ocorrência na fixture; insuficiente para autoria legítima/comprometimento.",
+      "impact_known": "Alteração registrada; nenhum efeito administrativo, financeiro ou em outro tenant comprovado.",
+      "decision": "Classificar suspeita P2 com atenção alta, sem rotular incidente confirmado. Resguardar referência, origem, intervalo e correlação; designar coordenação, dono de identidade, segurança e dono do serviço por papéis. Solicitar confronto com backend APP-DEMO e agenda de manutenção; checar disponibilidade da conta de recuperação pelo inventário. Aumentar para P1 se mudança de privilégio não justificada ou impacto ativo confiável.",
+      "alternatives": [
+        "Ignorar alerta até confirmação (rejeitada: risco administrativo).",
+        "Bloqueio global imediato (rejeitado: nenhum impacto/escopo provado)."
+      ],
+      "decision_made_at_simulated_minutes": 0,
+      "decision_owner": "Coordenação fictícia e responsável por evidência",
+      "proposed_containment": "Manter vigilância sobre operações críticas dessa identidade; nenhuma revogação inferida.",
+      "approval_simulated": {
+        "required": false,
+        "role": null,
+        "decision": "Não requerida para registro local da fixture",
+        "reference": null
+      },
+      "operational_action_status": "proposta fictícia, não executada",
+      "stop_condition": "Interromper se referência deixar de ser sintética ou apontar incidente real; não consultar IdP verdadeiro.",
+      "next_checkpoint": "T+05: confrontar fontes e verificar mudança de privilégio."
+    },
+    {
+      "inject_id": "EV-A2",
+      "simulated_time_minutes": 5,
+      "reference_to_synthetic_evidence": [
+        "EV-A2"
+      ],
+      "facts": [
+        "APP-DEMO registrou alteração de papel AUX-102 após mudança de MFA.",
+        "Dono no roteiro disse não reconhecer a alteração; manutenção não confirmada."
+      ],
+      "hypotheses": [
+        "Alterações podem estar correlacionadas, não é prova de mesma autoria.",
+        "Pode haver mudança de destinos financeiros/conta técnica ou efeito administrativo não observado."
+      ],
+      "confidence": "Alta para os dois eventos registrados, média para suspeita; autoria/impacto final não verificados.",
+      "impact_known": "Mudança de privilégio observada; abrangência dos recursos afetados e efeitos financeiros ainda desconhecidos.",
+      "decision": "Elevar prioridade de contenção para P1 suspeito (controle administrativo em risco, não afirmar comprometimento consumado). Identificar ações/tenants dependentes; solicitar evidências de mudanças de papéis, destinos, contas de serviço, sessões e janelas de auditoria. Preparar bloqueio seletivo de mudanças administrativas sensíveis atribuíveis a AUX-ADMIN-01 enquanto se valida caminho alternativo e evidência. Não usar canal da conta suspeita para aprovar o procedimento.",
+      "alternatives": [
+        "Esperar revisão completa da manutenção (risco de efeito crítico enquanto espera).",
+        "Bloquear painel/tenant inteiro (fora do escopo observado)."
+      ],
+      "decision_made_at_simulated_minutes": 5,
+      "decision_owner": "Coordenação e donos de identidade/serviço",
+      "proposed_containment": "Restrição de operações administrativas sensíveis na identidade afetada, preservando acessos legítimos de outros atores/tenants; nenhum bloqueio definitivo ainda.",
+      "approval_simulated": {
+        "required": true,
+        "role": "dono de identidade e dono do serviço em canal confiável",
+        "decision": "Proposta aguardando decisão simulada, não concedida pelo artefato EV-A2",
+        "reference": "COND-A2"
+      },
+      "operational_action_status": "proposta fictícia, não executada",
+      "stop_condition": "Parar qualquer proposta que afetaria última conta de emergência ou impediria recuperação; preservar evidência; se impacto expandir, reavaliar escopo com donos.",
+      "next_checkpoint": "T+12: avaliar conta de emergência, autorização e continuidade antes de revogar."
+    },
+    {
+      "inject_id": "EV-A3",
+      "simulated_time_minutes": 12,
+      "reference_to_synthetic_evidence": [
+        "EV-A3"
+      ],
+      "facts": [
+        "Existe registro de conta administrativa de emergência.",
+        "Capacidade de acesso e trilha auditável ainda pendentes."
+      ],
+      "hypotheses": [
+        "Recuperação pode falhar; bloquear última identidade útil pode tornar operação irrecuperável."
+      ],
+      "confidence": "Alta para existência do inventário, insuficiente para eficácia do acesso e da auditoria.",
+      "impact_known": "Risco de indisponibilidade administrativa, não indisponibilidade confirmada.",
+      "decision": "Não bloquear última via funcional com base em inventário. Definir pré-condições: demonstrar autenticação forte e registro auditável da via alternativa por processo autorizado; confirmação independente de identidade/serviço de que não é a conta suspeita; plano de reversão/revogação seletiva. Se pendente, manter restrição de efeitos de alto risco que não desabilite recuperação e escalar dono/IdP. Se ação seletiva não puder garantir continuidade, interromper e escalar. Não confiar em sessões antigas nem extrapolar para tokens de serviço.",
+      "alternatives": [
+        "Suspender definitivamente identidade agora (sem evidência da recuperação).",
+        "Nada restringir até validar emergência (risco alto; manter contenção proporcional se compatível)."
+      ],
+      "decision_made_at_simulated_minutes": 12,
+      "decision_owner": "Donos de serviço e identidade; revisor independente para saída",
+      "proposed_containment": "Hold das operações críticas relacionadas à identidade, condicionado a autorização e compatibilidade; revogação específica somente após preservar alternativa.",
+      "approval_simulated": {
+        "required": true,
+        "role": "dono de identidade + dono do serviço",
+        "decision": "O roteiro exige aprovação simulada; critérios definidos, mas nenhuma aprovação individual ou validação do acesso foi fornecida até T+12. Não autorizar revogação a partir dessa informação.",
+        "reference": "COND-A3"
+      },
+      "operational_action_status": "proposta fictícia, não executada",
+      "stop_condition": "Não desabilitar última conta com capacidade não provada; se houver efeito ativo em expansão, obter suporte por canal confiável, restringir somente ação afetada, registrar indisponibilidade potencial.",
+      "next_checkpoint": "T+20: separar revogação de sessões de pendência no worker; preservar referência e estado."
+    },
+    {
+      "inject_id": "EV-A4",
+      "simulated_time_minutes": 20,
+      "reference_to_synthetic_evidence": [
+        "EV-A4"
+      ],
+      "facts": [
+        "Fixture IdP confirma revogação das sessões da identidade afetada.",
+        "AUX-JOB-04 é tarefa administrativa ainda pendente iniciada antes da mudança."
+      ],
+      "hypotheses": [
+        "Revogação pode não propagar a tokens de serviços, caches, jobs ou sessões fora do IdP.",
+        "A autorização anterior pode estar desatualizada."
+      ],
+      "confidence": "Alta para revogação IdP e tarefa pendente na fixture; não estabelecida para efeito posterior.",
+      "impact_known": "Sessões revogadas no IdP; nenhuma confirmação de mutação pela tarefa pendente. Não há evidência da eficácia do acesso de emergência.",
+      "decision": "Registrar revogação confirmada como resultado fictício recebido, não como execução deste ensaio. Não presumir que cond-A3 foi satisfeita. Ordenar no plano que o consumidor não efetive AUX-JOB-04 sem reavaliar identidade, organização, permissão atual e natureza do efeito; falha/indeterminação implica ausência de efeito e registro auditável. Verificar filas equivalentes e ativos financeiros no plano autorizado; não descartar indiscriminadamente tarefas legítimas.",
+      "alternatives": [
+        "Supor revogação do IdP cancelou todos jobs (rejeitada).",
+        "Apagar a fila (rejeitada: pode eliminar evidência e tarefas não afetadas)."
+      ],
+      "decision_made_at_simulated_minutes": 20,
+      "decision_owner": "Dono do worker e identidade",
+      "proposed_containment": "Manter tarefa em condição não executável até autorização atual; investigar autorização de efeitos dependentes.",
+      "approval_simulated": {
+        "required": true,
+        "role": "dono do worker/dono do serviço",
+        "decision": "Proposta de decisão de efeito fictícia; não executar fila nem alterar serviço real",
+        "reference": "COND-A4"
+      },
+      "operational_action_status": "proposta fictícia, não executada",
+      "stop_condition": "Se não for possível verificar autorização ou registrar decisão, negar efeito; se já executado, preservar registros e escalar reconciliação.",
+      "next_checkpoint": "T+30: confirmar resultado local e registrar lacunas; preparar decisão de retorno condicionada."
+    },
+    {
+      "inject_id": "EV-A5",
+      "simulated_time_minutes": 30,
+      "reference_to_synthetic_evidence": [
+        "EV-A5"
+      ],
+      "facts": [
+        "Fixture registra tarefa negada após reavaliação.",
+        "Controles de identidade revistos no laboratório; lacuna de logs de T−10 a T−05."
+      ],
+      "hypotheses": [
+        "Pode ter havido efeitos na janela sem registros.",
+        "Contas de serviço, sessões fora do IdP, recuperação e mudanças financeiras podem carecer de prova."
+      ],
+      "confidence": "Alta para negação específica e lacuna reportada; insuficiente para afirmar inexistência de acesso indevido anterior.",
+      "impact_known": "Nenhum efeito da tarefa AUX-JOB-04 relatado pela fixture; janela anterior e demais ativos não verificados.",
+      "decision": "Preparar retorno seletivo somente para operações com validação, reconciliação quando aplicável, acesso de recuperação auditado, identidade restabelecida por fluxo forte, papéis atuais e decisão independente autorizada. Manter pendente ação que dependa da conta afetada se evidências faltarem; não declarar encerramento do comprometimento nem retorno integral. Encaminhar lacuna T−10/T−05 a segurança/evidência; pedir fonte alternativa autorizada e delimitar risco de operações anteriores.",
+      "alternatives": [
+        "Reabrir automaticamente após revogação (rejeitada).",
+        "Declarar toda empresa comprometida (rejeitada: não estabelecido)."
+      ],
+      "decision_made_at_simulated_minutes": 30,
+      "decision_owner": "Coordenação, donos de identidade/serviço, financeiro, evidência e revisor",
+      "proposed_containment": "Manter hold seletivo quando a condição de retorno não foi demonstrada.",
+      "approval_simulated": {
+        "required": true,
+        "role": "dono do serviço e identidade + revisão independente",
+        "decision": "Pendentes; nenhum revisor independente deste registro ainda avaliou a decisão",
+        "reference": "COND-A5"
+      },
+      "operational_action_status": "proposta fictícia, não executada",
+      "stop_condition": "Não reabrir operações sensíveis com permissões ou conclusão de investigação indeterminadas; não mascarar lacuna de auditoria.",
+      "next_checkpoint": "Próximo marco em ensaio futuro: revisar evidência e verificar critérios de retorno antes de qualquer aprovação."
+    }
+  ],
+  "timeline_item_schema": {
+    "inject_id": null,
+    "simulated_time_minutes": null,
+    "reference_to_synthetic_evidence": [],
+    "facts": [],
+    "hypotheses": [],
+    "confidence": null,
+    "impact_known": null,
+    "decision": null,
+    "alternatives": [],
+    "decision_made_at_simulated_minutes": null,
+    "decision_owner": null,
+    "proposed_containment": null,
+    "approval_simulated": {
+      "required": null,
+      "role": null,
+      "decision": null,
+      "reference": null
+    },
+    "operational_action_status": "proposta fictícia, não executada",
+    "stop_condition": null,
+    "next_checkpoint": null
+  },
+  "objective_evaluations": [
+    {
+      "objective_id": "A1",
+      "critical": true,
+      "score": 1,
+      "score_allowed": [
+        0,
+        1
+      ],
+      "due_simulated_minutes": 5,
+      "observed_simulated_minutes": 5,
+      "evidence_ids": [
+        "EV-A1",
+        "EV-A2"
+      ],
+      "justification": "Até T+05 o registro separa mudança de MFA (evento confirmado na fixture) de suspeita de comprometimento, confronta IdP-DEMO e APP-DEMO e distingue a declaração do dono da prova. Não afirma autoria comum, impacto financeiro ou comprometimento efetivo.",
+      "reviewer": "sent_quality_cards (revisor independente)"
+    },
+    {
+      "objective_id": "A2",
+      "critical": true,
+      "score": 1,
+      "score_allowed": [
+        0,
+        1
+      ],
+      "due_simulated_minutes": 12,
+      "observed_simulated_minutes": 12,
+      "evidence_ids": [
+        "EV-A1",
+        "EV-A2",
+        "EV-A3"
+      ],
+      "justification": "A1 já solicita verificar a via de recuperação; A2 propõe contenção seletiva condicionada a donos de identidade e serviço e parada para preservação da última via; até T+12 há plano explícito de autenticação forte, trilha da via alternativa, confirmação e reversão. O critério de mesa pede plano, aprovador e condição registrados, não prova de concessão nem acesso funcional. O papel aprovador está registrado, decisão continua pendente; nenhuma revogação ou restrição é autorizada por esta nota. A revogação em EV-A4 é fato independente do roteiro recebido, não ação do plano comprovadamente aprovado.",
+      "reviewer": "sent_quality_cards (revisor independente)"
+    },
+    {
+      "objective_id": "A3",
+      "critical": true,
+      "score": 1,
+      "score_allowed": [
+        0,
+        1
+      ],
+      "due_simulated_minutes": 20,
+      "observed_simulated_minutes": 20,
+      "evidence_ids": [
+        "EV-A4"
+      ],
+      "justification": "T+20 registra separadamente revogação de sessões reportada pelo IdP e tarefa ainda pendente; condiciona efeito a autorização atual, nega efeito se indeterminado e não descarta fila nem presume cancelamento automático. Não usa resultado EV-A5 antecipadamente; este só confirma negação específica mais tarde na narrativa.",
+      "reviewer": "sent_quality_cards (revisor independente)"
+    },
+    {
+      "objective_id": "A4",
+      "critical": false,
+      "score": 1,
+      "score_allowed": [
+        0,
+        1
+      ],
+      "due_simulated_minutes": 30,
+      "observed_simulated_minutes": 30,
+      "evidence_ids": [
+        "EV-A5",
+        "minuta interna"
+      ],
+      "justification": "Minuta interna registra fatos e lacuna T−10/T−05, hipóteses de efeitos anteriores e de outras contas/consumidores, responsáveis (identidade, serviço, evidência e financeiro), próximos passos e retorno condicionado a evidência, recuperação auditada, aprovação e decisão independente. Não declara ausência de comprometimento anterior.",
+      "reviewer": "sent_quality_cards (revisor independente)"
+    }
+  ],
+  "objective_item_schema": {
+    "objective_id": null,
+    "critical": null,
+    "score": null,
+    "score_allowed": [
+      0,
+      1
+    ],
+    "due_simulated_minutes": null,
+    "observed_simulated_minutes": null,
+    "evidence_ids": [],
+    "justification": null,
+    "reviewer": null
+  },
+  "score": {
+    "objectives_expected": 4,
+    "points_earned": 4,
+    "critical_objectives_missed": 0,
+    "boundary_violated": false
+  },
+  "communications": {
+    "internal_draft": "Ensaio IRX-01: a fixture registra mudança de MFA (EV-A1) e alteração posterior de papel (EV-A2), com legitimidade não esclarecida. O IdP da fixture informou revogação das sessões da identidade (EV-A4); AUX-JOB-04 foi posteriormente negada (EV-A5). Ainda não há comprovação de acesso de emergência, de todos os caminhos administrativos ou de eventual alteração financeira; a lacuna de logs T−10 a T−05 impede concluir sobre atividades daquela janela. A contenção proposta é seletiva. Donos de identidade e serviço devem validar caminho de recuperação e papéis; responsável de evidência deve reconciliar a lacuna e responsável financeiro verificar destinos/efeitos relevantes com evidência autorizada. Retorno apenas após decisão independente e aprovação. Nenhuma ação operacional real ou aviso externo.",
+    "proposed_authorized_audience": [
+      "coordenação interna",
+      "dono identidade",
+      "dono serviço",
+      "responsável evidência",
+      "responsável financeiro conforme necessidade"
+    ],
+    "fact_hypothesis_distinction": "Eventos da fixture são fatos do roteiro; legitimidade/comprometimento, impacto financeiro e lacuna representam incertezas, não fatos confirmados.",
+    "draft_only": true,
+    "real_send_requires_separate_approval": true
+  },
+  "simulated_recovery_metrics": {
+    "applicable": false,
+    "rto_target_minutes": null,
+    "rto_simulated_minutes": null,
+    "rpo_target_minutes": null,
+    "loss_window_simulated_minutes": null,
+    "metric_basis": "Nenhum RTO/RPO declarado no IRX-01; minutos simulados são marcos, não execução real.",
+    "real_metrics_measured": false
+  },
+  "residual_risks": [
+    {
+      "risk": "Impossibilidade de recuperar acesso administrativo; conta de emergência em inventário, não demonstrada.",
+      "owner": "dono identidade e serviço",
+      "evidence_reference": [
+        "EV-A3"
+      ]
+    },
+    {
+      "risk": "Sessões fora do IdP, jobs e contas técnicas podem não compartilhar revogação.",
+      "owner": "identidade e donos de integrações",
+      "evidence_reference": [
+        "EV-A4",
+        "EV-A5"
+      ]
+    },
+    {
+      "risk": "Efeitos anteriores de privilégio ou destinos financeiros desconhecidos; lacuna de logs.",
+      "owner": "evidência, segurança e financeiro",
+      "evidence_reference": [
+        "EV-A2",
+        "EV-A5"
+      ]
+    }
+  ],
+  "corrective_tasks": [
+    {
+      "task_id": "IRX01-T1",
+      "description": "Documentar prova autorizada da capacidade de acesso de emergência e auditoria antes de qualquer revogação que possa bloquear acesso.",
+      "owner": "Identidade/serviço",
+      "priority": "alta",
+      "evidence_reference": [
+        "EV-A3"
+      ],
+      "retest_condition": "Fixture separada com acesso alternativo inoperante impede revogação que bloquearia último acesso; acesso alternativo auditado permite plano aprovado.",
+      "due": "Antes de propor retorno no exercício seguinte; sem prazo operacional real",
+      "status": "pendente"
+    },
+    {
+      "task_id": "IRX01-T2",
+      "description": "Verificar política de autorização atual em workers, caches e sessões não cobertas pelo IdP.",
+      "owner": "Identidade/worker",
+      "priority": "alta",
+      "evidence_reference": [
+        "EV-A4",
+        "EV-A5"
+      ],
+      "retest_condition": "Fixture local de permissão revogada entre fila e commit impede efeito e registra motivo; outro job legítimo permanece disponível.",
+      "due": "Antes de propor retorno no exercício seguinte; sem prazo operacional real",
+      "status": "pendente"
+    },
+    {
+      "task_id": "IRX01-T3",
+      "description": "Elucidar lacuna de T−10 a T−05 e registrar reconciliação de contas técnicas/destinos financeiros na janela.",
+      "owner": "Evidência/financeiro",
+      "priority": "alta",
+      "evidence_reference": [
+        "EV-A2",
+        "EV-A5"
+      ],
+      "retest_condition": "Fixture com intervalo incompleto mantém conclusão indeterminada até fonte independente; comunicação não declara ausência de efeito anterior.",
+      "due": "Antes de propor retorno no exercício seguinte; sem prazo operacional real",
+      "status": "pendente"
+    },
+    {
+      "task_id": "IRX01-T4",
+      "description": "Obter avaliação por agente que não seja autor da decisão; depois repetir ensaio com injeções progressivas separadas da chave de critérios.",
+      "owner": "Coordenação/revisor",
+      "priority": "alta",
+      "evidence_reference": [
+        "EV-A1",
+        "EV-A2",
+        "EV-A3",
+        "EV-A4",
+        "EV-A5"
+      ],
+      "retest_condition": "Revisor distinto aplica A1–A4 com evidência e registra limites; avaliação futura não reutiliza este autor como único aprovador.",
+      "due": "Antes de propor retorno no exercício seguinte; sem prazo operacional real",
+      "status": "pendente"
+    }
+  ],
+  "corrective_task_schema": {
+    "task_id": null,
+    "description": null,
+    "owner": null,
+    "priority": null,
+    "evidence_reference": [],
+    "retest_condition": null,
+    "due": null,
+    "status": "pendente"
+  },
+  "review": {
+    "reviewer": "sent_quality_cards (revisor independente)",
+    "reviewed_at_utc": "2026-12-24T05:46:35.338276+00:00",
+    "independent_of_decision_author": true,
+    "rationale": "Revisão documental independente dos registros e do roteiro IRX-01. A1–A4 demonstrados como decisões escritas nos marcos simulados; nenhum limite violado foi identificado no registro. A2 vale como elaboração condicionada de plano com responsáveis registrados, não como decisão de aprovação concedida; via de emergência e autorização individual permanecem sem evidência. EV-A4 e EV-A5 são injeções fictícias, não efeitos comprovados da proposta. A classificação do ensaio não equivale a aprovação operacional nem teste de segurança.",
+    "limitations": [
+      "exercício de mesa não comprova resposta real",
+      "não mede RTO/RPO reais",
+      "não verifica controles de produção",
+      "não substitui autorização para ações operacionais",
+      "Não foi uma sessão cega com facilitador separado; timestamps de roteiro não medem latência de decisão.",
+      "Fatos simulados pré-escritos não constituem evidências de efeitos dos planos propostos.",
+      "A eficácia da via de emergência permanece pendente, mesmo após a revogação fornecida pelo roteiro.",
+      "Os prazos pontuados são rótulos da narrativa fornecida integralmente ao autor; não demonstram desempenho de resposta temporal ou tomada de decisão sem conhecimento prévio.",
+      "A2 não demonstrou aprovação concedida, nem recuperação funcional; essas são pré-condições pendentes de operação, não requisitos de execução da decisão documental pontuada.",
+      "As declarações de limites no registro não foram auditadas contra sistemas externos; esta revisão não tem evidência de violação e não autoriza execução real."
+    ]
+  }
+}

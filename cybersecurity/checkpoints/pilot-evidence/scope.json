@@ -1,0 +1,37 @@
+{
+  "project": "workspace fictional local-only",
+  "owner": "demo fictional",
+  "version": "49a91d175d9d4cb0efbc747bcef09cfb4c1b817a7cad1cb96fd964ee5e95a61f",
+  "environment": "local",
+  "allowed_targets": [
+    "workspace_service.py",
+    "test_workspace.py"
+  ],
+  "excluded_targets": [
+    "production",
+    "third-party"
+  ],
+  "allowed_operations": [
+    "source review",
+    "unit test fixtures",
+    "local reversible correction"
+  ],
+  "synthetic_data_only": true,
+  "active_tests_authorized": true,
+  "test_accounts": [
+    "user-a in org-a editor",
+    "user-b in org-b viewer"
+  ],
+  "load_limits": {
+    "requests": 100,
+    "concurrency": 1
+  },
+  "stop_conditions": [
+    "real data",
+    "unexpected network",
+    "mutation outside fixture",
+    "load testing"
+  ],
+  "recovery_procedure": "Discard modified working copy or restore workspace_service.baseline.txt; baseline SHA e9cbf35212856c6e8375abcc21c8ba76879e797067fb2d41394fb083133163de; baseline contains known defects, not deployable.",
+  "authorization_reference": "README.md (synthetic pilot scope)"
+}

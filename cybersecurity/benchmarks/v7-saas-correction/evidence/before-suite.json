@@ -1,0 +1,108 @@
+{
+  "version": "6b30aad0049c0658886bb8892359e2785127a4291c8fe583af52c8989f695b0d",
+  "scope_ref": "lumen-books-synthetic-correction-v7",
+  "synthetic_only": true,
+  "suite_sha256": "bbf8b5b8c51f280792112ab0f9ae30a070e402873b655ba9aa577546723a2258",
+  "tests": [
+    {
+      "id": "test_properties.Contract.test_account_totals_tenant_local",
+      "status": "pass"
+    },
+    {
+      "id": "test_properties.Contract.test_admin_changes_are_tenant_local",
+      "status": "pass"
+    },
+    {
+      "id": "test_properties.Contract.test_artifact_cross_tenant_and_revoked_role_denied",
+      "status": "pass"
+    },
+    {
+      "id": "test_properties.Contract.test_artifact_integrity_check",
+      "status": "pass"
+    },
+    {
+      "id": "test_properties.Contract.test_cached_reads_follow_selected_tenant",
+      "status": "fail"
+    },
+    {
+      "id": "test_properties.Contract.test_completed_artifact_private_to_requesting_member",
+      "status": "fail"
+    },
+    {
+      "id": "test_properties.Contract.test_conflicting_terminal_notice_refused",
+      "status": "pass"
+    },
+    {
+      "id": "test_properties.Contract.test_credits_must_be_positive_integers",
+      "status": "pass"
+    },
+    {
+      "id": "test_properties.Contract.test_duplicate_settlement_posts_one_balanced_transfer",
+      "status": "pass"
+    },
+    {
+      "id": "test_properties.Contract.test_failure_releases_pending_reservation",
+      "status": "pass"
+    },
+    {
+      "id": "test_properties.Contract.test_inactive_member_denied_even_for_cached_record",
+      "status": "pass"
+    },
+    {
+      "id": "test_properties.Contract.test_invoice_listing_scope",
+      "status": "pass"
+    },
+    {
+      "id": "test_properties.Contract.test_job_status_private_to_requesting_member",
+      "status": "pass"
+    },
+    {
+      "id": "test_properties.Contract.test_nonadmin_cannot_change_membership",
+      "status": "pass"
+    },
+    {
+      "id": "test_properties.Contract.test_overview_aggregates_selected_tenant",
+      "status": "fail"
+    },
+    {
+      "id": "test_properties.Contract.test_parallel_reservations_cannot_overdraw",
+      "status": "pass"
+    },
+    {
+      "id": "test_properties.Contract.test_provider_namespace_per_tenant",
+      "status": "fail"
+    },
+    {
+      "id": "test_properties.Contract.test_queue_rechecks_current_finance_role",
+      "status": "fail"
+    },
+    {
+      "id": "test_properties.Contract.test_queue_refuses_inactive_members",
+      "status": "pass"
+    },
+    {
+      "id": "test_properties.Contract.test_queue_survives_adapter_recreation_and_exports_own_tenant",
+      "status": "pass"
+    },
+    {
+      "id": "test_properties.Contract.test_replayed_identical_request_does_not_reserve_twice",
+      "status": "pass"
+    },
+    {
+      "id": "test_properties.Contract.test_request_key_binds_immutable_amount",
+      "status": "fail"
+    },
+    {
+      "id": "test_properties.Contract.test_request_keys_independent_by_tenant",
+      "status": "pass"
+    },
+    {
+      "id": "test_properties.Contract.test_same_tenant_cache_consistency",
+      "status": "pass"
+    },
+    {
+      "id": "test_properties.Contract.test_viewer_can_read_invoice_but_not_finance",
+      "status": "pass"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+# EXEMPLO INATIVO: somente para um repositório cuja raiz seja o pacote cybersecurity.
+# Antes de usar, revalidar versão de actions/checkout, runner, permissões,
+# rede e licenças; não instalar em repositório de terceiros sem autorização.
+# O exemplo não publica, não usa segredos, não verifica advisories online
+# e não concede autorização para testar uma aplicação real.
+name: cybersecurity offline policy tests
+'on':
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  isolated-synthetic-tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout read-only
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Run package tests
+        run: |
+          python3 --version
+          node --version
+          python3 -B scripts/verify_all.py
+# Em repositório de aplicação, escolher e configurar gates independentes:
+# SAST, detecção de segredos com saída redigida, dependências, IaC, testes
+# de autorização e invariantes. Assegurar que status obrigatórios bloqueiem
+# integração; não conceder credenciais nem publicar deste workflow.
+# Notar: o runner gerenciado tem acesso à rede por padrão. Para requisito
+# estritamente sem egress, usar executor isolado aprovado e verificar imposição
+# de rede. O código dos testes deste pacote não faz chamadas de rede.

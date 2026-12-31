@@ -1,0 +1,12 @@
+{
+  "status": "approved_in_scope",
+  "blockers": [],
+  "unknowns": [],
+  "notes": [],
+  "counts": {
+    "controls": 10,
+    "tests": 3,
+    "findings": 2
+  },
+  "limitation": "Validação de metadados; não autentica evidência nem comprova proteção real."
+}

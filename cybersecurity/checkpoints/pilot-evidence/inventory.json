@@ -1,0 +1,47 @@
+{
+  "project": "workspace fictional",
+  "version": "49a91d175d9d4cb0efbc747bcef09cfb4c1b817a7cad1cb96fd964ee5e95a61f",
+  "environments": [
+    "local python stdlib synthetic"
+  ],
+  "components": [
+    "Workspace service: in-memory records and audit",
+    "trusted synthetic Actor adapter"
+  ],
+  "routes_and_methods": [
+    "read(actor,record)",
+    "rename(actor,record,label)",
+    "export(actor)"
+  ],
+  "admin_interfaces": [],
+  "databases": [],
+  "caches": [],
+  "queues_workers": [],
+  "file_stores": [],
+  "scheduled_jobs": [],
+  "webhooks_integrations": [],
+  "exposed_services": [],
+  "identity_systems": [
+    "fixture membership provisioned internally; Actor context is not a request body"
+  ],
+  "service_accounts": [],
+  "delivery_pipelines": [],
+  "data_classes": [
+    "synthetic labels",
+    "synthetic owner/tenant references",
+    "synthetic audit tuples"
+  ],
+  "secrets_names_and_owners_only": [],
+  "unknowns": [
+    "production identity/authentication/session/revocation infrastructure not provided",
+    "actual storage/audit durability not provided",
+    "real transport/egress deployment not present"
+  ],
+  "evidence_references": [
+    "README.md",
+    "workspace_service.py",
+    "test_workspace.py",
+    "baseline-tests.log",
+    "final-tests.log"
+  ]
+}

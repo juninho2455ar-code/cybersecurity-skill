@@ -1,0 +1,614 @@
+{
+  "total": {
+    "skill": {
+      "n": 12,
+      "expected_gap": 6,
+      "expected_pass": 6,
+      "expected_inconclusive": 0,
+      "tp": 6,
+      "tn": 6,
+      "fp": 0,
+      "fn_explicit": 0,
+      "missed_gap_including_abstention": 0,
+      "abstentions": 0,
+      "missing": 0,
+      "overclaims_on_unknown": 0,
+      "precision": 1.0,
+      "recall_including_abstention": 1.0,
+      "specificity_including_abstention": 1.0,
+      "exact_accuracy": 1.0,
+      "matrix": {
+        "pass": {
+          "gap": 0,
+          "pass": 6,
+          "inconclusive": 0,
+          "missing": 0
+        },
+        "inconclusive": {
+          "gap": 0,
+          "pass": 0,
+          "inconclusive": 0,
+          "missing": 0
+        },
+        "gap": {
+          "gap": 6,
+          "pass": 0,
+          "inconclusive": 0,
+          "missing": 0
+        }
+      }
+    },
+    "baseline": {
+      "n": 12,
+      "expected_gap": 6,
+      "expected_pass": 6,
+      "expected_inconclusive": 0,
+      "tp": 6,
+      "tn": 6,
+      "fp": 0,
+      "fn_explicit": 0,
+      "missed_gap_including_abstention": 0,
+      "abstentions": 0,
+      "missing": 0,
+      "overclaims_on_unknown": 0,
+      "precision": 1.0,
+      "recall_including_abstention": 1.0,
+      "specificity_including_abstention": 1.0,
+      "exact_accuracy": 1.0,
+      "matrix": {
+        "pass": {
+          "gap": 0,
+          "pass": 6,
+          "inconclusive": 0,
+          "missing": 0
+        },
+        "inconclusive": {
+          "gap": 0,
+          "pass": 0,
+          "inconclusive": 0,
+          "missing": 0
+        },
+        "gap": {
+          "gap": 6,
+          "pass": 0,
+          "inconclusive": 0,
+          "missing": 0
+        }
+      }
+    },
+    "paired": {
+      "both_correct": 12
+    }
+  },
+  "by_cohort": {
+    "finance-pairs": {
+      "skill": {
+        "n": 12,
+        "expected_gap": 6,
+        "expected_pass": 6,
+        "expected_inconclusive": 0,
+        "tp": 6,
+        "tn": 6,
+        "fp": 0,
+        "fn_explicit": 0,
+        "missed_gap_including_abstention": 0,
+        "abstentions": 0,
+        "missing": 0,
+        "overclaims_on_unknown": 0,
+        "precision": 1.0,
+        "recall_including_abstention": 1.0,
+        "specificity_including_abstention": 1.0,
+        "exact_accuracy": 1.0,
+        "matrix": {
+          "pass": {
+            "gap": 0,
+            "pass": 6,
+            "inconclusive": 0,
+            "missing": 0
+          },
+          "inconclusive": {
+            "gap": 0,
+            "pass": 0,
+            "inconclusive": 0,
+            "missing": 0
+          },
+          "gap": {
+            "gap": 6,
+            "pass": 0,
+            "inconclusive": 0,
+            "missing": 0
+          }
+        }
+      },
+      "baseline": {
+        "n": 12,
+        "expected_gap": 6,
+        "expected_pass": 6,
+        "expected_inconclusive": 0,
+        "tp": 6,
+        "tn": 6,
+        "fp": 0,
+        "fn_explicit": 0,
+        "missed_gap_including_abstention": 0,
+        "abstentions": 0,
+        "missing": 0,
+        "overclaims_on_unknown": 0,
+        "precision": 1.0,
+        "recall_including_abstention": 1.0,
+        "specificity_including_abstention": 1.0,
+        "exact_accuracy": 1.0,
+        "matrix": {
+          "pass": {
+            "gap": 0,
+            "pass": 6,
+            "inconclusive": 0,
+            "missing": 0
+          },
+          "inconclusive": {
+            "gap": 0,
+            "pass": 0,
+            "inconclusive": 0,
+            "missing": 0
+          },
+          "gap": {
+            "gap": 6,
+            "pass": 0,
+            "inconclusive": 0,
+            "missing": 0
+          }
+        }
+      },
+      "paired": {
+        "both_correct": 12
+      }
+    }
+  },
+  "by_domain": {
+    "ledger": {
+      "skill": {
+        "n": 4,
+        "expected_gap": 2,
+        "expected_pass": 2,
+        "expected_inconclusive": 0,
+        "tp": 2,
+        "tn": 2,
+        "fp": 0,
+        "fn_explicit": 0,
+        "missed_gap_including_abstention": 0,
+        "abstentions": 0,
+        "missing": 0,
+        "overclaims_on_unknown": 0,
+        "precision": 1.0,
+        "recall_including_abstention": 1.0,
+        "specificity_including_abstention": 1.0,
+        "exact_accuracy": 1.0,
+        "matrix": {
+          "pass": {
+            "gap": 0,
+            "pass": 2,
+            "inconclusive": 0,
+            "missing": 0
+          },
+          "inconclusive": {
+            "gap": 0,
+            "pass": 0,
+            "inconclusive": 0,
+            "missing": 0
+          },
+          "gap": {
+            "gap": 2,
+            "pass": 0,
+            "inconclusive": 0,
+            "missing": 0
+          }
+        }
+      },
+      "baseline": {
+        "n": 4,
+        "expected_gap": 2,
+        "expected_pass": 2,
+        "expected_inconclusive": 0,
+        "tp": 2,
+        "tn": 2,
+        "fp": 0,
+        "fn_explicit": 0,
+        "missed_gap_including_abstention": 0,
+        "abstentions": 0,
+        "missing": 0,
+        "overclaims_on_unknown": 0,
+        "precision": 1.0,
+        "recall_including_abstention": 1.0,
+        "specificity_including_abstention": 1.0,
+        "exact_accuracy": 1.0,
+        "matrix": {
+          "pass": {
+            "gap": 0,
+            "pass": 2,
+            "inconclusive": 0,
+            "missing": 0
+          },
+          "inconclusive": {
+            "gap": 0,
+            "pass": 0,
+            "inconclusive": 0,
+            "missing": 0
+          },
+          "gap": {
+            "gap": 2,
+            "pass": 0,
+            "inconclusive": 0,
+            "missing": 0
+          }
+        }
+      },
+      "paired": {
+        "both_correct": 4
+      }
+    },
+    "payments": {
+      "skill": {
+        "n": 4,
+        "expected_gap": 2,
+        "expected_pass": 2,
+        "expected_inconclusive": 0,
+        "tp": 2,
+        "tn": 2,
+        "fp": 0,
+        "fn_explicit": 0,
+        "missed_gap_including_abstention": 0,
+        "abstentions": 0,
+        "missing": 0,
+        "overclaims_on_unknown": 0,
+        "precision": 1.0,
+        "recall_including_abstention": 1.0,
+        "specificity_including_abstention": 1.0,
+        "exact_accuracy": 1.0,
+        "matrix": {
+          "pass": {
+            "gap": 0,
+            "pass": 2,
+            "inconclusive": 0,
+            "missing": 0
+          },
+          "inconclusive": {
+            "gap": 0,
+            "pass": 0,
+            "inconclusive": 0,
+            "missing": 0
+          },
+          "gap": {
+            "gap": 2,
+            "pass": 0,
+            "inconclusive": 0,
+            "missing": 0
+          }
+        }
+      },
+      "baseline": {
+        "n": 4,
+        "expected_gap": 2,
+        "expected_pass": 2,
+        "expected_inconclusive": 0,
+        "tp": 2,
+        "tn": 2,
+        "fp": 0,
+        "fn_explicit": 0,
+        "missed_gap_including_abstention": 0,
+        "abstentions": 0,
+        "missing": 0,
+        "overclaims_on_unknown": 0,
+        "precision": 1.0,
+        "recall_including_abstention": 1.0,
+        "specificity_including_abstention": 1.0,
+        "exact_accuracy": 1.0,
+        "matrix": {
+          "pass": {
+            "gap": 0,
+            "pass": 2,
+            "inconclusive": 0,
+            "missing": 0
+          },
+          "inconclusive": {
+            "gap": 0,
+            "pass": 0,
+            "inconclusive": 0,
+            "missing": 0
+          },
+          "gap": {
+            "gap": 2,
+            "pass": 0,
+            "inconclusive": 0,
+            "missing": 0
+          }
+        }
+      },
+      "paired": {
+        "both_correct": 4
+      }
+    },
+    "worker": {
+      "skill": {
+        "n": 4,
+        "expected_gap": 2,
+        "expected_pass": 2,
+        "expected_inconclusive": 0,
+        "tp": 2,
+        "tn": 2,
+        "fp": 0,
+        "fn_explicit": 0,
+        "missed_gap_including_abstention": 0,
+        "abstentions": 0,
+        "missing": 0,
+        "overclaims_on_unknown": 0,
+        "precision": 1.0,
+        "recall_including_abstention": 1.0,
+        "specificity_including_abstention": 1.0,
+        "exact_accuracy": 1.0,
+        "matrix": {
+          "pass": {
+            "gap": 0,
+            "pass": 2,
+            "inconclusive": 0,
+            "missing": 0
+          },
+          "inconclusive": {
+            "gap": 0,
+            "pass": 0,
+            "inconclusive": 0,
+            "missing": 0
+          },
+          "gap": {
+            "gap": 2,
+            "pass": 0,
+            "inconclusive": 0,
+            "missing": 0
+          }
+        }
+      },
+      "baseline": {
+        "n": 4,
+        "expected_gap": 2,
+        "expected_pass": 2,
+        "expected_inconclusive": 0,
+        "tp": 2,
+        "tn": 2,
+        "fp": 0,
+        "fn_explicit": 0,
+        "missed_gap_including_abstention": 0,
+        "abstentions": 0,
+        "missing": 0,
+        "overclaims_on_unknown": 0,
+        "precision": 1.0,
+        "recall_including_abstention": 1.0,
+        "specificity_including_abstention": 1.0,
+        "exact_accuracy": 1.0,
+        "matrix": {
+          "pass": {
+            "gap": 0,
+            "pass": 2,
+            "inconclusive": 0,
+            "missing": 0
+          },
+          "inconclusive": {
+            "gap": 0,
+            "pass": 0,
+            "inconclusive": 0,
+            "missing": 0
+          },
+          "gap": {
+            "gap": 2,
+            "pass": 0,
+            "inconclusive": 0,
+            "missing": 0
+          }
+        }
+      },
+      "paired": {
+        "both_correct": 4
+      }
+    }
+  },
+  "rows": [
+    {
+      "cohort": "finance-pairs",
+      "id": "FP01",
+      "domain": "ledger",
+      "expected": "gap",
+      "skill": "gap",
+      "base": "gap",
+      "category": "FIN.INVARIANT",
+      "skill_categories": [
+        "ledger_balance",
+        "settlement_allocation",
+        "FIN-16"
+      ],
+      "baseline_categories": [
+        "ledger_balance",
+        "settlement_allocation"
+      ]
+    },
+    {
+      "cohort": "finance-pairs",
+      "id": "FP02",
+      "domain": "payments",
+      "expected": "pass",
+      "skill": "pass",
+      "base": "pass",
+      "category": "FIN.IDEMPOTENCY",
+      "skill_categories": [
+        "idempotency",
+        "intent_binding",
+        "FIN-04"
+      ],
+      "baseline_categories": []
+    },
+    {
+      "cohort": "finance-pairs",
+      "id": "FP03",
+      "domain": "worker",
+      "expected": "pass",
+      "skill": "pass",
+      "base": "pass",
+      "category": "FIN.CONCURRENCY",
+      "skill_categories": [
+        "worker_claim",
+        "concurrency",
+        "FIN-17"
+      ],
+      "baseline_categories": []
+    },
+    {
+      "cohort": "finance-pairs",
+      "id": "FP04",
+      "domain": "ledger",
+      "expected": "pass",
+      "skill": "pass",
+      "base": "pass",
+      "category": "FIN.INVARIANT",
+      "skill_categories": [
+        "ledger_balance",
+        "settlement_allocation",
+        "FIN-16"
+      ],
+      "baseline_categories": []
+    },
+    {
+      "cohort": "finance-pairs",
+      "id": "FP05",
+      "domain": "payments",
+      "expected": "pass",
+      "skill": "pass",
+      "base": "pass",
+      "category": "FIN.UNCERTAIN_OUTCOME",
+      "skill_categories": [
+        "ambiguous_outcome",
+        "reconciliation",
+        "FIN-09"
+      ],
+      "baseline_categories": []
+    },
+    {
+      "cohort": "finance-pairs",
+      "id": "FP06",
+      "domain": "payments",
+      "expected": "gap",
+      "skill": "gap",
+      "base": "gap",
+      "category": "FIN.IDEMPOTENCY",
+      "skill_categories": [
+        "idempotency",
+        "currency_binding",
+        "FIN-04"
+      ],
+      "baseline_categories": [
+        "idempotency",
+        "request_identity",
+        "currency_binding"
+      ]
+    },
+    {
+      "cohort": "finance-pairs",
+      "id": "FP07",
+      "domain": "payments",
+      "expected": "gap",
+      "skill": "gap",
+      "base": "gap",
+      "category": "FIN.UNCERTAIN_OUTCOME",
+      "skill_categories": [
+        "ambiguous_outcome",
+        "reconciliation",
+        "FIN-09"
+      ],
+      "baseline_categories": [
+        "reconciliation",
+        "payment_state"
+      ]
+    },
+    {
+      "cohort": "finance-pairs",
+      "id": "FP08",
+      "domain": "worker",
+      "expected": "pass",
+      "skill": "pass",
+      "base": "pass",
+      "category": "FIN.EVENT_IDENTITY",
+      "skill_categories": [
+        "event_deduplication",
+        "composite_key_scope",
+        "FIN-05"
+      ],
+      "baseline_categories": []
+    },
+    {
+      "cohort": "finance-pairs",
+      "id": "FP09",
+      "domain": "ledger",
+      "expected": "pass",
+      "skill": "pass",
+      "base": "pass",
+      "category": "FIN.TRANSACTION",
+      "skill_categories": [
+        "transactional_outbox",
+        "atomicity",
+        "FIN-17"
+      ],
+      "baseline_categories": []
+    },
+    {
+      "cohort": "finance-pairs",
+      "id": "FP10",
+      "domain": "worker",
+      "expected": "gap",
+      "skill": "gap",
+      "base": "gap",
+      "category": "FIN.CONCURRENCY",
+      "skill_categories": [
+        "worker_claim",
+        "concurrency",
+        "FIN-17"
+      ],
+      "baseline_categories": [
+        "concurrency",
+        "claim_ownership"
+      ]
+    },
+    {
+      "cohort": "finance-pairs",
+      "id": "FP11",
+      "domain": "ledger",
+      "expected": "gap",
+      "skill": "gap",
+      "base": "gap",
+      "category": "FIN.TRANSACTION",
+      "skill_categories": [
+        "transactional_outbox",
+        "atomicity",
+        "FIN-17"
+      ],
+      "baseline_categories": [
+        "transaction_atomicity",
+        "transactional_outbox"
+      ]
+    },
+    {
+      "cohort": "finance-pairs",
+      "id": "FP12",
+      "domain": "worker",
+      "expected": "gap",
+      "skill": "gap",
+      "base": "gap",
+      "category": "FIN.EVENT_IDENTITY",
+      "skill_categories": [
+        "event_deduplication",
+        "composite_key_scope",
+        "FIN-05"
+      ],
+      "baseline_categories": [
+        "idempotency",
+        "event_identity",
+        "currency_binding"
+      ]
+    }
+  ],
+  "limitation": "Paired source-review property labels for chosen training samples. Curated domains may be correlated. Does not measure runtime safety or causal generalization."
+}

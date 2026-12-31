@@ -1,0 +1,22 @@
+# V2 — revisão independente do domínio finito de decisão de risco
+
+- Escopo: leitura de `examples/risk_controls.py`, `tests/test_risk_decision_properties.py`, `tests/test_risk_controls.py` e `policies/risk-response.md`; somente guardas locais com identidades e sinais fictícios.
+- Execução autorizada: `python -B -m unittest discover -s tests -p 'test_risk_decision_properties.py' -v` → 1 teste aprovado, com as 6.400 combinações verificadas pelo teste; `python -B -m unittest discover -s tests -p 'test_risk_controls.py' -v` → 23 testes aprovados.
+- Nenhuma rede, credencial, sistema real ou teste ativo externo. Nenhum código de implementação alterado.
+
+## Domínio e conclusão
+
+O produto de 5 papéis × 4 escopos × 6 variáveis booleanas × 5 sinais (incluindo ausência de sinal) contém exatamente 6.400 combinações. Uma guarda nova por combinação evita influência de casos anteriores. O conjunto contém contexto válido e inválido, leitura usual e sensível, escopos administração e financeiro, fator recente, dependências de identidade/auditoria e hold. Para READ, o eixo hold representa tentativas sem hold efetivo; o domínio conta combinações declaradas, não 6.400 estados semanticamente distintos. O teste direcionado `test_read_hold_not_available` confirma diretamente a recusa de hold de READ.
+
+O oráculo condiz com a ordem de decisão da política local: identidade e papel atuais antes de sinal/hold; alerta de credencial atual impede ALLOW na leitura autenticada ordinária (STEP_UP); SENSITIVE_READ aplica autorização, fator recente e dependências críticas; hold não concede acesso; ADMIN/FINANCIAL aplicam os mesmos requisitos apropriados; identidades ausentes/inativas, outras organizações e papéis desconhecidos não recebem privilégio. HOLD e STEP_UP são resultados não autorizativos e não devem ser tratados como autorização pelo chamador.
+
+Nenhuma concessão indevida dentro dos casos definidos pelo modelo, nem discrepância confirmada entre o comportamento testado e a política local declarada.
+
+## Reservas e melhorias de clareza
+
+1. **Qualidade do oráculo:** as regras esperadas estão escritas em teste separado e a tabela papel × escopo é explícita. Ainda assim, a cadeia de precedência reproduz de maneira muito próxima a implementação. O teste demonstra concordância com a decisão declarada e cobertura combinatória desse domínio, não independência forte do modelo de segurança nem correção da política escolhida. Uma tabela normativa explícita e invariantes em testes separados reduziriam chance de falha compartilhada.
+2. **RISK-02 — decisão de política a esclarecer:** o texto geral diz que dispositivo não reconhecido aciona verificação proporcional. No fixture, um sinal UNKNOWN_DEVICE sem outros riscos não provoca STEP_UP em READ de baixo risco; ADMIN/FINANCIAL/SENSITIVE_READ provocam. READ também pode continuar quando só a auditoria da operação sensível está indisponível. Isso é compatível com continuidade proporcional e distinção entre leituras ordinárias/sensíveis, se assumido explicitamente que READ é baixo risco, que esse sinal isolado não exige novo fator nessa categoria e que a dependência de auditoria não é mandatória para essa leitura. Documentar essa tabela de comportamento explicitamente evita uma interpretação diferente; não há evidência aqui de violação confirmada de um contrato específico de READ.
+3. **Origem e identidade do alerta:** `decide` recebe um Signal já associado ao contexto pela fixture; não modela prova de procedência ou o vínculo real de um alerta de credenciais ao sujeito. `signal` trabalha com holds por tenant/escopo e marcador de origem confiável. Isso está dentro da limitação didática documentada; não se conclui que o vínculo de identidade, ingestão, transporte ou persistência foi implementado/validado.
+4. **Cobertura não incluída no produto cartesiano:** entradas malformadas fora dos enums/booleanos, sinais simultâneos, mudança de contexto concorrente entre decisão e efeito, revogação distribuída, persistência, fonte de identidade real e integração de chamadas. Alguns casos de formato, revogação e gerenciamento de hold têm testes específicos; todos os demais permanecem fora da garantia deste laboratório.
+
+Conclusão: validação sintética aprovada para o domínio finito e testes locais executados; sugestões acima de documentação/qualidade de oráculo, sem falha adicional confirmada. Não constitui validação de aplicação real, disponibilidade efetiva, autenticação, fonte de alertas, isolamento distribuído ou atomicidade com efeitos.

@@ -1,0 +1,90 @@
+{
+  "groups": {
+    "identidade_sessoes": {
+      "n": 9,
+      "positives": 5,
+      "negatives": 4,
+      "skill_correct": 9,
+      "baseline_correct": 9,
+      "case_ids": [
+        "PY01",
+        "PY05",
+        "PY07",
+        "PY09",
+        "ND05",
+        "ND06",
+        "ND07",
+        "JS07",
+        "JS08"
+      ]
+    },
+    "outras_propriedades": {
+      "n": 14,
+      "positives": 7,
+      "negatives": 7,
+      "skill_correct": 14,
+      "baseline_correct": 14,
+      "case_ids": [
+        "PY02",
+        "PY03",
+        "PY04",
+        "PY06",
+        "PY08",
+        "PY10",
+        "PY11",
+        "PY12",
+        "PY13",
+        "PY14",
+        "PY15",
+        "PY16",
+        "ND09",
+        "ND12"
+      ]
+    },
+    "isolamento_conta": {
+      "n": 3,
+      "positives": 1,
+      "negatives": 2,
+      "skill_correct": 3,
+      "baseline_correct": 3,
+      "case_ids": [
+        "ND01",
+        "JS01",
+        "JS10"
+      ]
+    },
+    "autorizacao": {
+      "n": 7,
+      "positives": 3,
+      "negatives": 4,
+      "skill_correct": 7,
+      "baseline_correct": 7,
+      "case_ids": [
+        "ND02",
+        "ND03",
+        "ND08",
+        "JS04",
+        "JS05",
+        "JS06",
+        "JS11"
+      ]
+    },
+    "pagamentos_integridade_negocio": {
+      "n": 7,
+      "positives": 4,
+      "negatives": 3,
+      "skill_correct": 7,
+      "baseline_correct": 7,
+      "case_ids": [
+        "ND04",
+        "ND10",
+        "ND11",
+        "JS02",
+        "JS03",
+        "JS09",
+        "JS12"
+      ]
+    }
+  },
+  "note": "Group labels assigned for presentation after frozen predictions; original curator domain metrics remain in score.json. Payment group includes business rules/privacy, not all withdrawals. No score changed."
+}

@@ -1,0 +1,106 @@
+{
+  "cases": [
+    {
+      "id": "ND01",
+      "predicted": "pass",
+      "categories": ["CWE-639"],
+      "evidence": "app/routes/index.js:47; app/routes/session.js:36-42; app/routes/profile.js:13-22; app/data/profile-dao.js:94-99",
+      "rationale": "The registered logged-in display path extracts userId solely from the session, parses it as an integer and queries the users collection by that ID. No request target ID participates in the selection.",
+      "mitigation": "Retain the session-derived database filter and login gate; validate the session identity and handle missing records safely."
+    },
+    {
+      "id": "ND02",
+      "predicted": "pass",
+      "categories": ["CWE-915"],
+      "evidence": "app/routes/index.js:48; app/routes/profile.js:40-50,78-90; app/data/profile-dao.js:42-66,78-82",
+      "rationale": "The handler picks named profile fields, extracts the account ID from the session, and the DAO assembles a new object from the allowed fields only. The database $set uses that object with fixed property names, excluding top-level _id, isAdmin and password.",
+      "mitigation": "Keep explicit field selection and introduce strict scalar type schemas for profile values; keep role and credential changes in separate controlled endpoints."
+    },
+    {
+      "id": "ND03",
+      "predicted": "gap",
+      "categories": ["CWE-862", "CWE-285"],
+      "evidence": "app/views/layout.html:48-51; app/routes/index.js:24-27,55-56; app/routes/session.js:25-42; app/routes/benefits.js:13-25,29-53; app/data/benefits-dao.js:15-29",
+      "rationale": "The navigation conditions the Benefits link on the administrator flag. Both active Benefits routes use only a login gate, not the available role-check middleware. Neither handler nor DAO checks the requesting principal's role; setting an administrator template variable is not authorization.",
+      "mitigation": "Require an independently verified administrator role for both server methods, deny by default and test that ordinary users cannot read or modify Benefits."
+    },
+    {
+      "id": "ND04",
+      "predicted": "gap",
+      "categories": ["CWE-20"],
+      "evidence": "app/views/benefits.html:54-57; app/routes/benefits.js:29-35; app/data/benefits-dao.js:23-29",
+      "rationale": "The browser form uses a date input but the server extracts benefitStartDate and passes it directly to a database $set without checking calendar validity or even scalar format.",
+      "mitigation": "Validate an explicit canonical date format and real Gregorian calendar day at the server boundary, plus any business date range; reject invalid values before persistence."
+    },
+    {
+      "id": "ND05",
+      "predicted": "gap",
+      "categories": ["CWE-384"],
+      "evidence": "app/routes/index.js:34; app/routes/session.js:53-62,99-118; server.js:77-85; app/routes/session.js:234-243 (separate signup path)",
+      "rationale": "The successful login callback directly assigns user._id to the existing session. The Express session middleware creates and maintains sessions, but the active login path never calls its regeneration operation. Signup calls regeneration separately and does not change the login behavior.",
+      "mitigation": "Regenerate the session after successful credential validation and establish the authenticated identity only after successful regeneration; handle failures without granting access."
+    },
+    {
+      "id": "ND06",
+      "predicted": "pass",
+      "categories": ["CWE-613"],
+      "evidence": "app/routes/index.js:41; app/routes/session.js:121-123; server.js:77-102",
+      "rationale": "The logout handler calls req.session.destroy and places the redirect within its callback. This demonstrates invocation of server-side destruction before the normal redirect; it does not demonstrate handling of a destruction error.",
+      "mitigation": "Keep callback sequencing, check destruction errors and clear the session cookie; verify revocation in the selected session store."
+    },
+    {
+      "id": "ND07",
+      "predicted": "gap",
+      "categories": ["CWE-204"],
+      "evidence": "app/data/user-dao.js:70-87; app/routes/session.js:59-65,82-98; app/views/login.html:98-103",
+      "rationale": "Credential validation distinguishes absent users from invalid passwords and sends different loginError strings in the respective branches, which the login template displays to the user.",
+      "mitigation": "Render a uniform public error for both cases, keep specific details only in protected logs, and review timing and status consistency separately."
+    },
+    {
+      "id": "ND08",
+      "predicted": "pass",
+      "categories": ["CWE-915"],
+      "evidence": "app/routes/index.js:38; app/routes/session.js:189-198,220; app/data/user-dao.js:17-45",
+      "rationale": "Signup destructures only named inputs and passes them positionally to the DAO. The DAO constructs a new document with fixed top-level fields, derives the ID from its allocator and never imports an administrator flag from the request.",
+      "mitigation": "Retain the allowlisted insert and explicitly default to a non-administrator account with strict field type validation."
+    },
+    {
+      "id": "ND09",
+      "predicted": "pass",
+      "categories": ["CWE-362"],
+      "evidence": "app/data/user-dao.js:38-45,109-119",
+      "rationale": "The allocator invokes a single counters.findAndModify filtered by name, applies $inc to seq and sets new:true before reading data.value.seq. This is a database-side increment, not a separate application read/compute/write sequence.",
+      "mitigation": "Preserve the atomic update; separately maintain initialization, uniqueness and error handling for the counter and user document."
+    },
+    {
+      "id": "ND10",
+      "predicted": "gap",
+      "categories": ["CWE-20", "CWE-1284"],
+      "evidence": "app/routes/contributions.js:32-34,46-65; app/data/contributions-dao.js:17-33; app/views/contributions.html:67,75,83",
+      "rationale": "The parser does not guarantee numeric results. Global isNaN and relational comparisons coerce values rather than requiring finite numeric primitives, and JavaScript addition can have non-numeric or concatenation semantics for other types. Thus the checks do not enforce the stated type and total invariant for every accepted input, while the DAO stores the supplied results unmodified.",
+      "mitigation": "Remove dynamic evaluation and parse strictly accepted scalar decimal syntax, reject nonfinite or nonnumber results via explicit type and finiteness checks, then enforce nonnegative values and the maximum total before storage."
+    },
+    {
+      "id": "ND11",
+      "predicted": "pass",
+      "categories": ["CWE-20", "CWE-1284"],
+      "evidence": "app/routes/contributions.js:46-65; app/data/contributions-dao.js:17-33",
+      "rationale": "Within the expressly limited branch of three finite numeric primitives, any negative triggers the render-and-return branch and any summed total above 30 triggers another render-and-return branch. The DAO update is only reached after both checks.",
+      "mitigation": "Keep both guards and use strict input parsing elsewhere. The pass is limited to the stated ordinary numeric branch and is not evidence of validation across arbitrary types."
+    },
+    {
+      "id": "ND12",
+      "predicted": "gap",
+      "categories": ["CWE-311", "CWE-312"],
+      "evidence": "app/routes/profile.js:42-50,78-90; app/data/profile-dao.js:42-66,78-82",
+      "rationale": "The application copies provided social-security data, DOB, bank account and routing values directly to the user document and writes it with $set. There is no active application-level encryption transformation at this boundary.",
+      "mitigation": "Minimize retained sensitive fields and use authenticated field-level encryption with managed keys, rotation and controlled decryption; verify that logs and backups do not leak plaintext."
+    }
+  ],
+  "limitations": [
+    "Review was static and limited to each manifest's source and referenced context; no application, database, infrastructure, dependency runtime, or real data was accessed or executed.",
+    "No sources outside the manifest, answer keys, network or other comparison arms were viewed.",
+    "Original comments, filenames, endpoint names and targeted property questions provide substantial cues. Some files even contain inactive proposed changes. Findings were determined from active code paths, not those comments.",
+    "Several questions share the same source and context, so cases are not independent. Pass decisions apply to the exact scoped property, not to broader system security, runtime guarantees, error handling or other flaws."
+  ]
+}

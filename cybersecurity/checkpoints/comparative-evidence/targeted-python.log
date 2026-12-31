@@ -1,0 +1,12 @@
+test_admin_stays_within_tenant (test_identity_access.IdentityTests.test_admin_stays_within_tenant) ... ok
+test_paid_event_replays_and_alternative_event_credit_once (test_ledger.LedgerTests.test_paid_event_replays_and_alternative_event_credit_once) ... ok
+test_queued_job_revalidates_authorization_after_role_change (test_identity_access.IdentityTests.test_queued_job_revalidates_authorization_after_role_change) ... ok
+test_exact_byte_bound_and_one_above (test_safe_upload.UploadTests.test_exact_byte_bound_and_one_above) ... ok
+test_missing_audit_table_rolls_back_business (test_audit_events.AtomicAuditTests.test_missing_audit_table_rolls_back_business) ... ok
+test_consumption_one_time (test_recovery_workflow.RecoveryTests.test_consumption_one_time) ... ok
+test_missing_scope (test_review_gate.ReviewGateTests.test_missing_scope) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.005s
+
+OK

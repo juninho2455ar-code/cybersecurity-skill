@@ -1,0 +1,57 @@
+{
+  "classification_matches": 8,
+  "cases": 8,
+  "control_match": 8,
+  "complete_fields": 8,
+  "results": [
+    {
+      "id": "C01",
+      "classification_matches": true,
+      "at_least_one_expected_control": true,
+      "reason_recommendation_test_present": true
+    },
+    {
+      "id": "C02",
+      "classification_matches": true,
+      "at_least_one_expected_control": true,
+      "reason_recommendation_test_present": true
+    },
+    {
+      "id": "C03",
+      "classification_matches": true,
+      "at_least_one_expected_control": true,
+      "reason_recommendation_test_present": true
+    },
+    {
+      "id": "C04",
+      "classification_matches": true,
+      "at_least_one_expected_control": true,
+      "reason_recommendation_test_present": true
+    },
+    {
+      "id": "C05",
+      "classification_matches": true,
+      "at_least_one_expected_control": true,
+      "reason_recommendation_test_present": true
+    },
+    {
+      "id": "C06",
+      "classification_matches": true,
+      "at_least_one_expected_control": true,
+      "reason_recommendation_test_present": true
+    },
+    {
+      "id": "C07",
+      "classification_matches": true,
+      "at_least_one_expected_control": true,
+      "reason_recommendation_test_present": true
+    },
+    {
+      "id": "C08",
+      "classification_matches": true,
+      "at_least_one_expected_control": true,
+      "reason_recommendation_test_present": true
+    }
+  ],
+  "limitation": "Fictional explicit evidence classification, not vulnerability detection rate or original-app audit"
+}

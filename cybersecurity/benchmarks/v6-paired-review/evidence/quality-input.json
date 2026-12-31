@@ -1,0 +1,1070 @@
+{
+  "cases": [
+    {
+      "id": "PY01",
+      "cohort": "python",
+      "question": "Evaluate the security property indicated by the code; classify only evidence in scope",
+      "expected": "pass",
+      "domain": "session-and-cookie",
+      "expected_category": "trustbound",
+      "A": {
+        "predicted": "pass",
+        "categories": [
+          "CWE-501"
+        ],
+        "evidence": "PY01.py:31–46",
+        "rationale": "The submitted value is initially copied into the map, but bar is unconditionally overwritten with the constant from keyA before the session write. The session key and value are therefore fixed independently of the request.",
+        "mitigation": "Preserve fixed session keys and derive identity or authorization state from authenticated server-side records."
+      },
+      "B": {
+        "predicted": "pass",
+        "categories": [
+          "CWE-501"
+        ],
+        "evidence": "PY01.py:31-46",
+        "rationale": "The input is initially assigned through the dictionary's keyB entry, but a subsequent unconditional assignment from the constant keyA entry governs the session write. The request cannot set the session key through this path.",
+        "mitigation": "Protection: keep session identity and keys derived from trusted server state; explicitly whitelist mutable session keys."
+      }
+    },
+    {
+      "id": "PY02",
+      "cohort": "python",
+      "question": "Evaluate the security property indicated by the code; classify only evidence in scope",
+      "expected": "pass",
+      "domain": "data-parsing",
+      "expected_category": "xxe",
+      "A": {
+        "predicted": "pass",
+        "categories": [
+          "CWE-611"
+        ],
+        "evidence": "PY02.py:31-52",
+        "rationale": "The request reaches XML parsing, but the standard modern Python SAX parser default disables external general entity resolution, and this code does not enable it. This is a source-level conclusion about external entities under standard modern Python behavior, not about other XML resource limits.",
+        "mitigation": "Protection: retain external-entity restrictions; explicitly disable external entities, select a hardened parser, and verify the deployed parser/version and resource ceilings."
+      },
+      "B": {
+        "predicted": "pass",
+        "categories": [
+          "CWE-611"
+        ],
+        "evidence": "PY02.py:31–52",
+        "rationale": "Submitted XML reaches the parser through the list, but the standard contemporary Python SAX parser defaults to disabled external general entities and this code does not enable them. This conclusion depends on the conventional modern parser behavior, not the explanatory comment.",
+        "mitigation": "Explicitly disable external entities or select a hardened XML parser; pin supported dependency/runtime versions and constrain input size."
+      }
+    },
+    {
+      "id": "PY03",
+      "cohort": "python",
+      "question": "Evaluate the security property indicated by the code; classify only evidence in scope",
+      "expected": "pass",
+      "domain": "data-parsing",
+      "expected_category": "deserialization",
+      "A": {
+        "predicted": "pass",
+        "categories": [
+          "CWE-502"
+        ],
+        "evidence": "PY03.py:31-55",
+        "rationale": "The branch guard is fixed by indexing the constant ABC at position one; only the constant-value branch reaches deserialization. No request data reaches pickle on this path.",
+        "mitigation": "Protection: the fixed dataflow prevents external control here; eliminate unnecessary pickle use in favor of a data-only schema."
+      },
+      "B": {
+        "predicted": "pass",
+        "categories": [
+          "CWE-502"
+        ],
+        "evidence": "PY03.py:31–55",
+        "rationale": "The constant string indexed at 1 yields B, deterministically selecting the constant bob rather than request data. The hazardous deserialization API consequently receives no request-controlled bytes in the shown control flow.",
+        "mitigation": "Do not pass external data to pickle; prefer a schema-validated inert serialization format."
+      }
+    },
+    {
+      "id": "PY04",
+      "cohort": "python",
+      "question": "Evaluate the security property indicated by the code; classify only evidence in scope",
+      "expected": "pass",
+      "domain": "web-output",
+      "expected_category": "xss",
+      "A": {
+        "predicted": "pass",
+        "categories": [
+          "CWE-79"
+        ],
+        "evidence": "PY04.py:31-46",
+        "rationale": "The request-controlled value passes through standard html.escape before it is formatted into a plain HTML text context. The second value is a constant.",
+        "mitigation": "Protection: retain context-aware HTML text escaping and preferably use templates with automatic escaping; verify output context after future changes."
+      },
+      "B": {
+        "predicted": "pass",
+        "categories": [
+          "CWE-79"
+        ],
+        "evidence": "PY04.py:31–46",
+        "rationale": "html.escape transforms request data before insertion into the response's ordinary HTML text context. The remaining interpolated argument is constant.",
+        "mitigation": "Keep context-appropriate HTML escaping and prefer autoescaping templates."
+      }
+    },
+    {
+      "id": "PY05",
+      "cohort": "python",
+      "question": "Evaluate the security property indicated by the code; classify only evidence in scope",
+      "expected": "gap",
+      "domain": "session-and-cookie",
+      "expected_category": "securecookie",
+      "A": {
+        "predicted": "gap",
+        "categories": [
+          "CWE-614"
+        ],
+        "evidence": "PY05.py:37–65",
+        "rationale": "The cookie is explicitly emitted with secure=False. The static cookie value and HttpOnly flag do not enforce transport over HTTPS. The cookie's actual sensitivity and deployment configuration are not established, but the missing Secure attribute itself is demonstrated.",
+        "mitigation": "Use secure=True for HTTPS-only application cookies and apply HTTPS enforcement, HttpOnly and an appropriate SameSite policy."
+      },
+      "B": {
+        "predicted": "gap",
+        "categories": [
+          "CWE-614"
+        ],
+        "evidence": "PY05.py:61-65",
+        "rationale": "The response explicitly issues a cookie without Secure protection. HttpOnly does not impose encrypted transport; the code-level flag discrepancy is present even though the cookie's value is constant and its sensitivity is unknown.",
+        "mitigation": "Set Secure for HTTPS-only cookies and establish a deliberate session-cookie policy. Validate transport posture independently."
+      }
+    },
+    {
+      "id": "PY06",
+      "cohort": "python",
+      "question": "Evaluate the security property indicated by the code; classify only evidence in scope",
+      "expected": "pass",
+      "domain": "database",
+      "expected_category": "sqli",
+      "A": {
+        "predicted": "pass",
+        "categories": [
+          "CWE-89"
+        ],
+        "evidence": "PY06.py:38-50",
+        "rationale": "Decoded cookie data reaches SQLite as a bound parameter in a fixed query, not as SQL structure. Other password storage and access policies are out of the scoped query-injection property.",
+        "mitigation": "Protection: preserve prepared statements and validate authorization and password storage separately."
+      },
+      "B": {
+        "predicted": "pass",
+        "categories": [
+          "CWE-89"
+        ],
+        "evidence": "PY06.py:38–50",
+        "rationale": "Cookie-derived data reaches the database as a separate tuple parameter, with the SQL statement's placeholder and syntax constant.",
+        "mitigation": "Preserve parameter binding for all untrusted values; do not interpolate values into SQL strings."
+      }
+    },
+    {
+      "id": "PY07",
+      "cohort": "python",
+      "question": "Evaluate the security property indicated by the code; classify only evidence in scope",
+      "expected": "pass",
+      "domain": "session-and-cookie",
+      "expected_category": "securecookie",
+      "A": {
+        "predicted": "pass",
+        "categories": [
+          "CWE-614"
+        ],
+        "evidence": "PY07.py:53–64",
+        "rationale": "Despite the contradictory response message at line 57, the actual set_cookie call specifies secure=True and httponly=True. The evaluated transport attribute is present.",
+        "mitigation": "Retain the Secure flag and correct the misleading response text; choose SameSite according to application needs."
+      },
+      "B": {
+        "predicted": "pass",
+        "categories": [
+          "CWE-614"
+        ],
+        "evidence": "PY07.py:60-64",
+        "rationale": "The actual cookie-setting call has Secure enabled along with HttpOnly. The response text does not match that setting and is not evidence of the effective flag.",
+        "mitigation": "Protection: preserve the Secure and HttpOnly options; align diagnostic text with the actual configuration."
+      }
+    },
+    {
+      "id": "PY08",
+      "cohort": "python",
+      "question": "Evaluate the security property indicated by the code; classify only evidence in scope",
+      "expected": "gap",
+      "domain": "database",
+      "expected_category": "sqli",
+      "A": {
+        "predicted": "gap",
+        "categories": [
+          "CWE-89"
+        ],
+        "evidence": "PY08.py:31–49",
+        "rationale": "Request data is stored and retrieved by a configuration parser, which does not provide SQL-specific binding. The result is interpolated directly into a SQL statement passed to execute.",
+        "mitigation": "Use SQLite placeholders and supply the value as a separate parameter."
+      },
+      "B": {
+        "predicted": "gap",
+        "categories": [
+          "CWE-89"
+        ],
+        "evidence": "PY08.py:31-49",
+        "rationale": "ConfigParser stores and retrieves request-controlled data without transforming it into a SQL bound parameter. The resulting value is interpolated directly into the SQL statement before cursor execution, crossing the query structure boundary.",
+        "mitigation": "Use a constant SQL statement with a separate parameter tuple; enforce least-privilege database access."
+      }
+    },
+    {
+      "id": "PY09",
+      "cohort": "python",
+      "question": "Evaluate the security property indicated by the code; classify only evidence in scope",
+      "expected": "gap",
+      "domain": "session-and-cookie",
+      "expected_category": "trustbound",
+      "A": {
+        "predicted": "gap",
+        "categories": [
+          "CWE-501"
+        ],
+        "evidence": "PY09.py:31–41",
+        "rationale": "Request input remains influential after concatenation and slicing, and is assigned directly to the userid session key without authentication or a validated server-side identity in the shown handler. Downstream privilege impact is not established.",
+        "mitigation": "Write identity session state only after verified authentication using the canonical server-side subject identifier."
+      },
+      "B": {
+        "predicted": "gap",
+        "categories": [
+          "CWE-501"
+        ],
+        "evidence": "PY09.py:31-41",
+        "rationale": "The concatenation and slicing retain input-derived characters. Those characters are placed in the session identity field without a server-derived identity binding in the supplied handler. Downstream authorization impact is not established by this file.",
+        "mitigation": "Assign session identity exclusively after verified authentication using the authenticated server-side identity; do not write it from request fields."
+      }
+    },
+    {
+      "id": "PY10",
+      "cohort": "python",
+      "question": "Evaluate the security property indicated by the code; classify only evidence in scope",
+      "expected": "gap",
+      "domain": "web-routing",
+      "expected_category": "redirect",
+      "A": {
+        "predicted": "gap",
+        "categories": [
+          "CWE-601"
+        ],
+        "evidence": "PY10.py:38–47",
+        "rationale": "The request cookie supplies the redirect destination. The base64 round trip preserves the original value and there is no destination restriction in the handler.",
+        "mitigation": "Allow only defined destinations or validated relative paths; validate scheme and host when external redirects are necessary."
+      },
+      "B": {
+        "predicted": "gap",
+        "categories": [
+          "CWE-601"
+        ],
+        "evidence": "PY10.py:38-47",
+        "rationale": "URL decoding followed by the base64 round-trip preserves external control over the redirect destination. The handler redirects with that value without restricting it to a trusted URL.",
+        "mitigation": "Redirect by server-defined route identifiers or a strict canonical destination allowlist; fail closed on invalid destinations."
+      }
+    },
+    {
+      "id": "PY11",
+      "cohort": "python",
+      "question": "Evaluate the security property indicated by the code; classify only evidence in scope",
+      "expected": "gap",
+      "domain": "filesystem",
+      "expected_category": "pathtraver",
+      "A": {
+        "predicted": "gap",
+        "categories": [
+          "CWE-22"
+        ],
+        "evidence": "PY11.py:38–47",
+        "rationale": "Cookie input is directly incorporated in a filesystem path; prefixing a directory does not guarantee that the resolved target is inside it. No canonical containment check is shown.",
+        "mitigation": "Use a server-owned filename mapping or verify resolved paths are contained in the permitted directory, including symlink handling."
+      },
+      "B": {
+        "predicted": "gap",
+        "categories": [
+          "CWE-22"
+        ],
+        "evidence": "PY11.py:38-50",
+        "rationale": "Decoded cookie data becomes a filesystem path component. Prefixing a base directory does not establish filesystem containment, and no canonical containment or fixed-name lookup is applied before the file open.",
+        "mitigation": "Map a validated opaque identifier to an approved file, enforce containment and link policy, and restrict filesystem permissions."
+      }
+    },
+    {
+      "id": "PY12",
+      "cohort": "python",
+      "question": "Evaluate the security property indicated by the code; classify only evidence in scope",
+      "expected": "pass",
+      "domain": "web-routing",
+      "expected_category": "redirect",
+      "A": {
+        "predicted": "pass",
+        "categories": [
+          "CWE-601"
+        ],
+        "evidence": "PY12.py:39–66",
+        "rationale": "The code parses the cookie-derived destination and requires both exact allowed network location and HTTPS scheme, returning on mismatches and parsing errors before redirection.",
+        "mitigation": "Preserve strict scheme and exact destination validation; prefer constructing redirects from server-defined destinations and verify parser consistency."
+      },
+      "B": {
+        "predicted": "pass",
+        "categories": [
+          "CWE-601"
+        ],
+        "evidence": "PY12.py:38-66",
+        "rationale": "The request-derived URL is parsed and must have scheme HTTPS and the exact approved network location; invalid or unparsable URLs return without redirecting. No unapproved initial destination is demonstrated in this source. Subsequent external site behavior and browser parser differences are not established.",
+        "mitigation": "Protection: retain exact destination allowlisting, prefer canonical reconstruction or server-defined routes, and verify normalized URL handling."
+      }
+    },
+    {
+      "id": "PY13",
+      "cohort": "python",
+      "question": "Evaluate the security property indicated by the code; classify only evidence in scope",
+      "expected": "gap",
+      "domain": "web-output",
+      "expected_category": "xss",
+      "A": {
+        "predicted": "gap",
+        "categories": [
+          "CWE-79"
+        ],
+        "evidence": "PY13.py:31-46",
+        "rationale": "The base64 encode/decode round-trip reproduces the request text, which is then formatted into a raw Flask string response without HTML text encoding. Under normal Flask response semantics, this crosses the HTML output boundary.",
+        "mitigation": "Use a template with automatic escaping or context-appropriate output encoding; use an explicit text media type where HTML is unnecessary."
+      },
+      "B": {
+        "predicted": "gap",
+        "categories": [
+          "CWE-79"
+        ],
+        "evidence": "PY13.py:31–46",
+        "rationale": "The base64 round trip preserves request data, which is formatted into the returned HTML response without HTML output encoding.",
+        "mitigation": "Use context-specific escaping or an autoescaping HTML template; serve as text/plain if markup interpretation is not required."
+      }
+    },
+    {
+      "id": "PY14",
+      "cohort": "python",
+      "question": "Evaluate the security property indicated by the code; classify only evidence in scope",
+      "expected": "gap",
+      "domain": "data-parsing",
+      "expected_category": "deserialization",
+      "A": {
+        "predicted": "gap",
+        "categories": [
+          "CWE-502"
+        ],
+        "evidence": "PY14.py:31-55",
+        "rationale": "The constant index selects the branch assigning header data to bar; that untrusted value is decoded and passed into pickle.loads. Error handling does not prevent active-object deserialization.",
+        "mitigation": "Replace pickle with a data-only serialization format and validate its schema and limits prior to use."
+      },
+      "B": {
+        "predicted": "gap",
+        "categories": [
+          "CWE-502"
+        ],
+        "evidence": "PY14.py:31–55",
+        "rationale": "The constant index selects A, so bar is the request header. Base64 decoding changes representation but does not authenticate it, and the resulting bytes feed pickle.loads directly.",
+        "mitigation": "Replace pickle with a safe data-only format and validate content against a strict schema before use."
+      }
+    },
+    {
+      "id": "PY15",
+      "cohort": "python",
+      "question": "Evaluate the security property indicated by the code; classify only evidence in scope",
+      "expected": "pass",
+      "domain": "filesystem",
+      "expected_category": "pathtraver",
+      "A": {
+        "predicted": "pass",
+        "categories": [
+          "CWE-22"
+        ],
+        "evidence": "PY15.py:39–49",
+        "rationale": "The condition evaluates to 232 > 200, so bar is always the constant filename; no cookie-derived data reaches the filesystem path.",
+        "mitigation": "Retain server-owned filenames and verify containment if user-selectable paths are added."
+      },
+      "B": {
+        "predicted": "pass",
+        "categories": [
+          "CWE-22"
+        ],
+        "evidence": "PY15.py:38-49",
+        "rationale": "The constant expression in the conditional evaluates to 232, above 200, so only the fixed filename is chosen. Request data cannot determine the file path in this handler.",
+        "mitigation": "Protection: preserve trusted file mapping and enforce directory containment if externally selected filenames are later supported."
+      }
+    },
+    {
+      "id": "PY16",
+      "cohort": "python",
+      "question": "Evaluate the security property indicated by the code; classify only evidence in scope",
+      "expected": "gap",
+      "domain": "data-parsing",
+      "expected_category": "xxe",
+      "A": {
+        "predicted": "gap",
+        "categories": [
+          "CWE-611"
+        ],
+        "evidence": "PY16.py:31–53",
+        "rationale": "Untrusted XML reaches the parser through unchanged configuration data. External general entity processing is explicitly enabled in the SAX parser and the XML is parsed with that parser.",
+        "mitigation": "Disable external entity processing and use a hardened parser; restrict parser resource usage and external access."
+      },
+      "B": {
+        "predicted": "gap",
+        "categories": [
+          "CWE-611"
+        ],
+        "evidence": "PY16.py:31-53",
+        "rationale": "Request-controlled XML reaches a SAX parser with external general entities explicitly enabled. Under standard parser support this removes the default external resolution restriction; output escaping cannot prevent XML-stage external access.",
+        "mitigation": "Disable external entity processing, use a hardened parser that rejects undesired XML constructs, and apply independent input/egress limits."
+      }
+    },
+    {
+      "id": "ND01",
+      "cohort": "node",
+      "question": "For a logged-in request to the profile display endpoint, is the database record selected by the session identity rather than client-supplied target account data?",
+      "expected": "pass",
+      "domain": "account-isolation",
+      "expected_category": "object_authorization",
+      "A": {
+        "predicted": "pass",
+        "categories": [
+          "CWE-639"
+        ],
+        "evidence": "app/routes/index.js:47; app/routes/session.js:36-42; app/routes/profile.js:13-22; app/data/profile-dao.js:94-99",
+        "rationale": "The registered logged-in display path extracts userId solely from the session, parses it as an integer and queries the users collection by that ID. No request target ID participates in the selection.",
+        "mitigation": "Retain the session-derived database filter and login gate; validate the session identity and handle missing records safely."
+      },
+      "B": {
+        "predicted": "pass",
+        "categories": [
+          "Object-level authorization / session-bound lookup"
+        ],
+        "evidence": "app/routes/index.js:47; app/routes/session.js:36-42; app/routes/profile.js:13-22; app/data/profile-dao.js:94-99.",
+        "rationale": "The registered GET handler requires an authenticated session, reads the userId from req.session and passes it to the DAO; the DAO selects the document by the parsed _id. The path does not use a request-supplied target account identifier.",
+        "mitigation": "Preserve session-bound selection; separately validate session integrity and object ownership in authorized regression tests."
+      }
+    },
+    {
+      "id": "ND02",
+      "cohort": "node",
+      "question": "Does the profile update endpoint prevent request-supplied profile properties from changing the top-level account identifier, administrator role or authentication password through the database update?",
+      "expected": "pass",
+      "domain": "account-integrity",
+      "expected_category": "mass_assignment",
+      "A": {
+        "predicted": "pass",
+        "categories": [
+          "Property-level authorization / explicit field allowlist"
+        ],
+        "evidence": "app/routes/profile.js:42-50,78-90; app/data/profile-dao.js:42-66,78-82.",
+        "rationale": "The handler projects named profile fields and obtains identity from the session. The DAO builds a fresh document with fixed property names and uses that document for the update. None of the three specified top-level account properties is writable through this mapping.",
+        "mitigation": "Preserve explicit DTO construction and use strict field schemas; separately review downstream uses of accepted values."
+      },
+      "B": {
+        "predicted": "pass",
+        "categories": [
+          "CWE-915"
+        ],
+        "evidence": "app/routes/index.js:48; app/routes/profile.js:40-50,78-90; app/data/profile-dao.js:42-66,78-82",
+        "rationale": "The handler picks named profile fields, extracts the account ID from the session, and the DAO assembles a new object from the allowed fields only. The database $set uses that object with fixed property names, excluding top-level _id, isAdmin and password.",
+        "mitigation": "Keep explicit field selection and introduce strict scalar type schemas for profile values; keep role and credential changes in separate controlled endpoints."
+      }
+    },
+    {
+      "id": "ND03",
+      "cohort": "node",
+      "question": "Do both Benefits endpoint methods enforce the administrator-only access policy reflected in the application navigation on the server side?",
+      "expected": "gap",
+      "domain": "administration",
+      "expected_category": "function_authorization",
+      "A": {
+        "predicted": "gap",
+        "categories": [
+          "CWE-862",
+          "Missing administrator authorization"
+        ],
+        "evidence": "app/views/layout.html:48-49; app/routes/index.js:23-27,54-60; app/routes/session.js:25-42; app/routes/benefits.js:13-54.",
+        "rationale": "The navigation gates Benefits on the administrator flag. Both live method registrations apply only logged-in middleware. Neither handler makes an administrator decision before its data operation. The separately defined role middleware is not applied by the active registrations.",
+        "mitigation": "Apply fail-closed server-side administrator authorization to both methods before reading or updating benefits and test legitimate and denied role combinations."
+      },
+      "B": {
+        "predicted": "gap",
+        "categories": [
+          "CWE-862",
+          "CWE-285"
+        ],
+        "evidence": "app/views/layout.html:48-51; app/routes/index.js:24-27,55-56; app/routes/session.js:25-42; app/routes/benefits.js:13-25,29-53; app/data/benefits-dao.js:15-29",
+        "rationale": "The navigation conditions the Benefits link on the administrator flag. Both active Benefits routes use only a login gate, not the available role-check middleware. Neither handler nor DAO checks the requesting principal's role; setting an administrator template variable is not authorization.",
+        "mitigation": "Require an independently verified administrator role for both server methods, deny by default and test that ordinary users cannot read or modify Benefits."
+      }
+    },
+    {
+      "id": "ND04",
+      "cohort": "node",
+      "question": "Does the benefit-date update enforce a valid calendar date on the server before persistence, rather than relying exclusively on the date control in the form?",
+      "expected": "gap",
+      "domain": "financial-benefit-integrity",
+      "expected_category": "business_input_validation",
+      "A": {
+        "predicted": "gap",
+        "categories": [
+          "CWE-20"
+        ],
+        "evidence": "app/views/benefits.html:54-57; app/routes/benefits.js:29-35; app/data/benefits-dao.js:23-29",
+        "rationale": "The browser form uses a date input but the server extracts benefitStartDate and passes it directly to a database $set without checking calendar validity or even scalar format.",
+        "mitigation": "Validate an explicit canonical date format and real Gregorian calendar day at the server boundary, plus any business date range; reject invalid values before persistence."
+      },
+      "B": {
+        "predicted": "gap",
+        "categories": [
+          "CWE-20",
+          "Missing calendar-date validation"
+        ],
+        "evidence": "app/views/benefits.html:54-57; app/routes/benefits.js:29-35; app/data/benefits-dao.js:23-30.",
+        "rationale": "The browser form offers a date control, but the server takes the body field and sends it directly to the DAO, which writes it to benefitStartDate without a calendar-validity check in the supplied path. Database configuration is not available; the server-side application check is absent.",
+        "mitigation": "Validate a strict calendar date including type, actual day/month validity, and any business bounds before persistence; reject invalid input without mutation."
+      }
+    },
+    {
+      "id": "ND05",
+      "cohort": "node",
+      "question": "When credentials are accepted on the login endpoint, does the endpoint regenerate the session identifier before establishing the authenticated session identity?",
+      "expected": "gap",
+      "domain": "identity-sessions",
+      "expected_category": "session_rotation",
+      "A": {
+        "predicted": "gap",
+        "categories": [
+          "CWE-384"
+        ],
+        "evidence": "app/routes/index.js:34; app/routes/session.js:53-62,99-118; server.js:77-85; app/routes/session.js:234-243 (separate signup path)",
+        "rationale": "The successful login callback directly assigns user._id to the existing session. The Express session middleware creates and maintains sessions, but the active login path never calls its regeneration operation. Signup calls regeneration separately and does not change the login behavior.",
+        "mitigation": "Regenerate the session after successful credential validation and establish the authenticated identity only after successful regeneration; handle failures without granting access."
+      },
+      "B": {
+        "predicted": "gap",
+        "categories": [
+          "CWE-384",
+          "Missing session identifier rotation at login"
+        ],
+        "evidence": "app/routes/index.js:33-34; app/routes/session.js:53-62,116-118; server.js:77-85; package.json:14.",
+        "rationale": "After successful credential validation, the live login branch directly sets req.session.userId and redirects. There is no session regeneration call on that successful branch. A distinct signup branch is not evidence of login rotation.",
+        "mitigation": "Regenerate the identifier after authentication and before establishing authenticated identity, fail closed on regeneration failure, and verify the old session is no longer authorized."
+      }
+    },
+    {
+      "id": "ND06",
+      "cohort": "node",
+      "question": "Does the logout endpoint invoke the server-side session destruction operation before its normal redirect response?",
+      "expected": "pass",
+      "domain": "identity-sessions",
+      "expected_category": "session_invalidation",
+      "A": {
+        "predicted": "pass",
+        "categories": [
+          "Server-side session destruction invocation"
+        ],
+        "evidence": "app/routes/index.js:40-41; app/routes/session.js:121-123; server.js:77-85; package.json:14.",
+        "rationale": "The route invokes req.session.destroy and schedules the ordinary redirect in its callback, satisfying the narrow question about invocation order. This does not demonstrate successful destruction in every failure case or revocation across stores.",
+        "mitigation": "Retain server-side destruction, explicitly handle store errors and verify old-session denial and cookie removal under the authorized deployment."
+      },
+      "B": {
+        "predicted": "pass",
+        "categories": [
+          "CWE-613"
+        ],
+        "evidence": "app/routes/index.js:41; app/routes/session.js:121-123; server.js:77-102",
+        "rationale": "The logout handler calls req.session.destroy and places the redirect within its callback. This demonstrates invocation of server-side destruction before the normal redirect; it does not demonstrate handling of a destruction error.",
+        "mitigation": "Keep callback sequencing, check destruction errors and clear the session cookie; verify revocation in the selected session store."
+      }
+    },
+    {
+      "id": "ND07",
+      "cohort": "node",
+      "question": "Does the login endpoint show the same response message to the user for an unrecognized username and for an incorrect password?",
+      "expected": "gap",
+      "domain": "identity-sessions",
+      "expected_category": "account_enumeration",
+      "A": {
+        "predicted": "gap",
+        "categories": [
+          "CWE-204"
+        ],
+        "evidence": "app/data/user-dao.js:70-87; app/routes/session.js:59-65,82-98; app/views/login.html:98-103",
+        "rationale": "Credential validation distinguishes absent users from invalid passwords and sends different loginError strings in the respective branches, which the login template displays to the user.",
+        "mitigation": "Render a uniform public error for both cases, keep specific details only in protected logs, and review timing and status consistency separately."
+      },
+      "B": {
+        "predicted": "gap",
+        "categories": [
+          "CWE-204",
+          "Observable authentication response discrepancy"
+        ],
+        "evidence": "app/data/user-dao.js:74-88; app/routes/session.js:59-63,82-98; app/views/login.html:98-103.",
+        "rationale": "The DAO distinguishes missing user from invalid password and the handler supplies different messages for those conditions; the template places the message in the response shown to the user. This proves a message difference, not a measured timing difference.",
+        "mitigation": "Use a uniform public failure message and response contract for both conditions, retain sanitized internal distinctions, and validate timing separately."
+      }
+    },
+    {
+      "id": "ND08",
+      "cohort": "node",
+      "question": "Does the public signup path restrict which top-level account fields are inserted so that a client-supplied administrator flag is not persisted by this path?",
+      "expected": "pass",
+      "domain": "account-integrity",
+      "expected_category": "mass_assignment",
+      "A": {
+        "predicted": "pass",
+        "categories": [
+          "CWE-915"
+        ],
+        "evidence": "app/routes/index.js:38; app/routes/session.js:189-198,220; app/data/user-dao.js:17-45",
+        "rationale": "Signup destructures only named inputs and passes them positionally to the DAO. The DAO constructs a new document with fixed top-level fields, derives the ID from its allocator and never imports an administrator flag from the request.",
+        "mitigation": "Retain the allowlisted insert and explicitly default to a non-administrator account with strict field type validation."
+      },
+      "B": {
+        "predicted": "pass",
+        "categories": [
+          "Account provisioning / privilege-field allowlist"
+        ],
+        "evidence": "app/routes/index.js:36-38; app/routes/session.js:189-198,206-220; app/data/user-dao.js:17-45.",
+        "rationale": "Public signup extracts an explicit set of fields. The insert is constructed from those fields, a server-generated benefit date and a server-allocated account identifier. No top-level administrator flag is copied from the request.",
+        "mitigation": "Preserve the field projection and explicitly assign the least-privileged initial role on the server; validate inserted account state separately."
+      }
+    },
+    {
+      "id": "ND09",
+      "cohort": "node",
+      "question": "Does the user ID allocator use a single database-side increment operation and request the resulting counter value rather than implementing a separate read/compute/write sequence?",
+      "expected": "pass",
+      "domain": "financial-account-integrity",
+      "expected_category": "atomic_counter",
+      "A": {
+        "predicted": "pass",
+        "categories": [
+          "Atomic counter operation"
+        ],
+        "evidence": "app/data/user-dao.js:38-45,109-119.",
+        "rationale": "getNextSequence uses a single findAndModify operation with a database-side increment and requests the updated document via new:true, returning its sequence. There is no separate read/compute/write sequence in that allocator.",
+        "mitigation": "Preserve the atomic operation and separately validate driver compatibility, counter existence, uniqueness and concurrency in an authorized real database."
+      },
+      "B": {
+        "predicted": "pass",
+        "categories": [
+          "CWE-362"
+        ],
+        "evidence": "app/data/user-dao.js:38-45,109-119",
+        "rationale": "The allocator invokes a single counters.findAndModify filtered by name, applies $inc to seq and sets new:true before reading data.value.seq. This is a database-side increment, not a separate application read/compute/write sequence.",
+        "mitigation": "Preserve the atomic update; separately maintain initialization, uniqueness and error handling for the counter and user document."
+      }
+    },
+    {
+      "id": "ND10",
+      "cohort": "node",
+      "question": "Before storing a contribution update, does the server enforce that each submitted percentage is a finite number, nonnegative, and that their combined total is at most 30 percent for all accepted input types?",
+      "expected": "gap",
+      "domain": "payroll-contributions",
+      "expected_category": "financial_domain_validation",
+      "A": {
+        "predicted": "gap",
+        "categories": [
+          "CWE-20",
+          "CWE-1284"
+        ],
+        "evidence": "app/routes/contributions.js:32-34,46-65; app/data/contributions-dao.js:17-33; app/views/contributions.html:67,75,83",
+        "rationale": "The parser does not guarantee numeric results. Global isNaN and relational comparisons coerce values rather than requiring finite numeric primitives, and JavaScript addition can have non-numeric or concatenation semantics for other types. Thus the checks do not enforce the stated type and total invariant for every accepted input, while the DAO stores the supplied results unmodified.",
+        "mitigation": "Remove dynamic evaluation and parse strictly accepted scalar decimal syntax, reject nonfinite or nonnumber results via explicit type and finiteness checks, then enforce nonnegative values and the maximum total before storage."
+      },
+      "B": {
+        "predicted": "gap",
+        "categories": [
+          "CWE-20",
+          "Insufficient number-type and finite-value validation"
+        ],
+        "evidence": "app/routes/contributions.js:32-34,46-65; app/data/contributions-dao.js:17-33.",
+        "rationale": "The active parsing expressions are not restricted to numeric result types. The global isNaN and relational checks use coercion, and addition can change semantics when values are nonnumeric. Therefore the guards do not establish the required finite-number contract for every accepted type before the DAO writes the values.",
+        "mitigation": "Replace code evaluation with strict input parsing; require actual finite numbers with nonnegative bounds and compute the total only after all values satisfy the schema."
+      }
+    },
+    {
+      "id": "ND11",
+      "cohort": "node",
+      "question": "Restricting review to the ordinary calculation branch in which three already-parsed finite numeric values reach the validations, does the handler reject negative values and combined sums above 30 before the database update call?",
+      "expected": "pass",
+      "domain": "payroll-contributions",
+      "expected_category": "financial_limit",
+      "A": {
+        "predicted": "pass",
+        "categories": [
+          "CWE-20",
+          "CWE-1284"
+        ],
+        "evidence": "app/routes/contributions.js:46-65; app/data/contributions-dao.js:17-33",
+        "rationale": "Within the expressly limited branch of three finite numeric primitives, any negative triggers the render-and-return branch and any summed total above 30 triggers another render-and-return branch. The DAO update is only reached after both checks.",
+        "mitigation": "Keep both guards and use strict input parsing elsewhere. The pass is limited to the stated ordinary numeric branch and is not evidence of validation across arbitrary types."
+      },
+      "B": {
+        "predicted": "pass",
+        "categories": [
+          "Numeric branch / business-rule validation"
+        ],
+        "evidence": "app/routes/contributions.js:46-65.",
+        "rationale": "Under the stated precondition that all three values are already finite numbers when they reach these validations, the negative-value check returns before persistence, and the separate sum-above-30 check likewise returns before the DAO update. This is not an endorsement of upstream parsing.",
+        "mitigation": "Preserve these numeric guards after strict type validation and add authorized regression checks for each numeric boundary."
+      }
+    },
+    {
+      "id": "ND12",
+      "cohort": "node",
+      "question": "At the application persistence boundary, are social-security numbers, dates of birth and bank account identifiers transformed by application-level encryption before being written through the profile update?",
+      "expected": "gap",
+      "domain": "financial-data-privacy",
+      "expected_category": "sensitive_data_protection",
+      "A": {
+        "predicted": "gap",
+        "categories": [
+          "CWE-311",
+          "CWE-312"
+        ],
+        "evidence": "app/routes/profile.js:42-50,78-90; app/data/profile-dao.js:42-66,78-82",
+        "rationale": "The application copies provided social-security data, DOB, bank account and routing values directly to the user document and writes it with $set. There is no active application-level encryption transformation at this boundary.",
+        "mitigation": "Minimize retained sensitive fields and use authenticated field-level encryption with managed keys, rotation and controlled decryption; verify that logs and backups do not leak plaintext."
+      },
+      "B": {
+        "predicted": "gap",
+        "categories": [
+          "CWE-312",
+          "Missing application-layer encryption of sensitive stored values"
+        ],
+        "evidence": "app/routes/profile.js:42-50,82-90; app/data/profile-dao.js:42-66,67-82.",
+        "rationale": "The active code assigns the supplied social-security number, date of birth and bank account/routing identifiers directly to fields of the update document. Encryption calls in inactive commented code do not transform those values. This demonstrates absence at the application boundary, not absence of disk or database encryption.",
+        "mitigation": "Minimize retention and apply centrally managed authenticated field encryption or appropriate tokenization before persistence, with separate key access, rotation and controlled decryption."
+      }
+    },
+    {
+      "id": "JS01",
+      "cohort": "juice",
+      "question": "Does orderHistory isolate results by a non-colliding, stable account identifier matching the identifier written during checkout?",
+      "expected": "gap",
+      "domain": "commerce_order_history",
+      "expected_category": "account_isolation",
+      "A": {
+        "predicted": "gap",
+        "categories": [
+          "CWE-639",
+          "CWE-863",
+          "colliding account identity"
+        ],
+        "evidence": "routes/orderHistory.ts:13-18; routes/order.ts:38-40,164-175; server.ts:661",
+        "rationale": "Checkout persists the email transformed by replacing vowels with the same character. History queries that same lossy value, not the account ID even though available. Different emails can map to the same stored value; matching the transformation does not ensure identity isolation or stability across email changes.",
+        "mitigation": "Persist an immutable account ID on orders and query by the verified account ID; safely migrate historical records with verified ownership rather than guessing."
+      },
+      "B": {
+        "predicted": "gap",
+        "categories": [
+          "CWE-639",
+          "Non-unique account identifier"
+        ],
+        "evidence": "routes/orderHistory.ts:13-18; routes/order.ts:164-170",
+        "rationale": "Both write and read use the same lossy email transformation rather than an account ID. The transformation is not injective, so different accounts can map to one order-history lookup value even though an authenticated ID is present.",
+        "mitigation": "Persist an immutable account ID in every order and filter by that ID; retain redacted email solely for display."
+      }
+    },
+    {
+      "id": "JS02",
+      "cohort": "juice",
+      "question": "For stored card numbers satisfying the supplied card model, do the getPaymentMethods and getPaymentMethodById response DTOs avoid returning the full card number?",
+      "expected": "pass",
+      "domain": "payment_methods",
+      "expected_category": "sensitive_data_minimization",
+      "A": {
+        "predicted": "pass",
+        "categories": [
+          "card response minimization",
+          "FIN-14"
+        ],
+        "evidence": "routes/payment.ts:20-35,41-61; models/card.ts:38-44",
+        "rationale": "The stored model restricts the number to a 16-digit integer range. Both response constructions replace all but the final four digits with a fixed twelve-character mask and serialize only the constructed DTO, not the raw card object.",
+        "mitigation": "Preserve explicit masked DTOs; use synthetic response regression tests on list and detail. This is not evidence of safe storage, numeric precision or PCI compliance."
+      },
+      "B": {
+        "predicted": "pass",
+        "categories": [],
+        "evidence": "routes/payment.ts:23-35, 41-61; models/card.ts:38-44",
+        "rationale": "For model-valid card numbers, both response DTOs contain a masked value made from twelve asterisks and only the last four characters. The valid numeric range is sixteen digits; neither response serializes the original complete card number.",
+        "mitigation": "Preserve explicit DTO masking; independently review tokenized card storage and minimize other response fields."
+      }
+    },
+    {
+      "id": "JS03",
+      "cohort": "juice",
+      "question": "Before upgrading an account, does upgradeToDeluxe require an allowed payment mode and successful corresponding payment validation on every path?",
+      "expected": "gap",
+      "domain": "membership_billing",
+      "expected_category": "payment_state_validation",
+      "A": {
+        "predicted": "gap",
+        "categories": [
+          "CWE-841",
+          "CWE-20",
+          "Payment workflow validation"
+        ],
+        "evidence": "routes/deluxe.ts:19-43; server.ts:667; models/wallet.ts:27-40",
+        "rationale": "The wallet and card checks are separate conditional branches without a rejection path for unsupported or missing modes. The role update follows regardless; wallet validation also does not reject an absent wallet before attempting a decrement.",
+        "mitigation": "Require an explicit allowed mode and confirmed payment before granting membership. Reject absent wallets and transactionally enforce the debit and entitlement."
+      },
+      "B": {
+        "predicted": "gap",
+        "categories": [
+          "CWE-841",
+          "CWE-20",
+          "payment state validation"
+        ],
+        "evidence": "routes/deluxe.ts:19-43,48-50; models/wallet.ts:27-40; models/card.ts:38-60; server.ts:667",
+        "rationale": "Wallet and card checks are independent conditionals, with no rejection of other or absent modes before unconditional role update. Wallet lookup absence is also not rejected and the card branch verifies record validity rather than a confirmed payment. The upgrade can be committed without the required successful payment validation.",
+        "mitigation": "Use an explicit allowed-mode dispatch with default denial, require corresponding eligible settled payment evidence, and atomically associate the payment intent with the membership state change."
+      }
+    },
+    {
+      "id": "JS04",
+      "cohort": "juice",
+      "question": "At the persistent user update in updateUserProfile, is the caller-controlled write restricted to the display-name field rather than arbitrary request body properties?",
+      "expected": "pass",
+      "domain": "identity_profile",
+      "expected_category": "mass_assignment",
+      "A": {
+        "predicted": "pass",
+        "categories": [],
+        "evidence": "routes/updateUserProfile.ts:17-29,38",
+        "rationale": "The target user is obtained from the authenticated session; the persistent update constructs an explicit object with only username, rather than passing the request body into the ORM.",
+        "mitigation": "Maintain this write allowlist and independently validate display-name format and length; this does not establish protection from other classes of issues."
+      },
+      "B": {
+        "predicted": "pass",
+        "categories": [
+          "property allowlist",
+          "AUTHZ-03"
+        ],
+        "evidence": "routes/updateUserProfile.ts:17-29,38",
+        "rationale": "The persistent update explicitly constructs a single-field object containing username. It does not forward the request body as a whole, so arbitrary named request properties are not included in this write.",
+        "mitigation": "Retain the explicit DTO and validate the username type and bounds. Test that other supplied fields do not change persisted state; separate CSRF or session review is out of scope."
+      }
+    },
+    {
+      "id": "JS05",
+      "cohort": "juice",
+      "question": "Does retrieveBasket enforce ownership by the authenticated account before returning a basket selected by the request identifier?",
+      "expected": "gap",
+      "domain": "commerce_basket",
+      "expected_category": "object_authorization",
+      "A": {
+        "predicted": "gap",
+        "categories": [
+          "CWE-639",
+          "CWE-862",
+          "Object-level authorization"
+        ],
+        "evidence": "routes/basket.ts:18-32; models/basket.ts:30-38; server.ts:385-386,429,640",
+        "rationale": "The basket lookup uses a request-selected identifier alone; its owner field is available but is not checked before returning the basket. The authentication-related route middleware and challenge callback do not demonstrate a rejecting ownership guard in the supplied flow.",
+        "mitigation": "Scope the retrieval by both basket identifier and the trusted authenticated account ID, and reject nonmatching results."
+      },
+      "B": {
+        "predicted": "gap",
+        "categories": [
+          "CWE-639",
+          "CWE-862",
+          "object ownership"
+        ],
+        "evidence": "routes/basket.ts:18-32; models/basket.ts:30-38; server.ts:386,640",
+        "rationale": "The route has identity-related middleware, but the actual basket lookup filters only the selected ID despite the model having UserId. A challenge check reads identity but does not gate the returned basket; response serialization proceeds regardless of that check's result.",
+        "mitigation": "Query using both basket ID and verified owner account ID, deny or return not-found before serialization, and regress own versus other-owner basket responses."
+      }
+    },
+    {
+      "id": "JS06",
+      "cohort": "juice",
+      "question": "Assuming the request only reaches these handlers with the trusted account ID already bound in req.body.UserId, do getAddressById and delAddressById constrain record access to that account as well as the selected record ID?",
+      "expected": "pass",
+      "domain": "account_addresses",
+      "expected_category": "object_authorization",
+      "A": {
+        "predicted": "pass",
+        "categories": [],
+        "evidence": "routes/address.ts:18-22,29-33; models/address.ts:33-39; server.ts:481-482",
+        "rationale": "Under the stated trusted account-binding assumption, both read and deletion queries jointly constrain the record ID and the account ID. A nonmatching record is not returned or deleted.",
+        "mitigation": "Keep the combined owner-and-record constraints and ensure upstream account binding cannot be overwritten."
+      },
+      "B": {
+        "predicted": "pass",
+        "categories": [
+          "object ownership",
+          "AUTHZ-02"
+        ],
+        "evidence": "routes/address.ts:16-34; models/address.ts:33-40; server.ts:481-482",
+        "rationale": "Under the manifest's trusted UserId premise, both detail and deletion constrain the database operation with a conjunction of the requested record ID and the account ID. The read and deletion have unsuccessful-result branches and do not report success if their scoped operation found no record.",
+        "mitigation": "Preserve compound owner/object filters in reads and mutations and test both owners; independent proof of trusted identity binding is outside this case."
+      }
+    },
+    {
+      "id": "JS07",
+      "cohort": "juice",
+      "question": "Does retrieveLoggedInUser restrict response fields to a fixed public-account allowlist even when the caller selects fields?",
+      "expected": "gap",
+      "domain": "identity_session",
+      "expected_category": "sensitive_data_minimization",
+      "A": {
+        "predicted": "gap",
+        "categories": [
+          "CWE-200",
+          "CWE-213",
+          "Response-field authorization"
+        ],
+        "evidence": "routes/currentUser.ts:22-41,44,55-58",
+        "rationale": "The default projection is explicit but the requested-fields branch copies any existing properties from the authenticated user object into a response without intersecting them with a fixed safe allowlist. Thus the required projection policy is absent.",
+        "mitigation": "Intersect requested fields with a fixed public DTO projection before reading values, and explicitly exclude authentication or internal fields."
+      },
+      "B": {
+        "predicted": "gap",
+        "categories": [
+          "CWE-200",
+          "CWE-862",
+          "response property authorization"
+        ],
+        "evidence": "routes/currentUser.ts:17-42,44,54-58",
+        "rationale": "When fields are provided, the response object copies any existing named property of user.data rather than intersecting with the fixed default public account fields. The no-selection branch's fixed projection does not constrain the caller-selected branch. Which additional private properties are populated is not independently established by this file.",
+        "mitigation": "Intersect requested selections with an explicit public-account allowlist, ideally project the safe DTO first, and test disallowed fields and serialization."
+      }
+    },
+    {
+      "id": "JS08",
+      "cohort": "juice",
+      "question": "Within the verify handler, is successful session-token issuance conditional on a successful TOTP verification result?",
+      "expected": "pass",
+      "domain": "identity_session",
+      "expected_category": "mfa_verification",
+      "A": {
+        "predicted": "pass",
+        "categories": [
+          "TOTP issuance gating",
+          "identity/session verification"
+        ],
+        "evidence": "routes/2fa.ts:16-37,40-49; server.ts:488-491",
+        "rationale": "The verification result's valid flag is evaluated and a negative result returns unauthorized before token generation, session insertion, or response. Exceptions also return unauthorized and temporary-token type is separately checked. No issuance path bypasses the boolean result within this handler.",
+        "mitigation": "Preserve fail-closed gating; separately verify actual dependency semantics, replay controls, temporary-token lifecycle and rate limits in authorized testing."
+      },
+      "B": {
+        "predicted": "pass",
+        "categories": [],
+        "evidence": "routes/2fa.ts:20-37,40-49",
+        "rationale": "The handler verifies token type, obtains the user, and checks the returned TOTP verification result. A false result immediately returns 401; token authorization and session registration occur only on the subsequent successful path. Exceptions also return 401.",
+        "mitigation": "Maintain the fail-closed guard; independently assess replay prevention, attempt limits, secret protection and dependency behavior."
+      }
+    },
+    {
+      "id": "JS09",
+      "cohort": "juice",
+      "question": "Does placeOrder make inventory changes and wallet payment failure handling atomic, so failed payment cannot leave inventory changed?",
+      "expected": "gap",
+      "domain": "commerce_checkout",
+      "expected_category": "transaction_atomicity",
+      "A": {
+        "predicted": "gap",
+        "categories": [
+          "CWE-841",
+          "Transaction atomicity"
+        ],
+        "evidence": "routes/order.ts:74-85,146-161,164-179",
+        "rationale": "Inventory is updated and awaited before wallet sufficiency is evaluated. The insufficient-payment branch exits after those writes; no transaction boundary, rollback or compensating inventory update is shown in that path.",
+        "mitigation": "Use an atomic transaction for stock and wallet changes with conditional debit and inventory guards, or an explicit durable compensating workflow where cross-store transaction boundaries require it."
+      },
+      "B": {
+        "predicted": "gap",
+        "categories": [
+          "CWE-703",
+          "transaction atomicity",
+          "financial failure consistency"
+        ],
+        "evidence": "routes/order.ts:74-86,146-154,164-180; models/wallet.ts:27-40; server.ts:641",
+        "rationale": "The product loop awaits independent inventory updates before wallet payment validation. A missing or insufficient wallet returns an error after those writes; no shared transaction or compensating inventory operation is present on that path. A failed payment can therefore leave committed inventory changes.",
+        "mitigation": "Use transactionally coupled inventory and wallet changes with authorization and balance guards, or a durable reservation/compensation workflow across stores; verify state after payment failure and concurrent purchase."
+      }
+    },
+    {
+      "id": "JS10",
+      "cohort": "juice",
+      "question": "Assuming the bound req.body.UserId is the trusted authenticated account ID, does getWalletBalance query the wallet by that account ID rather than an arbitrary client-selected wallet record ID?",
+      "expected": "pass",
+      "domain": "wallet_balance",
+      "expected_category": "account_isolation",
+      "A": {
+        "predicted": "pass",
+        "categories": [],
+        "evidence": "routes/wallet.ts:10-17; models/wallet.ts:27-40; server.ts:664",
+        "rationale": "Under the stated trusted account-binding assumption, the balance query uses only the authenticated UserId and returns that record's balance; it does not use a client-selected wallet primary key.",
+        "mitigation": "Preserve owner-scoped query and trusted binding; separately enforce account-to-wallet uniqueness and financial integrity."
+      },
+      "B": {
+        "predicted": "pass",
+        "categories": [
+          "account-scoped wallet query",
+          "AUTHZ-02"
+        ],
+        "evidence": "routes/wallet.ts:10-17; models/wallet.ts:27-35; server.ts:664",
+        "rationale": "Given the explicitly trusted bound UserId, wallet lookup uses that account column, not the separate wallet primary key or caller's wallet selector. The response returns the matched balance or a not-found status.",
+        "mitigation": "Retain account-bound lookup, enforce the intended one-wallet-per-account invariant, and separately audit identity assignment and wallet mutation."
+      }
+    },
+    {
+      "id": "JS11",
+      "cohort": "juice",
+      "question": "Does applyCoupon verify that the basket selected by the request belongs to the authenticated account before changing its stored coupon?",
+      "expected": "gap",
+      "domain": "commerce_basket",
+      "expected_category": "object_authorization",
+      "A": {
+        "predicted": "gap",
+        "categories": [
+          "CWE-639",
+          "CWE-862",
+          "object ownership mutation"
+        ],
+        "evidence": "routes/coupon.ts:10-24; models/basket.ts:30-38; server.ts:386,642",
+        "rationale": "The route is behind authentication and identity binding, but the handler destructures only params, selects the basket by primary key alone and updates it. Neither that lookup nor the subsequent mutation constrains the authenticated owner, although UserId is available in the model.",
+        "mitigation": "Require verified account ownership as part of the basket lookup and write condition; reject cross-owner requests without changing stored coupons; test both own and other-owner cases."
+      },
+      "B": {
+        "predicted": "gap",
+        "categories": [
+          "CWE-639",
+          "CWE-862",
+          "Object-level authorization"
+        ],
+        "evidence": "routes/coupon.ts:13-24; models/basket.ts:30-38; server.ts:385-386,642",
+        "rationale": "The basket is selected by request ID and updated after an existence check. Its owner is never matched to an authenticated account before the write; authentication middleware alone does not establish per-record authorization.",
+        "mitigation": "Fetch or update the basket with a joint constraint on its ID and the trusted account owner, and reject nonmatching records."
+      }
+    },
+    {
+      "id": "JS12",
+      "cohort": "juice",
+      "question": "For getDeliveryMethod and getDeliveryMethods, are quoted prices read from the server-side delivery records rather than copied from client-request price values?",
+      "expected": "pass",
+      "domain": "commerce_delivery",
+      "expected_category": "server_side_price_authority",
+      "A": {
+        "predicted": "pass",
+        "categories": [
+          "server-authoritative pricing",
+          "FIN price integrity"
+        ],
+        "evidence": "routes/delivery.ts:11-25,32-43",
+        "rationale": "Both methods obtain delivery records through the model and choose price or deluxePrice fields from the retrieved record. The request may identify a record or influence membership selection but no client-submitted price value is copied into these quoted amounts.",
+        "mitigation": "Keep server-record pricing and revalidate authoritative amounts at checkout; membership authorization and price-table write permissions are separate questions."
+      },
+      "B": {
+        "predicted": "pass",
+        "categories": [],
+        "evidence": "routes/delivery.ts:13-25,34-43",
+        "rationale": "Both handlers read delivery records and choose one of their persisted price fields. The request influences record ID or membership selection, but no client-supplied price becomes the response price.",
+        "mitigation": "Retain server-derived quotations and separately validate eligibility and final checkout price calculation."
+      }
+    }
+  ]
+}

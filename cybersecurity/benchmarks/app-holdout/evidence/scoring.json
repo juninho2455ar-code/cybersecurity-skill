@@ -1,0 +1,35 @@
+{
+  "observations": 18,
+  "missing_predictions": 0,
+  "matrix": {
+    "gap": {
+      "gap": 6,
+      "inconclusive": 0,
+      "pass": 0
+    },
+    "inconclusive": {
+      "gap": 0,
+      "inconclusive": 3,
+      "pass": 0
+    },
+    "pass": {
+      "gap": 0,
+      "inconclusive": 0,
+      "pass": 9
+    }
+  },
+  "true_positive": 6,
+  "false_positive": 0,
+  "true_negative": 9,
+  "false_negative": 0,
+  "abstained_expected_gap": 0,
+  "abstained_expected_pass": 0,
+  "overclaims_on_inconclusive": 0,
+  "precision_gap_on_determinate_key": 1.0,
+  "recall_gap_including_abstentions": 1.0,
+  "false_positive_rate_including_abstentions": 0.0,
+  "determinate_decision_coverage": 1.0,
+  "exact_label_accuracy": 1.0,
+  "mismatches": [],
+  "limitation": "Metrics for selected independent synthetic source-review contracts only, not general vulnerability discovery or live audit. Evidence fields are declared, not authenticated by this scorer."
+}

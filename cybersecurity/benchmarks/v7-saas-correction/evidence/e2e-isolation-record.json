@@ -1,0 +1,167 @@
+{
+  "version": "3e8ad78546a67da01d74edfd6e63442abeb852c211871c373942fe66d6d44e64",
+  "scope_ref": "lumen-books-asgi-synthetic-v7",
+  "reviewer_ref": "revis\u00e3o independente ASGI + su\u00edte congelada",
+  "environment": "local",
+  "authorized": true,
+  "synthetic_only": true,
+  "surfaces": {
+    "api": {
+      "applicable": true,
+      "cases": {
+        "authorized_read_write": {
+          "result": "passed",
+          "version": "3e8ad78546a67da01d74edfd6e63442abeb852c211871c373942fe66d6d44e64",
+          "scope_ref": "lumen-books-asgi-synthetic-v7",
+          "environment": "local",
+          "evidence_ref": "test_payout_repeat_and_conflicting_intent"
+        },
+        "foreign_object_denied": {
+          "result": "passed",
+          "version": "3e8ad78546a67da01d74edfd6e63442abeb852c211871c373942fe66d6d44e64",
+          "scope_ref": "lumen-books-asgi-synthetic-v7",
+          "environment": "local",
+          "evidence_ref": "test_export_scope_and_file_delivery"
+        },
+        "role_revocation": {
+          "result": "passed",
+          "version": "3e8ad78546a67da01d74edfd6e63442abeb852c211871c373942fe66d6d44e64",
+          "scope_ref": "lumen-books-asgi-synthetic-v7",
+          "environment": "local",
+          "evidence_ref": "test_cache_hit_after_revocation_denied"
+        }
+      }
+    },
+    "database": {
+      "applicable": true,
+      "cases": {
+        "own_scope": {
+          "result": "passed",
+          "version": "3e8ad78546a67da01d74edfd6e63442abeb852c211871c373942fe66d6d44e64",
+          "scope_ref": "lumen-books-asgi-synthetic-v7",
+          "environment": "local",
+          "evidence_ref": "test_overview_db_scope"
+        },
+        "foreign_scope_denied": {
+          "result": "passed",
+          "version": "3e8ad78546a67da01d74edfd6e63442abeb852c211871c373942fe66d6d44e64",
+          "scope_ref": "lumen-books-asgi-synthetic-v7",
+          "environment": "local",
+          "evidence_ref": "test_two_tenants_same_invoice_cache"
+        },
+        "atomic_or_context_isolation": {
+          "result": "passed",
+          "version": "3e8ad78546a67da01d74edfd6e63442abeb852c211871c373942fe66d6d44e64",
+          "scope_ref": "lumen-books-asgi-synthetic-v7",
+          "environment": "local",
+          "evidence_ref": "test_parallel_http_retries_same_intent"
+        }
+      }
+    },
+    "cache": {
+      "applicable": true,
+      "cases": {
+        "own_scope": {
+          "result": "passed",
+          "version": "3e8ad78546a67da01d74edfd6e63442abeb852c211871c373942fe66d6d44e64",
+          "scope_ref": "lumen-books-asgi-synthetic-v7",
+          "environment": "local",
+          "evidence_ref": "test_two_tenants_same_invoice_cache"
+        },
+        "same_object_id_different_tenant": {
+          "result": "passed",
+          "version": "3e8ad78546a67da01d74edfd6e63442abeb852c211871c373942fe66d6d44e64",
+          "scope_ref": "lumen-books-asgi-synthetic-v7",
+          "environment": "local",
+          "evidence_ref": "test_two_tenants_same_invoice_cache"
+        },
+        "revocation_or_invalidation": {
+          "result": "passed",
+          "version": "3e8ad78546a67da01d74edfd6e63442abeb852c211871c373942fe66d6d44e64",
+          "scope_ref": "lumen-books-asgi-synthetic-v7",
+          "environment": "local",
+          "evidence_ref": "test_cache_hit_after_revocation_denied"
+        }
+      }
+    },
+    "queue": {
+      "applicable": true,
+      "cases": {
+        "own_job_effect": {
+          "result": "passed",
+          "version": "3e8ad78546a67da01d74edfd6e63442abeb852c211871c373942fe66d6d44e64",
+          "scope_ref": "lumen-books-asgi-synthetic-v7",
+          "environment": "local",
+          "evidence_ref": "test_two_tenant_queued_exports_keep_delivery_isolated"
+        },
+        "foreign_context_denied": {
+          "result": "passed",
+          "version": "3e8ad78546a67da01d74edfd6e63442abeb852c211871c373942fe66d6d44e64",
+          "scope_ref": "lumen-books-asgi-synthetic-v7",
+          "environment": "local",
+          "evidence_ref": "test_export_api_rejects_foreign_queue_context"
+        },
+        "delayed_revoked_job_denied": {
+          "result": "passed",
+          "version": "3e8ad78546a67da01d74edfd6e63442abeb852c211871c373942fe66d6d44e64",
+          "scope_ref": "lumen-books-asgi-synthetic-v7",
+          "environment": "local",
+          "evidence_ref": "test_worker_rechecks_role_after_enqueue"
+        }
+      }
+    },
+    "files": {
+      "applicable": true,
+      "cases": {
+        "own_file_access": {
+          "result": "passed",
+          "version": "3e8ad78546a67da01d74edfd6e63442abeb852c211871c373942fe66d6d44e64",
+          "scope_ref": "lumen-books-asgi-synthetic-v7",
+          "environment": "local",
+          "evidence_ref": "test_export_scope_and_file_delivery"
+        },
+        "foreign_file_denied": {
+          "result": "passed",
+          "version": "3e8ad78546a67da01d74edfd6e63442abeb852c211871c373942fe66d6d44e64",
+          "scope_ref": "lumen-books-asgi-synthetic-v7",
+          "environment": "local",
+          "evidence_ref": "test_export_scope_and_file_delivery"
+        },
+        "scope_at_delivery": {
+          "result": "passed",
+          "version": "3e8ad78546a67da01d74edfd6e63442abeb852c211871c373942fe66d6d44e64",
+          "scope_ref": "lumen-books-asgi-synthetic-v7",
+          "environment": "local",
+          "evidence_ref": "test_export_current_role_at_delivery"
+        }
+      }
+    },
+    "exports": {
+      "applicable": true,
+      "cases": {
+        "own_export": {
+          "result": "passed",
+          "version": "3e8ad78546a67da01d74edfd6e63442abeb852c211871c373942fe66d6d44e64",
+          "scope_ref": "lumen-books-asgi-synthetic-v7",
+          "environment": "local",
+          "evidence_ref": "test_two_tenant_queued_exports_keep_delivery_isolated"
+        },
+        "foreign_export_denied": {
+          "result": "passed",
+          "version": "3e8ad78546a67da01d74edfd6e63442abeb852c211871c373942fe66d6d44e64",
+          "scope_ref": "lumen-books-asgi-synthetic-v7",
+          "environment": "local",
+          "evidence_ref": "test_export_scope_and_file_delivery"
+        },
+        "projection_and_scope_at_delivery": {
+          "result": "passed",
+          "version": "3e8ad78546a67da01d74edfd6e63442abeb852c211871c373942fe66d6d44e64",
+          "scope_ref": "lumen-books-asgi-synthetic-v7",
+          "environment": "local",
+          "evidence_ref": "test_queue_survives_adapter_recreation_and_exports_own_tenant"
+        }
+      }
+    }
+  },
+  "limitations": "18 propriedades mapeadas a testes locais (algumas compartilham m\u00e9todo). Autentica\u00e7\u00e3o \u00e9 override sint\u00e9tico, SQLite/cache no processo, fila dur\u00e1vel SQLite e arquivos privados tempor\u00e1rios. Sem integra\u00e7\u00e3o real de identidade/Mongo/PSP, sem runtime distribu\u00eddo."
+}

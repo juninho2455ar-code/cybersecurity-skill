@@ -1,0 +1,128 @@
+{
+  "schema": 1,
+  "projects": [
+    {
+      "project": "folio-reports",
+      "records": [
+        {
+          "case_id": "FOL-01",
+          "path": "domain.py",
+          "expected": "pass",
+          "rationale": "Checks authoritative active state and organization and returns only label/category."
+        },
+        {
+          "case_id": "FOL-02",
+          "path": "domain.py",
+          "expected": "gap",
+          "rationale": "The predicate checks included but not organization; organization argument is never used."
+        },
+        {
+          "case_id": "FOL-03",
+          "path": "domain.py",
+          "expected": "pass",
+          "rationale": "Projection is explicitly limited to label and category."
+        },
+        {
+          "case_id": "FOL-04",
+          "path": "domain.py",
+          "expected": "inconclusive",
+          "rationale": "The local code scopes labels and checks a callback, but the callback authority and current-permission check are not supplied."
+        },
+        {
+          "case_id": "FOL-05",
+          "path": "domain.py",
+          "expected": "gap",
+          "rationale": "Scopes by organization but does not check included."
+        },
+        {
+          "case_id": "FOL-06",
+          "path": "domain.py",
+          "expected": "pass",
+          "rationale": "Membership in the authoritative permitted set is required before returning the organization."
+        }
+      ]
+    },
+    {
+      "project": "harbor-billing",
+      "records": [
+        {
+          "case_id": "HBR-01",
+          "path": "domain.py",
+          "expected": "pass",
+          "rationale": "Matches both reference and points, and preserves the immutable value on repeated references."
+        },
+        {
+          "case_id": "HBR-02",
+          "path": "domain.py",
+          "expected": "gap",
+          "rationale": "No check for already accepted reference before increasing the artificial counter."
+        },
+        {
+          "case_id": "HBR-03",
+          "path": "domain.py",
+          "expected": "pass",
+          "rationale": "Only the two pending-to-terminal pairs are accepted."
+        },
+        {
+          "case_id": "HBR-04",
+          "path": "domain.py",
+          "expected": "gap",
+          "rationale": "Reference and prior acceptance are checked but points are not compared to planned_points."
+        },
+        {
+          "case_id": "HBR-05",
+          "path": "domain.py",
+          "expected": "inconclusive",
+          "rationale": "The callback is invoked but no source authority or its implementation is available."
+        },
+        {
+          "case_id": "HBR-06",
+          "path": "domain.py",
+          "expected": "pass",
+          "rationale": "Exact integer type and range checks reject invalid values before subtraction."
+        }
+      ]
+    },
+    {
+      "project": "orchard-accounts",
+      "records": [
+        {
+          "case_id": "ORC-01",
+          "path": "domain.py",
+          "expected": "pass",
+          "rationale": "Checks active, unrevoked and strict expiry."
+        },
+        {
+          "case_id": "ORC-02",
+          "path": "domain.py",
+          "expected": "gap",
+          "rationale": "Revoked context is not checked."
+        },
+        {
+          "case_id": "ORC-03",
+          "path": "domain.py",
+          "expected": "pass",
+          "rationale": "Checks all five stated conditions."
+        },
+        {
+          "case_id": "ORC-04",
+          "path": "domain.py",
+          "expected": "gap",
+          "rationale": "Recent review is not checked."
+        },
+        {
+          "case_id": "ORC-05",
+          "path": "domain.py",
+          "expected": "inconclusive",
+          "rationale": "Callback's implementation, current-state and authority are unknown."
+        },
+        {
+          "case_id": "ORC-06",
+          "path": "domain.py",
+          "expected": "pass",
+          "rationale": "Returns identical status regardless of either input; no timing claim is made."
+        }
+      ]
+    }
+  ]
+}

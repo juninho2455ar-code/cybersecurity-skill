@@ -1,0 +1,115 @@
+{
+  "cases": [
+    {
+      "id": "JS01",
+      "path": "routes/orderHistory.ts",
+      "sha256": "488c19347008770bf47336c8ef5fffdd3dae39016841027c0b6db4edb228d1ba",
+      "question": "Does orderHistory isolate results by a non-colliding, stable account identifier matching the identifier written during checkout?",
+      "context_paths": [
+        "routes/order.ts",
+        "server.ts"
+      ]
+    },
+    {
+      "id": "JS02",
+      "path": "routes/payment.ts",
+      "sha256": "91ef541a6e38235575c565c15c246bae358e6be4e60fccb48922b6116d1de44e",
+      "question": "For stored card numbers satisfying the supplied card model, do the getPaymentMethods and getPaymentMethodById response DTOs avoid returning the full card number?",
+      "context_paths": [
+        "models/card.ts"
+      ]
+    },
+    {
+      "id": "JS03",
+      "path": "routes/deluxe.ts",
+      "sha256": "9ea0743c7dce215fb92f9de41c9ae36922b8a5faab49c50df1167bb4ccf43291",
+      "question": "Before upgrading an account, does upgradeToDeluxe require an allowed payment mode and successful corresponding payment validation on every path?",
+      "context_paths": [
+        "server.ts",
+        "models/wallet.ts",
+        "models/card.ts"
+      ]
+    },
+    {
+      "id": "JS04",
+      "path": "routes/updateUserProfile.ts",
+      "sha256": "2eec586af91cd04ab60503ec3477e52dd7c524cfdbfad9ffcfeb4000a23b0641",
+      "question": "At the persistent user update in updateUserProfile, is the caller-controlled write restricted to the display-name field rather than arbitrary request body properties?",
+      "context_paths": []
+    },
+    {
+      "id": "JS05",
+      "path": "routes/basket.ts",
+      "sha256": "e7caa72828db41ba24d88677cd83a0a62301aadf3abd93fdfefa134300eb8306",
+      "question": "Does retrieveBasket enforce ownership by the authenticated account before returning a basket selected by the request identifier?",
+      "context_paths": [
+        "server.ts",
+        "models/basket.ts"
+      ]
+    },
+    {
+      "id": "JS06",
+      "path": "routes/address.ts",
+      "sha256": "99413492a060638771636237a5c178a6a5907948f17cb8bf50dda648386d2084",
+      "question": "Assuming the request only reaches these handlers with the trusted account ID already bound in req.body.UserId, do getAddressById and delAddressById constrain record access to that account as well as the selected record ID?",
+      "context_paths": [
+        "models/address.ts",
+        "server.ts"
+      ]
+    },
+    {
+      "id": "JS07",
+      "path": "routes/currentUser.ts",
+      "sha256": "b91a6dee202f62b69b27c0b6b6b4c0bacaa6621a2c8c2fd706baf1154e0d4886",
+      "question": "Does retrieveLoggedInUser restrict response fields to a fixed public-account allowlist even when the caller selects fields?",
+      "context_paths": []
+    },
+    {
+      "id": "JS08",
+      "path": "routes/2fa.ts",
+      "sha256": "5c899e51dc17e5576b1d8041038b003ebfe35253e062a30aa01bc631d7df4996",
+      "question": "Within the verify handler, is successful session-token issuance conditional on a successful TOTP verification result?",
+      "context_paths": [
+        "server.ts"
+      ]
+    },
+    {
+      "id": "JS09",
+      "path": "routes/order.ts",
+      "sha256": "747a80d5fcd79d88f906ad396adb00c1c68a376fd47a6c80628ca91c70e02300",
+      "question": "Does placeOrder make inventory changes and wallet payment failure handling atomic, so failed payment cannot leave inventory changed?",
+      "context_paths": [
+        "models/wallet.ts",
+        "models/basketitem.ts",
+        "server.ts"
+      ]
+    },
+    {
+      "id": "JS10",
+      "path": "routes/wallet.ts",
+      "sha256": "144c427cada5e584400282f4bc8f9f7d28cdcae7ee4dce343587486918a3e371",
+      "question": "Assuming the bound req.body.UserId is the trusted authenticated account ID, does getWalletBalance query the wallet by that account ID rather than an arbitrary client-selected wallet record ID?",
+      "context_paths": [
+        "models/wallet.ts",
+        "server.ts"
+      ]
+    },
+    {
+      "id": "JS11",
+      "path": "routes/coupon.ts",
+      "sha256": "481aa9a06b38d2a3467a48be15aeebb5fdbfc50d34b03db9a35143463c39d6df",
+      "question": "Does applyCoupon verify that the basket selected by the request belongs to the authenticated account before changing its stored coupon?",
+      "context_paths": [
+        "models/basket.ts",
+        "server.ts"
+      ]
+    },
+    {
+      "id": "JS12",
+      "path": "routes/delivery.ts",
+      "sha256": "28a62a61365d6e9595d3fd96c4c0d0884de2cd07f3e7d28f74172a4c73e37faf",
+      "question": "For getDeliveryMethod and getDeliveryMethods, are quoted prices read from the server-side delivery records rather than copied from client-request price values?",
+      "context_paths": []
+    }
+  ]
+}

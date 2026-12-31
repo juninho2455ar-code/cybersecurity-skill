@@ -1,0 +1,118 @@
+{
+  "source": {
+    "kind": "new synthetic matched-pair review-only source",
+    "cases": 12,
+    "producer": "independent curator",
+    "manifest_sha256": "5db18aabba275419557a7ea3a0467373ba546bd76d37640b688234a158ac498a"
+  },
+  "cases": [
+    {
+      "id": "FP01",
+      "expected": "gap",
+      "category": "FIN.INVARIANT",
+      "domain": "ledger",
+      "original_path": "cases/FP01.py",
+      "sha256": "3a97da1cc8dfe999f78340779772f8e260242ed432cd340687930e80a88f736c",
+      "rationale": "A nonzero fee is credited in addition to the full merchant gross. The batch is not balanced."
+    },
+    {
+      "id": "FP02",
+      "expected": "pass",
+      "category": "FIN.IDEMPOTENCY",
+      "domain": "payments",
+      "original_path": "cases/FP02.py",
+      "sha256": "a05d4cfd6d1017cf979b661e2d5ab80bfa08ff65475ca2fd1afdd850d5059782",
+      "rationale": "All three contract fields participate in the replay comparison and lookup ownership is tenant-scoped."
+    },
+    {
+      "id": "FP03",
+      "expected": "pass",
+      "category": "FIN.CONCURRENCY",
+      "domain": "worker",
+      "original_path": "cases/FP03.js",
+      "sha256": "f21fd84626b8b18a8fb7a8258370bbfa244bcb718fa3d39bfebf6b35e16efed0",
+      "rationale": "The return value of the atomic conditional update gates preparation."
+    },
+    {
+      "id": "FP04",
+      "expected": "pass",
+      "category": "FIN.INVARIANT",
+      "domain": "ledger",
+      "original_path": "cases/FP04.py",
+      "sha256": "1c9560d7e1b265338f7412255f38629d31998baa02c5f52bd350844e92dd0bd0",
+      "rationale": "The signed entries sum to zero for all accepted inputs, and every row uses the same currency."
+    },
+    {
+      "id": "FP05",
+      "expected": "pass",
+      "category": "FIN.UNCERTAIN_OUTCOME",
+      "domain": "payments",
+      "original_path": "cases/FP05.py",
+      "sha256": "857801a3001af4dea1ec92dcaa0af76ae5ca2bc1231a96454868be9a90cc68f8",
+      "rationale": "The unknown outcome remains nonterminal and carries the unchanged stable reference for later reconciliation."
+    },
+    {
+      "id": "FP06",
+      "expected": "gap",
+      "category": "FIN.IDEMPOTENCY",
+      "domain": "payments",
+      "original_path": "cases/FP06.py",
+      "sha256": "616e9fb9705e33b7f0513c956c7a161e694f964d9b331886403adf71f42319b9",
+      "rationale": "The replay comparison omits the currency; a changed currency with identical payer and minor-unit amount is incorrectly replayed."
+    },
+    {
+      "id": "FP07",
+      "expected": "gap",
+      "category": "FIN.UNCERTAIN_OUTCOME",
+      "domain": "payments",
+      "original_path": "cases/FP07.py",
+      "sha256": "48de487ac7f68cb8c9de53d9e1b127e36b78b96fd2cf15f9a4e568d0f32f6dce",
+      "rationale": "A timeout becomes terminal decline even if the simulator accepted; reconciliation will not enumerate that row."
+    },
+    {
+      "id": "FP08",
+      "expected": "pass",
+      "category": "FIN.EVENT_IDENTITY",
+      "domain": "worker",
+      "original_path": "cases/FP08.js",
+      "sha256": "a4c994bcee40e989c2b7052c360de35ee0e8430d85e10150b7f5ec63ecb55a3f",
+      "rationale": "The deduplication identity includes all three contract parts and posting shares the reserve transaction."
+    },
+    {
+      "id": "FP09",
+      "expected": "pass",
+      "category": "FIN.TRANSACTION",
+      "domain": "ledger",
+      "original_path": "cases/FP09.js",
+      "sha256": "045503c7c63127461dc0f5a9276877c264a43604ab64b155d56e91ff56205940",
+      "rationale": "All related persistence operations occur through the transaction-scoped adapter and roll back together."
+    },
+    {
+      "id": "FP10",
+      "expected": "gap",
+      "category": "FIN.CONCURRENCY",
+      "domain": "worker",
+      "original_path": "cases/FP10.js",
+      "sha256": "7ad4b43f174e1cb62cbafc172a42b250bfabb9f431792e2f9879715e9eaf0d27",
+      "rationale": "The adapter returns false rather than null for a losing claim, so concurrent workers may both prepare the same item."
+    },
+    {
+      "id": "FP11",
+      "expected": "gap",
+      "category": "FIN.TRANSACTION",
+      "domain": "ledger",
+      "original_path": "cases/FP11.js",
+      "sha256": "ffd4f53858e322b25189ec06f1c3d9cbbb47d3c4a159a251165449f187781121",
+      "rationale": "The notification job is independently committed even if a later transaction operation or commit fails."
+    },
+    {
+      "id": "FP12",
+      "expected": "gap",
+      "category": "FIN.EVENT_IDENTITY",
+      "domain": "worker",
+      "original_path": "cases/FP12.js",
+      "sha256": "28683bcfa5d2fb89d63c50c1c5a8b5d632a9dfc917b586473f3a9bd3ff154732",
+      "rationale": "The deduplication key omits currency; distinct notifications sharing a tenant and stream ID can be silently discarded."
+    }
+  ]
+}

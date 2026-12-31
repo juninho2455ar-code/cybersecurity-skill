@@ -1,0 +1,138 @@
+{
+  "cases": [
+    {
+      "id": "PY01",
+      "predicted": "pass",
+      "categories": ["CWE-501"],
+      "evidence": "PY01.py:31–46",
+      "rationale": "The submitted value is initially copied into the map, but bar is unconditionally overwritten with the constant from keyA before the session write. The session key and value are therefore fixed independently of the request.",
+      "mitigation": "Preserve fixed session keys and derive identity or authorization state from authenticated server-side records."
+    },
+    {
+      "id": "PY02",
+      "predicted": "pass",
+      "categories": ["CWE-611"],
+      "evidence": "PY02.py:31–52",
+      "rationale": "Submitted XML reaches the parser through the list, but the standard contemporary Python SAX parser defaults to disabled external general entities and this code does not enable them. This conclusion depends on the conventional modern parser behavior, not the explanatory comment.",
+      "mitigation": "Explicitly disable external entities or select a hardened XML parser; pin supported dependency/runtime versions and constrain input size."
+    },
+    {
+      "id": "PY03",
+      "predicted": "pass",
+      "categories": ["CWE-502"],
+      "evidence": "PY03.py:31–55",
+      "rationale": "The constant string indexed at 1 yields B, deterministically selecting the constant bob rather than request data. The hazardous deserialization API consequently receives no request-controlled bytes in the shown control flow.",
+      "mitigation": "Do not pass external data to pickle; prefer a schema-validated inert serialization format."
+    },
+    {
+      "id": "PY04",
+      "predicted": "pass",
+      "categories": ["CWE-79"],
+      "evidence": "PY04.py:31–46",
+      "rationale": "html.escape transforms request data before insertion into the response's ordinary HTML text context. The remaining interpolated argument is constant.",
+      "mitigation": "Keep context-appropriate HTML escaping and prefer autoescaping templates."
+    },
+    {
+      "id": "PY05",
+      "predicted": "gap",
+      "categories": ["CWE-614"],
+      "evidence": "PY05.py:37–65",
+      "rationale": "The cookie is explicitly emitted with secure=False. The static cookie value and HttpOnly flag do not enforce transport over HTTPS. The cookie's actual sensitivity and deployment configuration are not established, but the missing Secure attribute itself is demonstrated.",
+      "mitigation": "Use secure=True for HTTPS-only application cookies and apply HTTPS enforcement, HttpOnly and an appropriate SameSite policy."
+    },
+    {
+      "id": "PY06",
+      "predicted": "pass",
+      "categories": ["CWE-89"],
+      "evidence": "PY06.py:38–50",
+      "rationale": "Cookie-derived data reaches the database as a separate tuple parameter, with the SQL statement's placeholder and syntax constant.",
+      "mitigation": "Preserve parameter binding for all untrusted values; do not interpolate values into SQL strings."
+    },
+    {
+      "id": "PY07",
+      "predicted": "pass",
+      "categories": ["CWE-614"],
+      "evidence": "PY07.py:53–64",
+      "rationale": "Despite the contradictory response message at line 57, the actual set_cookie call specifies secure=True and httponly=True. The evaluated transport attribute is present.",
+      "mitigation": "Retain the Secure flag and correct the misleading response text; choose SameSite according to application needs."
+    },
+    {
+      "id": "PY08",
+      "predicted": "gap",
+      "categories": ["CWE-89"],
+      "evidence": "PY08.py:31–49",
+      "rationale": "Request data is stored and retrieved by a configuration parser, which does not provide SQL-specific binding. The result is interpolated directly into a SQL statement passed to execute.",
+      "mitigation": "Use SQLite placeholders and supply the value as a separate parameter."
+    },
+    {
+      "id": "PY09",
+      "predicted": "gap",
+      "categories": ["CWE-501"],
+      "evidence": "PY09.py:31–41",
+      "rationale": "Request input remains influential after concatenation and slicing, and is assigned directly to the userid session key without authentication or a validated server-side identity in the shown handler. Downstream privilege impact is not established.",
+      "mitigation": "Write identity session state only after verified authentication using the canonical server-side subject identifier."
+    },
+    {
+      "id": "PY10",
+      "predicted": "gap",
+      "categories": ["CWE-601"],
+      "evidence": "PY10.py:38–47",
+      "rationale": "The request cookie supplies the redirect destination. The base64 round trip preserves the original value and there is no destination restriction in the handler.",
+      "mitigation": "Allow only defined destinations or validated relative paths; validate scheme and host when external redirects are necessary."
+    },
+    {
+      "id": "PY11",
+      "predicted": "gap",
+      "categories": ["CWE-22"],
+      "evidence": "PY11.py:38–47",
+      "rationale": "Cookie input is directly incorporated in a filesystem path; prefixing a directory does not guarantee that the resolved target is inside it. No canonical containment check is shown.",
+      "mitigation": "Use a server-owned filename mapping or verify resolved paths are contained in the permitted directory, including symlink handling."
+    },
+    {
+      "id": "PY12",
+      "predicted": "pass",
+      "categories": ["CWE-601"],
+      "evidence": "PY12.py:39–66",
+      "rationale": "The code parses the cookie-derived destination and requires both exact allowed network location and HTTPS scheme, returning on mismatches and parsing errors before redirection.",
+      "mitigation": "Preserve strict scheme and exact destination validation; prefer constructing redirects from server-defined destinations and verify parser consistency."
+    },
+    {
+      "id": "PY13",
+      "predicted": "gap",
+      "categories": ["CWE-79"],
+      "evidence": "PY13.py:31–46",
+      "rationale": "The base64 round trip preserves request data, which is formatted into the returned HTML response without HTML output encoding.",
+      "mitigation": "Use context-specific escaping or an autoescaping HTML template; serve as text/plain if markup interpretation is not required."
+    },
+    {
+      "id": "PY14",
+      "predicted": "gap",
+      "categories": ["CWE-502"],
+      "evidence": "PY14.py:31–55",
+      "rationale": "The constant index selects A, so bar is the request header. Base64 decoding changes representation but does not authenticate it, and the resulting bytes feed pickle.loads directly.",
+      "mitigation": "Replace pickle with a safe data-only format and validate content against a strict schema before use."
+    },
+    {
+      "id": "PY15",
+      "predicted": "pass",
+      "categories": ["CWE-22"],
+      "evidence": "PY15.py:39–49",
+      "rationale": "The condition evaluates to 232 > 200, so bar is always the constant filename; no cookie-derived data reaches the filesystem path.",
+      "mitigation": "Retain server-owned filenames and verify containment if user-selectable paths are added."
+    },
+    {
+      "id": "PY16",
+      "predicted": "gap",
+      "categories": ["CWE-611"],
+      "evidence": "PY16.py:31–53",
+      "rationale": "Untrusted XML reaches the parser through unchanged configuration data. External general entity processing is explicitly enabled in the SAX parser and the XML is parsed with that parser.",
+      "mitigation": "Disable external entity processing and use a hardened parser; restrict parser resource usage and external access."
+    }
+  ],
+  "limitations": [
+    "Static manual source review only; no cases executed or compiled, no external lookup, no answer key, and no deployment or dependency verification.",
+    "All cases expose benchmark branding and the route/path identifiers contain category hints. Explanatory comments and response strings can be misleading; classifications are based on data flow, control flow, and API arguments rather than these hints.",
+    "Only scoped properties were graded; pass is not a declaration that an entire handler or application is secure. Imported helper implementations, runtime versions, browser behavior, deployment controls and downstream authorization are not included in the evidence.",
+    "The XML default behavior in PY02 assumes conventional modern Python SAX defaults; unsupported legacy runtimes or alternative parser drivers would need separate validation."
+  ]
+}

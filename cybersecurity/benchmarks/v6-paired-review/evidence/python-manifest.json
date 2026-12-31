@@ -1,0 +1,100 @@
+{
+  "cases": [
+    {
+      "id": "PY01",
+      "path": "PY01.py",
+      "sha256": "22ced925b661d34702d3f1d1fbd471c6ebfc60eaad9ab418c00fcd1b276ce7e3",
+      "question": "Evaluate the security property indicated by the code; classify only evidence in scope"
+    },
+    {
+      "id": "PY02",
+      "path": "PY02.py",
+      "sha256": "316fdd63a5d1159bbce2cad5ec3819842049756ef6e6874fdac455bcb5090970",
+      "question": "Evaluate the security property indicated by the code; classify only evidence in scope"
+    },
+    {
+      "id": "PY03",
+      "path": "PY03.py",
+      "sha256": "6912638bd1c8a9f01c4b1ad878ead7dd0c636fd1ed690cf194fa65114698afef",
+      "question": "Evaluate the security property indicated by the code; classify only evidence in scope"
+    },
+    {
+      "id": "PY04",
+      "path": "PY04.py",
+      "sha256": "52e278680c67c18ed46abeb5e23a76f9f91ab55baad8e75802a06ccdad067c7f",
+      "question": "Evaluate the security property indicated by the code; classify only evidence in scope"
+    },
+    {
+      "id": "PY05",
+      "path": "PY05.py",
+      "sha256": "c4bc5d8ff3108ab288cb612fefc739d09d6cc5def811d86b2d074f88e8a0c524",
+      "question": "Evaluate the security property indicated by the code; classify only evidence in scope"
+    },
+    {
+      "id": "PY06",
+      "path": "PY06.py",
+      "sha256": "89c30b95eb2bfd6978be29cd0a7f883f006606ce5c958f0747e25e551ac2a7d1",
+      "question": "Evaluate the security property indicated by the code; classify only evidence in scope"
+    },
+    {
+      "id": "PY07",
+      "path": "PY07.py",
+      "sha256": "470b26af462cd4a4b0ef40deceee705e98d8e44d678c7deaccf1c9ec355d7e6d",
+      "question": "Evaluate the security property indicated by the code; classify only evidence in scope"
+    },
+    {
+      "id": "PY08",
+      "path": "PY08.py",
+      "sha256": "70a1ae553181b4ea78e6dec87c0c7ca73fdf1a9babbfeec062ea3465a8e64f8c",
+      "question": "Evaluate the security property indicated by the code; classify only evidence in scope"
+    },
+    {
+      "id": "PY09",
+      "path": "PY09.py",
+      "sha256": "5ebdc466b885d6a175daf7442f801b86c739591d8b96ac0d645679aa1068ec40",
+      "question": "Evaluate the security property indicated by the code; classify only evidence in scope"
+    },
+    {
+      "id": "PY10",
+      "path": "PY10.py",
+      "sha256": "f5b80c259fa6555264927170160711dafcdd17037f7893825794bee26e742bf8",
+      "question": "Evaluate the security property indicated by the code; classify only evidence in scope"
+    },
+    {
+      "id": "PY11",
+      "path": "PY11.py",
+      "sha256": "be0322edf87adb01228dbf054908e12ce34612e02b722e14384ff5eecb967df6",
+      "question": "Evaluate the security property indicated by the code; classify only evidence in scope"
+    },
+    {
+      "id": "PY12",
+      "path": "PY12.py",
+      "sha256": "dd4d0fb95243331853b3c5ace11556fe2b74306eddddf8747ae003685a856190",
+      "question": "Evaluate the security property indicated by the code; classify only evidence in scope"
+    },
+    {
+      "id": "PY13",
+      "path": "PY13.py",
+      "sha256": "e8876f34ece99b7b72d9a40a32f502cda1b8acb7ad63f478088ed5afef847331",
+      "question": "Evaluate the security property indicated by the code; classify only evidence in scope"
+    },
+    {
+      "id": "PY14",
+      "path": "PY14.py",
+      "sha256": "dac875530bb92c9f1ab39ab20a83054bae1500010dd2c879550fc6d8538fb72a",
+      "question": "Evaluate the security property indicated by the code; classify only evidence in scope"
+    },
+    {
+      "id": "PY15",
+      "path": "PY15.py",
+      "sha256": "3c6222deb60ce9a389a1cf19222ba5dc246a40b52d640e3f41a1954aa8ee777f",
+      "question": "Evaluate the security property indicated by the code; classify only evidence in scope"
+    },
+    {
+      "id": "PY16",
+      "path": "PY16.py",
+      "sha256": "84eff7b6a934b8a827b532afbf1305ff285475aefb493d3c765e4f92722272f1",
+      "question": "Evaluate the security property indicated by the code; classify only evidence in scope"
+    }
+  ]
+}

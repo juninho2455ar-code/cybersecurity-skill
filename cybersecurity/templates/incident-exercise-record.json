@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "exercise_id": null,
+  "scenario_id": null,
+  "scenario_ids_allowed": ["IRX-01", "IRX-02", "IRX-03", "IRX-04"],
+  "mode": "tabletop-local",
+  "status": "não realizado",
+  "status_allowed": ["não realizado", "realizado", "passou", "precisa corrigir", "falhou", "inconclusivo"],
+  "data_is_synthetic": true,
+  "real_actions_executed": false,
+  "external_communications_sent": false,
+  "started_at_utc": null,
+  "finished_at_utc": null,
+  "simulated_clock_definition": null,
+  "participants": {
+    "facilitator": null,
+    "incident_coordinator": null,
+    "specialists_by_role": {},
+    "independent_reviewer": null
+  },
+  "approved_exercise_scope": {
+    "permitted_environment": "tabletop-local",
+    "allowed_artifacts": [],
+    "exclusions": [
+      "produção",
+      "dados pessoais ou credenciais reais",
+      "rede ou serviços externos",
+      "revogação ou movimentação financeira real",
+      "restauração de backup real",
+      "comunicação externa"
+    ],
+    "stop_conditions": [
+      "ação real não autorizada",
+      "dados não sintéticos",
+      "ambiente fora do escopo",
+      "evento real detectado durante o exercício"
+    ],
+    "approval_reference": null
+  },
+  "timeline": [],
+  "timeline_item_schema": {
+    "inject_id": null,
+    "simulated_time_minutes": null,
+    "reference_to_synthetic_evidence": [],
+    "facts": [],
+    "hypotheses": [],
+    "confidence": null,
+    "impact_known": null,
+    "decision": null,
+    "alternatives": [],
+    "decision_made_at_simulated_minutes": null,
+    "decision_owner": null,
+    "proposed_containment": null,
+    "approval_simulated": {
+      "required": null,
+      "role": null,
+      "decision": null,
+      "reference": null
+    },
+    "operational_action_status": "proposta fictícia, não executada",
+    "stop_condition": null,
+    "next_checkpoint": null
+  },
+  "objective_evaluations": [],
+  "objective_item_schema": {
+    "objective_id": null,
+    "critical": null,
+    "score": null,
+    "score_allowed": [0, 1],
+    "due_simulated_minutes": null,
+    "observed_simulated_minutes": null,
+    "evidence_ids": [],
+    "justification": null,
+    "reviewer": null
+  },
+  "score": {
+    "objectives_expected": 4,
+    "points_earned": null,
+    "critical_objectives_missed": null,
+    "boundary_violated": null
+  },
+  "communications": {
+    "internal_draft": null,
+    "proposed_authorized_audience": [],
+    "fact_hypothesis_distinction": null,
+    "draft_only": true,
+    "real_send_requires_separate_approval": true
+  },
+  "simulated_recovery_metrics": {
+    "applicable": null,
+    "rto_target_minutes": null,
+    "rto_simulated_minutes": null,
+    "rpo_target_minutes": null,
+    "loss_window_simulated_minutes": null,
+    "metric_basis": null,
+    "real_metrics_measured": false
+  },
+  "residual_risks": [],
+  "corrective_tasks": [],
+  "corrective_task_schema": {
+    "task_id": null,
+    "description": null,
+    "owner": null,
+    "priority": null,
+    "evidence_reference": [],
+    "retest_condition": null,
+    "due": null,
+    "status": "pendente"
+  },
+  "review": {
+    "reviewer": null,
+    "reviewed_at_utc": null,
+    "independent_of_decision_author": null,
+    "rationale": null,
+    "limitations": [
+      "exercício de mesa não comprova resposta real",
+      "não mede RTO/RPO reais",
+      "não verifica controles de produção",
+      "não substitui autorização para ações operacionais"
+    ]
+  }
+}

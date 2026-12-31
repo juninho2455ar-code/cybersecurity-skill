@@ -1,0 +1,32 @@
+{
+  "commit": "38d2dc9df8984cb8ca0c966c1efdfaca2772240d",
+  "frozen_at_utc": "2026-12-24T10:58:00.854406+00:00",
+  "phase": "source_review_before_catalog",
+  "records": [
+    {
+      "file": "auth.json",
+      "sha256": "687271f0140cd734aef764140ec05052f978ed4202b3d6b1a7f0f14bc6d80015"
+    },
+    {
+      "file": "finance.json",
+      "sha256": "2f8fe1f002e23b38f2e63a9b4988d8b3f158d4c9654da223202fb30dbaa605bd"
+    },
+    {
+      "file": "admin.json",
+      "sha256": "542a224a8ab1ba77b6b055d06da3e433aa09ed4da0b7e99b1cb3cdb61ffa9a4a"
+    },
+    {
+      "file": "ui-ai.json",
+      "sha256": "524ad69b12563cbcd3af4e2edac1719cf57971f50edebf46762f6cd8ad4be792"
+    },
+    {
+      "file": "integration.json",
+      "sha256": "f1831d9e59c3bd452a8ba726b1ce0da162a34245716b1bb75da466202a4502cb"
+    },
+    {
+      "file": "source-inventory.json",
+      "sha256": "658838b26df5c7918b7ae2eee532fcdb40f9acdc01e697b23bf2bf849e1eeb43"
+    }
+  ],
+  "prior_contact": "Public README overview advertised 49, no individual answer catalog consumed before freeze. Source reviewers observed self-descriptive training selectors and some comments/ordinary templates; not perfectly blind. No execution."
+}

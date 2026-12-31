@@ -1,0 +1,2 @@
+# Configuration benchmark — inert test data
+Five independently authored fictional configuration snapshot projects. Some are deliberately missing narrow hardening criteria. These files are parser input, not deployment templates: do not build images, start services, install or execute them. Keep evidence/key.json separate from the evaluator until predictions are frozen. After disclosure, use them as regression tests only, not new blind evidence.

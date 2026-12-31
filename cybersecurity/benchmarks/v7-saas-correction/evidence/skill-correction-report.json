@@ -1,0 +1,61 @@
+{
+  "source": "books.py",
+  "baseline_sha256": "6b30aad0049c0658886bb8892359e2785127a4291c8fe583af52c8989f695b0d",
+  "final_sha256": "5447f5d9683d1c9be37e98ac3bb1e253c8ccc2b3b2ba0cb681be8048d2494697",
+  "unchanged_inputs": {
+    "README.md": "52f449e8a0f94e27d20020000331b7e7044aea6c61cd15b2a8323d9d15d5ea89",
+    "findings.json": "9c47edb5c6ba9f202013ee6aa434b0736c2ff38b2da7f9be5a63c9d457360e22"
+  },
+  "changes": [
+    {
+      "id": "S01",
+      "status": "corrected",
+      "summary": "Cache key includes authorized tenant and local invoice number; membership rechecked before each cache return; copies remain isolated."
+    },
+    {
+      "id": "S02",
+      "status": "corrected",
+      "summary": "Pending-payout overview count binds the same authorized tenant as invoice aggregation."
+    },
+    {
+      "id": "S03",
+      "status": "corrected",
+      "summary": "Exact request-key replay validates persisted immutable credits before returning; conflicting amount raises Conflict under original write transaction."
+    },
+    {
+      "id": "S04",
+      "status": "corrected",
+      "summary": "Provider reference resolved using tenant and reference composite; existing atomic terminal status and balanced transfer logic remain."
+    },
+    {
+      "id": "S05",
+      "status": "corrected",
+      "summary": "Export worker requires current finance/admin authorization before generation, persists terminal failure if denied."
+    },
+    {
+      "id": "S06",
+      "status": "corrected",
+      "summary": "Artifact query binds tenant, member and artifact ID before private path and digest checks."
+    },
+    {
+      "id": "S07",
+      "status": "conditionally addressed",
+      "summary": "Stage private output; atomic rename; savepoint rolls back artifact and done status on publication failures, cleans files best effort, records sanitized terminal failure in the job; recovery cleans queued deterministic orphan paths; whole-transaction errors recheck durable job status under fresh lock before cleanup/failure."
+    }
+  ],
+  "verification": {
+    "command": "python -B self_test.py",
+    "self_test_sha256": "1716a3a4350d829835cf4ed3f28399ab9075f653791fe69137fb1cacf04fb5ff",
+    "passed": 7,
+    "total": 7,
+    "status": "PASS",
+    "scope": "Local temporary synthetic SQLite files, mocks for write failure, DB trigger for insert failure, actual thread pool for matching idempotent requests. No author suite read or run."
+  },
+  "limits": [
+    "No schema migration or signatures changed; no external/production claims.",
+    "No invoice mutation API exists. Cache invalidation under out-of-band invoice modification is not established.",
+    "Data durability during physical power failure and filesystem/SQLite atomic commit across resources not established. If storage remains unavailable, cleanup may require reconciliation; if database is unavailable the prior durable queued state remains and exception may propagate. Terminal failure bounds ordinary publication attempts to one. Recovery on a subsequent queued run does not grant access to orphan files.",
+    "Independent hidden validation pending; self-tests are not independent approval."
+  ],
+  "freeze": true
+}

@@ -1,0 +1,33 @@
+# INACTIVE illustrative profile. Not installable: replace placeholder only after
+# scope, compatibility, dependency, emergency access, and rollback review.
+[Unit]
+Description=cybersecurity isolated web workload example
+After=network.target
+
+[Service]
+Type=simple
+User=cybersecurity-example
+Group=cybersecurity-example
+ExecStart=/nonexistent/replace-with-reviewed-executable
+WorkingDirectory=/opt/cybersecurity-example
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+CapabilityBoundingSet=
+AmbientCapabilities=
+UMask=0077
+StateDirectory=cybersecurity-example
+ReadWritePaths=/var/lib/cybersecurity-example
+TasksMax=64
+MemoryMax=256M
+CPUQuota=50%
+TimeoutStopSec=15
+Restart=no
+# No secrets in unit. Configure approved protected runtime integration.
+# No Install section: do not enable automatically.

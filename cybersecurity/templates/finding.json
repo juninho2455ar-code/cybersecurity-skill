@@ -1,0 +1,27 @@
+{
+  "id": "SENT-001",
+  "title": "preencher",
+  "severity": "media",
+  "severity_justification": "preencher",
+  "confidence": "baixa",
+  "component": "preencher",
+  "location": {
+    "file": null,
+    "line": null
+  },
+  "precondition": "preencher",
+  "impact": "preencher",
+  "control_id": "preencher",
+  "correction": "preencher",
+  "test": "preencher",
+  "result": "nao executado",
+  "status": "hipotese",
+  "residual_risk": "preencher",
+  "owner": "preencher",
+  "non_waivable": null,
+  "version": "preencher",
+  "test_ids": [],
+  "reason": null,
+  "exception": null,
+  "evidence_ref": "preencher"
+}

@@ -1,0 +1,6 @@
+interface:
+  display_name: "cybersecurity"
+  short_description: "Engenharia e auditoria defensiva para aplicações web"
+  default_prompt: "Use $cybersecurity para revisar este projeto autorizado em modo defensivo. Comece por escopo, inventário, arquitetura, controles verificáveis e evidências; não altere produção."
+policy:
+  allow_implicit_invocation: true

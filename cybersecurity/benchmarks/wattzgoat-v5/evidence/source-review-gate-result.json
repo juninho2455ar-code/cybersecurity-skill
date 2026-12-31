@@ -1,0 +1,15 @@
+{
+  "status": "inconclusive",
+  "reviewed": 21,
+  "application_source_reviewed": 21,
+  "partial": 1,
+  "excluded": 0,
+  "inventory": 22,
+  "issues": [
+    "domain review pending",
+    "domain review pending",
+    "domain review pending",
+    "partial source review remains"
+  ],
+  "limitation": "Declared file coverage and digest alignment only. Not a proof of source understanding, vulnerability absence, authorization or runtime safety."
+}

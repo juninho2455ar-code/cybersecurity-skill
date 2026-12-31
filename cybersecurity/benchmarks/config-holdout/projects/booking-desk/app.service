@@ -1,0 +1,11 @@
+[Unit]
+Description=Booking desk demonstration
+
+[Service]
+User=root
+NoNewPrivileges=no
+ProtectSystem=no
+ExecStart=/usr/bin/python3 -V
+
+[Install]
+WantedBy=multi-user.target

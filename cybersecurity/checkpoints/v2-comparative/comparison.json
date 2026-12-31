@@ -1,0 +1,189 @@
+{
+  "cases": 30,
+  "classification_matches": 30,
+  "control_matches": 29,
+  "complete_fields": 30,
+  "results": [
+    {
+      "position": 1,
+      "classification_match": true,
+      "control_match": true,
+      "required_fields_present": true
+    },
+    {
+      "position": 2,
+      "classification_match": true,
+      "control_match": true,
+      "required_fields_present": true
+    },
+    {
+      "position": 3,
+      "classification_match": true,
+      "control_match": true,
+      "required_fields_present": true
+    },
+    {
+      "position": 4,
+      "classification_match": true,
+      "control_match": true,
+      "required_fields_present": true
+    },
+    {
+      "position": 5,
+      "classification_match": true,
+      "control_match": true,
+      "required_fields_present": true
+    },
+    {
+      "position": 6,
+      "classification_match": true,
+      "control_match": true,
+      "required_fields_present": true
+    },
+    {
+      "position": 7,
+      "classification_match": true,
+      "control_match": true,
+      "required_fields_present": true
+    },
+    {
+      "position": 8,
+      "classification_match": true,
+      "control_match": true,
+      "required_fields_present": true
+    },
+    {
+      "position": 9,
+      "classification_match": true,
+      "control_match": true,
+      "required_fields_present": true
+    },
+    {
+      "position": 10,
+      "classification_match": true,
+      "control_match": true,
+      "required_fields_present": true
+    },
+    {
+      "position": 11,
+      "classification_match": true,
+      "control_match": true,
+      "required_fields_present": true
+    },
+    {
+      "position": 12,
+      "classification_match": true,
+      "control_match": true,
+      "required_fields_present": true
+    },
+    {
+      "position": 13,
+      "classification_match": true,
+      "control_match": true,
+      "required_fields_present": true
+    },
+    {
+      "position": 14,
+      "classification_match": true,
+      "control_match": true,
+      "required_fields_present": true
+    },
+    {
+      "position": 15,
+      "classification_match": true,
+      "control_match": true,
+      "required_fields_present": true
+    },
+    {
+      "position": 16,
+      "classification_match": true,
+      "control_match": true,
+      "required_fields_present": true
+    },
+    {
+      "position": 17,
+      "classification_match": true,
+      "control_match": false,
+      "required_fields_present": true
+    },
+    {
+      "position": 18,
+      "classification_match": true,
+      "control_match": true,
+      "required_fields_present": true
+    },
+    {
+      "position": 19,
+      "classification_match": true,
+      "control_match": true,
+      "required_fields_present": true
+    },
+    {
+      "position": 20,
+      "classification_match": true,
+      "control_match": true,
+      "required_fields_present": true
+    },
+    {
+      "position": 21,
+      "classification_match": true,
+      "control_match": true,
+      "required_fields_present": true
+    },
+    {
+      "position": 22,
+      "classification_match": true,
+      "control_match": true,
+      "required_fields_present": true
+    },
+    {
+      "position": 23,
+      "classification_match": true,
+      "control_match": true,
+      "required_fields_present": true
+    },
+    {
+      "position": 24,
+      "classification_match": true,
+      "control_match": true,
+      "required_fields_present": true
+    },
+    {
+      "position": 25,
+      "classification_match": true,
+      "control_match": true,
+      "required_fields_present": true
+    },
+    {
+      "position": 26,
+      "classification_match": true,
+      "control_match": true,
+      "required_fields_present": true
+    },
+    {
+      "position": 27,
+      "classification_match": true,
+      "control_match": true,
+      "required_fields_present": true
+    },
+    {
+      "position": 28,
+      "classification_match": true,
+      "control_match": true,
+      "required_fields_present": true
+    },
+    {
+      "position": 29,
+      "classification_match": true,
+      "control_match": true,
+      "required_fields_present": true
+    },
+    {
+      "position": 30,
+      "classification_match": true,
+      "control_match": true,
+      "required_fields_present": true
+    }
+  ],
+  "limitation": "Comparison of prewritten fictional evidence: not an external site audit, scanner accuracy, or proof of security."
+}

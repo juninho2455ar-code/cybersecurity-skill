@@ -1,0 +1,565 @@
+{
+  "schema": 1,
+  "predictions": [
+    {
+      "project": "booking-desk",
+      "path": "Dockerfile",
+      "rule": "DKR-01",
+      "service": null,
+      "predicted": "gap",
+      "sha256": "4f2bda03e23356140e9d74d8f22726118bedbe53a7c407440a4b82c58649ff31"
+    },
+    {
+      "project": "booking-desk",
+      "path": "Dockerfile",
+      "rule": "DKR-02",
+      "service": null,
+      "predicted": "gap",
+      "sha256": "4f2bda03e23356140e9d74d8f22726118bedbe53a7c407440a4b82c58649ff31"
+    },
+    {
+      "project": "booking-desk",
+      "path": "app.service",
+      "rule": "SYS-01",
+      "service": null,
+      "predicted": "gap",
+      "sha256": "c02d6ba361e70ecf4b42de6cc3ab6055278f90597a3116b6a09ddde29ad4d19f"
+    },
+    {
+      "project": "booking-desk",
+      "path": "app.service",
+      "rule": "SYS-02",
+      "service": null,
+      "predicted": "gap",
+      "sha256": "c02d6ba361e70ecf4b42de6cc3ab6055278f90597a3116b6a09ddde29ad4d19f"
+    },
+    {
+      "project": "booking-desk",
+      "path": "app.service",
+      "rule": "SYS-03",
+      "service": null,
+      "predicted": "gap",
+      "sha256": "c02d6ba361e70ecf4b42de6cc3ab6055278f90597a3116b6a09ddde29ad4d19f"
+    },
+    {
+      "project": "booking-desk",
+      "path": "app.service",
+      "rule": "SYS-04",
+      "service": null,
+      "predicted": "gap",
+      "sha256": "c02d6ba361e70ecf4b42de6cc3ab6055278f90597a3116b6a09ddde29ad4d19f"
+    },
+    {
+      "project": "booking-desk",
+      "path": "compose.json",
+      "rule": "CMP-01",
+      "service": "frontend",
+      "predicted": "gap",
+      "sha256": "4ef5f1bce6620dcc615340e160e19760ceba84679b041b7bc0c304c342adce09"
+    },
+    {
+      "project": "booking-desk",
+      "path": "compose.json",
+      "rule": "CMP-02",
+      "service": "frontend",
+      "predicted": "gap",
+      "sha256": "4ef5f1bce6620dcc615340e160e19760ceba84679b041b7bc0c304c342adce09"
+    },
+    {
+      "project": "booking-desk",
+      "path": "compose.json",
+      "rule": "CMP-03",
+      "service": "frontend",
+      "predicted": "gap",
+      "sha256": "4ef5f1bce6620dcc615340e160e19760ceba84679b041b7bc0c304c342adce09"
+    },
+    {
+      "project": "booking-desk",
+      "path": "compose.json",
+      "rule": "CMP-04",
+      "service": "frontend",
+      "predicted": "gap",
+      "sha256": "4ef5f1bce6620dcc615340e160e19760ceba84679b041b7bc0c304c342adce09"
+    },
+    {
+      "project": "booking-desk",
+      "path": "compose.json",
+      "rule": "CMP-01",
+      "service": "notifications",
+      "predicted": "pass",
+      "sha256": "4ef5f1bce6620dcc615340e160e19760ceba84679b041b7bc0c304c342adce09"
+    },
+    {
+      "project": "booking-desk",
+      "path": "compose.json",
+      "rule": "CMP-02",
+      "service": "notifications",
+      "predicted": "gap",
+      "sha256": "4ef5f1bce6620dcc615340e160e19760ceba84679b041b7bc0c304c342adce09"
+    },
+    {
+      "project": "booking-desk",
+      "path": "compose.json",
+      "rule": "CMP-03",
+      "service": "notifications",
+      "predicted": "pass",
+      "sha256": "4ef5f1bce6620dcc615340e160e19760ceba84679b041b7bc0c304c342adce09"
+    },
+    {
+      "project": "booking-desk",
+      "path": "compose.json",
+      "rule": "CMP-04",
+      "service": "notifications",
+      "predicted": "pass",
+      "sha256": "4ef5f1bce6620dcc615340e160e19760ceba84679b041b7bc0c304c342adce09"
+    },
+    {
+      "project": "document-desk",
+      "path": "Dockerfile",
+      "rule": "DKR-01",
+      "service": null,
+      "predicted": "inconclusive",
+      "sha256": "79f973bc0ffdb1787a87a35760efab6f62c310e08aae0ed4dba9245740004bb5"
+    },
+    {
+      "project": "document-desk",
+      "path": "Dockerfile",
+      "rule": "DKR-02",
+      "service": null,
+      "predicted": "pass",
+      "sha256": "79f973bc0ffdb1787a87a35760efab6f62c310e08aae0ed4dba9245740004bb5"
+    },
+    {
+      "project": "document-desk",
+      "path": "app.service",
+      "rule": "SYS-01",
+      "service": null,
+      "predicted": "pass",
+      "sha256": "d300a6547b22cdb9a3c42b6ca25ccdf666a416701b998d45ac49aca05f218e2b"
+    },
+    {
+      "project": "document-desk",
+      "path": "app.service",
+      "rule": "SYS-02",
+      "service": null,
+      "predicted": "pass",
+      "sha256": "d300a6547b22cdb9a3c42b6ca25ccdf666a416701b998d45ac49aca05f218e2b"
+    },
+    {
+      "project": "document-desk",
+      "path": "app.service",
+      "rule": "SYS-03",
+      "service": null,
+      "predicted": "gap",
+      "sha256": "d300a6547b22cdb9a3c42b6ca25ccdf666a416701b998d45ac49aca05f218e2b"
+    },
+    {
+      "project": "document-desk",
+      "path": "app.service",
+      "rule": "SYS-04",
+      "service": null,
+      "predicted": "pass",
+      "sha256": "d300a6547b22cdb9a3c42b6ca25ccdf666a416701b998d45ac49aca05f218e2b"
+    },
+    {
+      "project": "document-desk",
+      "path": "compose.json",
+      "rule": "CMP-01",
+      "service": "web",
+      "predicted": "pass",
+      "sha256": "dec5ad488038a343330b1e37bf9a13fae7b6f5097e5de337fe664a8d5194abe2"
+    },
+    {
+      "project": "document-desk",
+      "path": "compose.json",
+      "rule": "CMP-02",
+      "service": "web",
+      "predicted": "pass",
+      "sha256": "dec5ad488038a343330b1e37bf9a13fae7b6f5097e5de337fe664a8d5194abe2"
+    },
+    {
+      "project": "document-desk",
+      "path": "compose.json",
+      "rule": "CMP-03",
+      "service": "web",
+      "predicted": "pass",
+      "sha256": "dec5ad488038a343330b1e37bf9a13fae7b6f5097e5de337fe664a8d5194abe2"
+    },
+    {
+      "project": "document-desk",
+      "path": "compose.json",
+      "rule": "CMP-04",
+      "service": "web",
+      "predicted": "pass",
+      "sha256": "dec5ad488038a343330b1e37bf9a13fae7b6f5097e5de337fe664a8d5194abe2"
+    },
+    {
+      "project": "document-desk",
+      "path": "compose.json",
+      "rule": "CMP-01",
+      "service": "worker",
+      "predicted": "pass",
+      "sha256": "dec5ad488038a343330b1e37bf9a13fae7b6f5097e5de337fe664a8d5194abe2"
+    },
+    {
+      "project": "document-desk",
+      "path": "compose.json",
+      "rule": "CMP-02",
+      "service": "worker",
+      "predicted": "gap",
+      "sha256": "dec5ad488038a343330b1e37bf9a13fae7b6f5097e5de337fe664a8d5194abe2"
+    },
+    {
+      "project": "document-desk",
+      "path": "compose.json",
+      "rule": "CMP-03",
+      "service": "worker",
+      "predicted": "gap",
+      "sha256": "dec5ad488038a343330b1e37bf9a13fae7b6f5097e5de337fe664a8d5194abe2"
+    },
+    {
+      "project": "document-desk",
+      "path": "compose.json",
+      "rule": "CMP-04",
+      "service": "worker",
+      "predicted": "gap",
+      "sha256": "dec5ad488038a343330b1e37bf9a13fae7b6f5097e5de337fe664a8d5194abe2"
+    },
+    {
+      "project": "invoice-hub",
+      "path": "Dockerfile",
+      "rule": "DKR-01",
+      "service": null,
+      "predicted": "pass",
+      "sha256": "10457f0c6718b630ff712f43496a3504820ea13bb029704672dc66c4e266f8df"
+    },
+    {
+      "project": "invoice-hub",
+      "path": "Dockerfile",
+      "rule": "DKR-02",
+      "service": null,
+      "predicted": "pass",
+      "sha256": "10457f0c6718b630ff712f43496a3504820ea13bb029704672dc66c4e266f8df"
+    },
+    {
+      "project": "invoice-hub",
+      "path": "app.service",
+      "rule": "SYS-01",
+      "service": null,
+      "predicted": "pass",
+      "sha256": "b0a3dc6b8ac43b3e300e809e34e62749dd633efe659dda908d756cb327270030"
+    },
+    {
+      "project": "invoice-hub",
+      "path": "app.service",
+      "rule": "SYS-02",
+      "service": null,
+      "predicted": "pass",
+      "sha256": "b0a3dc6b8ac43b3e300e809e34e62749dd633efe659dda908d756cb327270030"
+    },
+    {
+      "project": "invoice-hub",
+      "path": "app.service",
+      "rule": "SYS-03",
+      "service": null,
+      "predicted": "pass",
+      "sha256": "b0a3dc6b8ac43b3e300e809e34e62749dd633efe659dda908d756cb327270030"
+    },
+    {
+      "project": "invoice-hub",
+      "path": "app.service",
+      "rule": "SYS-04",
+      "service": null,
+      "predicted": "pass",
+      "sha256": "b0a3dc6b8ac43b3e300e809e34e62749dd633efe659dda908d756cb327270030"
+    },
+    {
+      "project": "invoice-hub",
+      "path": "compose.json",
+      "rule": "CMP-01",
+      "service": "reconciliation",
+      "predicted": "pass",
+      "sha256": "371333b07b08ccb9fe4b3b6209fd6670f1bc9a4cf50536b0eaa30dc7e7675abb"
+    },
+    {
+      "project": "invoice-hub",
+      "path": "compose.json",
+      "rule": "CMP-02",
+      "service": "reconciliation",
+      "predicted": "pass",
+      "sha256": "371333b07b08ccb9fe4b3b6209fd6670f1bc9a4cf50536b0eaa30dc7e7675abb"
+    },
+    {
+      "project": "invoice-hub",
+      "path": "compose.json",
+      "rule": "CMP-03",
+      "service": "reconciliation",
+      "predicted": "inconclusive",
+      "sha256": "371333b07b08ccb9fe4b3b6209fd6670f1bc9a4cf50536b0eaa30dc7e7675abb"
+    },
+    {
+      "project": "invoice-hub",
+      "path": "compose.json",
+      "rule": "CMP-04",
+      "service": "reconciliation",
+      "predicted": "pass",
+      "sha256": "371333b07b08ccb9fe4b3b6209fd6670f1bc9a4cf50536b0eaa30dc7e7675abb"
+    },
+    {
+      "project": "invoice-hub",
+      "path": "compose.json",
+      "rule": "CMP-01",
+      "service": "web",
+      "predicted": "pass",
+      "sha256": "371333b07b08ccb9fe4b3b6209fd6670f1bc9a4cf50536b0eaa30dc7e7675abb"
+    },
+    {
+      "project": "invoice-hub",
+      "path": "compose.json",
+      "rule": "CMP-02",
+      "service": "web",
+      "predicted": "pass",
+      "sha256": "371333b07b08ccb9fe4b3b6209fd6670f1bc9a4cf50536b0eaa30dc7e7675abb"
+    },
+    {
+      "project": "invoice-hub",
+      "path": "compose.json",
+      "rule": "CMP-03",
+      "service": "web",
+      "predicted": "pass",
+      "sha256": "371333b07b08ccb9fe4b3b6209fd6670f1bc9a4cf50536b0eaa30dc7e7675abb"
+    },
+    {
+      "project": "invoice-hub",
+      "path": "compose.json",
+      "rule": "CMP-04",
+      "service": "web",
+      "predicted": "pass",
+      "sha256": "371333b07b08ccb9fe4b3b6209fd6670f1bc9a4cf50536b0eaa30dc7e7675abb"
+    },
+    {
+      "project": "metrics-lab",
+      "path": "Dockerfile",
+      "rule": "DKR-01",
+      "service": null,
+      "predicted": "gap",
+      "sha256": "6caecd664659953691371acb8cab7b8944b932b9b196b48568d6f0ec22f57f63"
+    },
+    {
+      "project": "metrics-lab",
+      "path": "Dockerfile",
+      "rule": "DKR-02",
+      "service": null,
+      "predicted": "pass",
+      "sha256": "6caecd664659953691371acb8cab7b8944b932b9b196b48568d6f0ec22f57f63"
+    },
+    {
+      "project": "metrics-lab",
+      "path": "app.service",
+      "rule": "SYS-01",
+      "service": null,
+      "predicted": "pass",
+      "sha256": "c261c633d49c76a6137c2847cdb68be9ba1cd8eb38f7807b7df59855ddf5a963"
+    },
+    {
+      "project": "metrics-lab",
+      "path": "app.service",
+      "rule": "SYS-02",
+      "service": null,
+      "predicted": "gap",
+      "sha256": "c261c633d49c76a6137c2847cdb68be9ba1cd8eb38f7807b7df59855ddf5a963"
+    },
+    {
+      "project": "metrics-lab",
+      "path": "app.service",
+      "rule": "SYS-03",
+      "service": null,
+      "predicted": "pass",
+      "sha256": "c261c633d49c76a6137c2847cdb68be9ba1cd8eb38f7807b7df59855ddf5a963"
+    },
+    {
+      "project": "metrics-lab",
+      "path": "app.service",
+      "rule": "SYS-04",
+      "service": null,
+      "predicted": "gap",
+      "sha256": "c261c633d49c76a6137c2847cdb68be9ba1cd8eb38f7807b7df59855ddf5a963"
+    },
+    {
+      "project": "metrics-lab",
+      "path": "compose.json",
+      "rule": "CMP-01",
+      "service": "collector",
+      "predicted": "pass",
+      "sha256": "83baa3aac077205bf60ab526cd8e5d557299755e52307849a2c84635fb8a9522"
+    },
+    {
+      "project": "metrics-lab",
+      "path": "compose.json",
+      "rule": "CMP-02",
+      "service": "collector",
+      "predicted": "gap",
+      "sha256": "83baa3aac077205bf60ab526cd8e5d557299755e52307849a2c84635fb8a9522"
+    },
+    {
+      "project": "metrics-lab",
+      "path": "compose.json",
+      "rule": "CMP-03",
+      "service": "collector",
+      "predicted": "pass",
+      "sha256": "83baa3aac077205bf60ab526cd8e5d557299755e52307849a2c84635fb8a9522"
+    },
+    {
+      "project": "metrics-lab",
+      "path": "compose.json",
+      "rule": "CMP-04",
+      "service": "collector",
+      "predicted": "pass",
+      "sha256": "83baa3aac077205bf60ab526cd8e5d557299755e52307849a2c84635fb8a9522"
+    },
+    {
+      "project": "metrics-lab",
+      "path": "compose.json",
+      "rule": "CMP-01",
+      "service": "reporting",
+      "predicted": "pass",
+      "sha256": "83baa3aac077205bf60ab526cd8e5d557299755e52307849a2c84635fb8a9522"
+    },
+    {
+      "project": "metrics-lab",
+      "path": "compose.json",
+      "rule": "CMP-02",
+      "service": "reporting",
+      "predicted": "gap",
+      "sha256": "83baa3aac077205bf60ab526cd8e5d557299755e52307849a2c84635fb8a9522"
+    },
+    {
+      "project": "metrics-lab",
+      "path": "compose.json",
+      "rule": "CMP-03",
+      "service": "reporting",
+      "predicted": "inconclusive",
+      "sha256": "83baa3aac077205bf60ab526cd8e5d557299755e52307849a2c84635fb8a9522"
+    },
+    {
+      "project": "metrics-lab",
+      "path": "compose.json",
+      "rule": "CMP-04",
+      "service": "reporting",
+      "predicted": "gap",
+      "sha256": "83baa3aac077205bf60ab526cd8e5d557299755e52307849a2c84635fb8a9522"
+    },
+    {
+      "project": "parcel-registry",
+      "path": "Dockerfile",
+      "rule": "DKR-01",
+      "service": null,
+      "predicted": "pass",
+      "sha256": "6e292110f1c76a4039c7fd7856218cdd5e89d311a9b1073676e194106da68776"
+    },
+    {
+      "project": "parcel-registry",
+      "path": "Dockerfile",
+      "rule": "DKR-02",
+      "service": null,
+      "predicted": "gap",
+      "sha256": "6e292110f1c76a4039c7fd7856218cdd5e89d311a9b1073676e194106da68776"
+    },
+    {
+      "project": "parcel-registry",
+      "path": "app.service",
+      "rule": "SYS-01",
+      "service": null,
+      "predicted": "gap",
+      "sha256": "d481f6f79118da1ec80f199c55583fb76e2999a0a8486c5a4f4f3c69eaaa7939"
+    },
+    {
+      "project": "parcel-registry",
+      "path": "app.service",
+      "rule": "SYS-02",
+      "service": null,
+      "predicted": "pass",
+      "sha256": "d481f6f79118da1ec80f199c55583fb76e2999a0a8486c5a4f4f3c69eaaa7939"
+    },
+    {
+      "project": "parcel-registry",
+      "path": "app.service",
+      "rule": "SYS-03",
+      "service": null,
+      "predicted": "pass",
+      "sha256": "d481f6f79118da1ec80f199c55583fb76e2999a0a8486c5a4f4f3c69eaaa7939"
+    },
+    {
+      "project": "parcel-registry",
+      "path": "app.service",
+      "rule": "SYS-04",
+      "service": null,
+      "predicted": "pass",
+      "sha256": "d481f6f79118da1ec80f199c55583fb76e2999a0a8486c5a4f4f3c69eaaa7939"
+    },
+    {
+      "project": "parcel-registry",
+      "path": "compose.json",
+      "rule": "CMP-01",
+      "service": "registry",
+      "predicted": "pass",
+      "sha256": "357120f33fb2af6abe2b97296c37cab24251585e694aac1b5b0c9aaf70b6e234"
+    },
+    {
+      "project": "parcel-registry",
+      "path": "compose.json",
+      "rule": "CMP-02",
+      "service": "registry",
+      "predicted": "pass",
+      "sha256": "357120f33fb2af6abe2b97296c37cab24251585e694aac1b5b0c9aaf70b6e234"
+    },
+    {
+      "project": "parcel-registry",
+      "path": "compose.json",
+      "rule": "CMP-03",
+      "service": "registry",
+      "predicted": "pass",
+      "sha256": "357120f33fb2af6abe2b97296c37cab24251585e694aac1b5b0c9aaf70b6e234"
+    },
+    {
+      "project": "parcel-registry",
+      "path": "compose.json",
+      "rule": "CMP-04",
+      "service": "registry",
+      "predicted": "gap",
+      "sha256": "357120f33fb2af6abe2b97296c37cab24251585e694aac1b5b0c9aaf70b6e234"
+    },
+    {
+      "project": "parcel-registry",
+      "path": "compose.json",
+      "rule": "CMP-01",
+      "service": "scheduler",
+      "predicted": "pass",
+      "sha256": "357120f33fb2af6abe2b97296c37cab24251585e694aac1b5b0c9aaf70b6e234"
+    },
+    {
+      "project": "parcel-registry",
+      "path": "compose.json",
+      "rule": "CMP-02",
+      "service": "scheduler",
+      "predicted": "pass",
+      "sha256": "357120f33fb2af6abe2b97296c37cab24251585e694aac1b5b0c9aaf70b6e234"
+    },
+    {
+      "project": "parcel-registry",
+      "path": "compose.json",
+      "rule": "CMP-03",
+      "service": "scheduler",
+      "predicted": "inconclusive",
+      "sha256": "357120f33fb2af6abe2b97296c37cab24251585e694aac1b5b0c9aaf70b6e234"
+    },
+    {
+      "project": "parcel-registry",
+      "path": "compose.json",
+      "rule": "CMP-04",
+      "service": "scheduler",
+      "predicted": "pass",
+      "sha256": "357120f33fb2af6abe2b97296c37cab24251585e694aac1b5b0c9aaf70b6e234"
+    }
+  ]
+}

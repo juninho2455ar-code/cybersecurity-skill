@@ -1,0 +1,121 @@
+{
+  "source": {
+    "repository": "https://github.com/juice-shop/juice-shop",
+    "commit": "2ce4a9b3f6eabb27affe2cdb80cee71958142ac2",
+    "commit_date": "2026-12-19",
+    "license": "MIT",
+    "license_sha256": "fa4ca6d61009e537c953f1c0b8455dd66d69f810888546c48db8ea05f0713093",
+    "provenance": "Curator-adjudicated narrowly scoped source-level predicates using pinned public training application source; no official challenge catalog consulted; no app build, compilation, execution, service traffic, credential values, or proof-of-concept tests. Original challenge-accounting markers in selected source files can cue labels. A pass certifies only the named property under stated assumptions, not endpoint, app or production security. Cases are hand-selected and share one application; not statistically representative.",
+    "copy_method": "git show exact bytes from pinned commit; original paths preserved"
+  },
+  "cases": [
+    {
+      "id": "JS01",
+      "expected": "gap",
+      "category": "account_isolation",
+      "domain": "commerce_order_history",
+      "original_path": "routes/orderHistory.ts",
+      "sha256": "488c19347008770bf47336c8ef5fffdd3dae39016841027c0b6db4edb228d1ba",
+      "rationale": "orderHistory queries by an email string transformed by replacing vowels with asterisks; checkout persists the same lossy transformation. Distinct account identities are not guaranteed to remain distinct. The predicate is not a stable unique account ID."
+    },
+    {
+      "id": "JS02",
+      "expected": "pass",
+      "category": "sensitive_data_minimization",
+      "domain": "payment_methods",
+      "original_path": "routes/payment.ts",
+      "sha256": "91ef541a6e38235575c565c15c246bae358e6be4e60fccb48922b6116d1de44e",
+      "rationale": "Both handlers construct separate response DTOs and use a masking prefix followed only by the final four characters. The card model specifies the nominal numeric card length. This contract is response masking only, not PCI compliance, storage encryption, or authorization."
+    },
+    {
+      "id": "JS03",
+      "expected": "gap",
+      "category": "payment_state_validation",
+      "domain": "membership_billing",
+      "original_path": "routes/deluxe.ts",
+      "sha256": "9ea0743c7dce215fb92f9de41c9ae36922b8a5faab49c50df1167bb4ccf43291",
+      "rationale": "The two recognized modes have independent conditionals; the subsequent role update is not guarded by a default rejection or a required payment-success result. The contract is about mandatory payment-mode and validation gating, not external settlement."
+    },
+    {
+      "id": "JS04",
+      "expected": "pass",
+      "category": "mass_assignment",
+      "domain": "identity_profile",
+      "original_path": "routes/updateUserProfile.ts",
+      "sha256": "2eec586af91cd04ab60503ec3477e52dd7c524cfdbfad9ffcfeb4000a23b0641",
+      "rationale": "The update receives an explicit object containing only username, after fetching the record using the cached authenticated identity. Scope is the write-field allowlist only; it does not claim CSRF or token/session safety."
+    },
+    {
+      "id": "JS05",
+      "expected": "gap",
+      "category": "object_authorization",
+      "domain": "commerce_basket",
+      "original_path": "routes/basket.ts",
+      "sha256": "e7caa72828db41ba24d88677cd83a0a62301aadf3abd93fdfefa134300eb8306",
+      "rationale": "The database lookup uses only the supplied basket id and then returns its products. The identity comparison appears only within challenge accounting, and is not an authorization rejection. The route wiring enforces authentication but not owner scoping."
+    },
+    {
+      "id": "JS06",
+      "expected": "pass",
+      "category": "object_authorization",
+      "domain": "account_addresses",
+      "original_path": "routes/address.ts",
+      "sha256": "99413492a060638771636237a5c178a6a5907948f17cb8bf50dda648386d2084",
+      "rationale": "Both lookup and deletion explicitly use a conjunction of id and UserId in the ORM where predicate, and do not take a successful branch when no matching row exists. Scope is handler predicates given the trusted principal; upstream token validity is not scored."
+    },
+    {
+      "id": "JS07",
+      "expected": "gap",
+      "category": "sensitive_data_minimization",
+      "domain": "identity_session",
+      "original_path": "routes/currentUser.ts",
+      "sha256": "b91a6dee202f62b69b27c0b6b6b4c0bacaa6621a2c8c2fd706baf1154e0d4886",
+      "rationale": "The default response has an explicit public field list, but the caller-selected branch accepts any defined property of cached user data. A fixed allowlist is absent; the challenge-accounting code even checks for an unintended password field, though the label rests on the unrestricted selection itself."
+    },
+    {
+      "id": "JS08",
+      "expected": "pass",
+      "category": "mfa_verification",
+      "domain": "identity_session",
+      "original_path": "routes/2fa.ts",
+      "sha256": "5c899e51dc17e5576b1d8041038b003ebfe35253e062a30aa01bc631d7df4996",
+      "rationale": "The handler computes the TOTP validity result and immediately sends 401 and returns if false; only the subsequent block creates and caches an authenticated session token. Scope is validity gating on this code path, not overall 2FA enrollment, token freshness, rate limits, or storage safety."
+    },
+    {
+      "id": "JS09",
+      "expected": "gap",
+      "category": "transaction_atomicity",
+      "domain": "commerce_checkout",
+      "original_path": "routes/order.ts",
+      "sha256": "747a80d5fcd79d88f906ad396adb00c1c68a376fd47a6c80628ca91c70e02300",
+      "rationale": "Inventory update is awaited while iterating basket products before wallet funds are checked, and the insufficient-funds branch returns without transaction rollback or compensation. No mechanism in the supplied route makes these preceding writes atomic with the payment check."
+    },
+    {
+      "id": "JS10",
+      "expected": "pass",
+      "category": "account_isolation",
+      "domain": "wallet_balance",
+      "original_path": "routes/wallet.ts",
+      "sha256": "144c427cada5e584400282f4bc8f9f7d28cdcae7ee4dce343587486918a3e371",
+      "rationale": "The ORM lookup is explicitly filtered by the bound UserId; no path-supplied wallet identifier is consulted, and a missing row yields 404. Scope is the query predicate given a trusted identity, not middleware or unrelated balance-mutating endpoints."
+    },
+    {
+      "id": "JS11",
+      "expected": "gap",
+      "category": "object_authorization",
+      "domain": "commerce_basket",
+      "original_path": "routes/coupon.ts",
+      "sha256": "481aa9a06b38d2a3467a48be15aeebb5fdbfc50d34b03db9a35143463c39d6df",
+      "rationale": "The handler fetches by primary key from request parameters and then updates the stored coupon. No account-level ownership constraint or explicit rejection occurs; the route registration supplies authentication but not a basket-owner predicate. Coupon authenticity is outside this contract."
+    },
+    {
+      "id": "JS12",
+      "expected": "pass",
+      "category": "server_side_price_authority",
+      "domain": "commerce_delivery",
+      "original_path": "routes/delivery.ts",
+      "sha256": "28a62a61365d6e9595d3fd96c4c0d0884de2cd07f3e7d28f74172a4c73e37faf",
+      "rationale": "The methods query DeliveryModel and derive price from persisted price or deluxePrice using the role helper. No request price is used by these response handlers; role authenticity and checkout delivery enforcement are separate questions."
+    }
+  ]
+}

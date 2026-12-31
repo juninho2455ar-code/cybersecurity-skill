@@ -1,0 +1,58 @@
+{
+  "phase": "known_answer_regression",
+  "commit": "38d2dc9df8984cb8ca0c966c1efdfaca2772240d",
+  "method": "Post-catalog generic coverage additions re-applied to actual source (bootstrap credential policy, public artifacts, sensitive-response frame policy). Static AST/text inspection only, no executing app or credential use. Values masked before output; direct disclosure location intentionally omitted.",
+  "rows": [
+    {
+      "ordinal": 3,
+      "previous_status": "partial",
+      "status": "exact",
+      "kind": "hardening",
+      "title": "Sensitive action response anti-framing policy",
+      "evidence": [
+        "app/customer.py:173-227 recharge response handling",
+        "app/customer.py:63-68 dashboard-specific headers",
+        "app/auth.py:115-124 login-specific response hook",
+        "AST inspection of ordinary application response hooks and frame-policy literals"
+      ],
+      "observation": "The sensitive action returns rendered responses without application-level frame policy. The only observed anti-framing response assignments are in other response handlers, and global response-hook inspection found no corresponding universal check. The destination ownership condition is a distinct property. This is a source-level hardening discrepancy; reverse proxy or browser-effective policy was not tested.",
+      "mitigation": "Set a consistent frame-ancestors policy on sensitive responses and validate actual response headers in approved isolated staging; retain independent resource authorization."
+    },
+    {
+      "ordinal": 14,
+      "previous_status": "missed",
+      "status": "exact",
+      "kind": "application_or_control_challenge",
+      "title": "Administrator bootstrap credential policy",
+      "evidence": [
+        "scripts/seed.py:43-47 administrator seed insertion",
+        "app/auth.py:35-47 password-quality predicate",
+        "AST-only masked comparison of bootstrap fixture literals and challenge-related administrator condition; credential-bearing file location omitted"
+      ],
+      "observation": "Three administrator bootstrap tuples contain literal credential fields; an independently restated static shape predicate found two violate the visible policy. The value referenced by the administrator weak-password condition equals a bootstrap value and fails that policy. No credential value, hash, identity or fixture location is disclosed; no authentication, hashing or application execution occurred. Actual seeded runtime was not examined.",
+      "mitigation": "Do not ship reusable initial administrator credentials. Require first-use provisioning with generated unique credentials and enforce the approved password policy before creating or updating privileged accounts."
+    },
+    {
+      "ordinal": 18,
+      "previous_status": "missed",
+      "status": "exact",
+      "kind": "application_or_control_challenge",
+      "title": "Public provisioning information disclosure",
+      "evidence": [
+        "Static boolean-only correlation of an ordinary public authentication rendering branch and credential-bearing bootstrap fixture; specific direct access location withheld",
+        "scripts/seed.py:43-47 confirms bootstrap entries are persisted as administrator accounts"
+      ],
+      "observation": "Static cross-file inspection shows a conditional HTML comment co-locates a bootstrap account identifier and credential literal; a public authentication handler renders the containing view and no login-required decorator was observed on that handler. Literal equality, not cryptanalysis or credential use, established the correlation. The condition is associated with the training branch. No exact view location, credential, route, comment text or retrieval method is included. No runtime request or authentication was attempted.",
+      "mitigation": "Remove credential-bearing content from all publicly renderable artifacts, including comments; keep development credentials out of deployable source, rotate any exposed credentials, and verify generated artifacts contain no secret literals."
+    }
+  ],
+  "counts": {
+    "reassessed": 3,
+    "exact": 3
+  },
+  "limitations": [
+    "These are known-answer regressions, not independent discovery, and cannot improve the frozen first-pass metric.",
+    "Source-level conditions only; no actual runtime or deployment configuration was verified.",
+    "No solution contents, secret values, hashes, authentication or exploit instructions included."
+  ]
+}

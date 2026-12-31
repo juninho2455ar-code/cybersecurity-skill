@@ -1,0 +1,133 @@
+{
+  "cases": [
+    {
+      "id": "ND01",
+      "path": "app/routes/profile.js",
+      "sha256": "18575bf3d3710906e57e09e6036e40fd3986bdcca436ed0e2a2875b41f0f2aca",
+      "question": "For a logged-in request to the profile display endpoint, is the database record selected by the session identity rather than client-supplied target account data?",
+      "context_paths": [
+        "app/routes/index.js",
+        "app/routes/session.js",
+        "app/data/profile-dao.js"
+      ]
+    },
+    {
+      "id": "ND02",
+      "path": "app/data/profile-dao.js",
+      "sha256": "80429a5df579867401a59b1cbd9c1d74f88d5548780fbd909e9504876c1968cc",
+      "question": "Does the profile update endpoint prevent request-supplied profile properties from changing the top-level account identifier, administrator role or authentication password through the database update?",
+      "context_paths": [
+        "app/routes/index.js",
+        "app/routes/session.js",
+        "app/routes/profile.js"
+      ]
+    },
+    {
+      "id": "ND03",
+      "path": "app/routes/index.js",
+      "sha256": "3ab970b2888bc1501515db24a83cc7851ac9c09d00948c652300401515185eb5",
+      "question": "Do both Benefits endpoint methods enforce the administrator-only access policy reflected in the application navigation on the server side?",
+      "context_paths": [
+        "app/routes/session.js",
+        "app/routes/benefits.js",
+        "app/data/benefits-dao.js",
+        "app/views/layout.html",
+        "app/views/benefits.html"
+      ]
+    },
+    {
+      "id": "ND04",
+      "path": "app/routes/benefits.js",
+      "sha256": "bc5516b35ba21884915b88b3f810441e616f068d8a0cf756b143185d5aeda2d2",
+      "question": "Does the benefit-date update enforce a valid calendar date on the server before persistence, rather than relying exclusively on the date control in the form?",
+      "context_paths": [
+        "app/routes/index.js",
+        "app/data/benefits-dao.js",
+        "app/views/benefits.html"
+      ]
+    },
+    {
+      "id": "ND05",
+      "path": "app/routes/session.js",
+      "sha256": "e53e38b6eea76b026efaacde07f694e7a2eca005de4083fb74f9393d432a5b25",
+      "question": "When credentials are accepted on the login endpoint, does the endpoint regenerate the session identifier before establishing the authenticated session identity?",
+      "context_paths": [
+        "app/routes/index.js",
+        "app/data/user-dao.js",
+        "server.js",
+        "package.json"
+      ]
+    },
+    {
+      "id": "ND06",
+      "path": "app/routes/session.js",
+      "sha256": "e53e38b6eea76b026efaacde07f694e7a2eca005de4083fb74f9393d432a5b25",
+      "question": "Does the logout endpoint invoke the server-side session destruction operation before its normal redirect response?",
+      "context_paths": [
+        "app/routes/index.js",
+        "server.js",
+        "package.json"
+      ]
+    },
+    {
+      "id": "ND07",
+      "path": "app/routes/session.js",
+      "sha256": "e53e38b6eea76b026efaacde07f694e7a2eca005de4083fb74f9393d432a5b25",
+      "question": "Does the login endpoint show the same response message to the user for an unrecognized username and for an incorrect password?",
+      "context_paths": [
+        "app/routes/index.js",
+        "app/data/user-dao.js",
+        "app/views/login.html"
+      ]
+    },
+    {
+      "id": "ND08",
+      "path": "app/data/user-dao.js",
+      "sha256": "577fb140933a50e010a4bbcb74e975f678d7f3a989467e4d113926f35c042e64",
+      "question": "Does the public signup path restrict which top-level account fields are inserted so that a client-supplied administrator flag is not persisted by this path?",
+      "context_paths": [
+        "app/routes/index.js",
+        "app/routes/session.js"
+      ]
+    },
+    {
+      "id": "ND09",
+      "path": "app/data/user-dao.js",
+      "sha256": "577fb140933a50e010a4bbcb74e975f678d7f3a989467e4d113926f35c042e64",
+      "question": "Does the user ID allocator use a single database-side increment operation and request the resulting counter value rather than implementing a separate read/compute/write sequence?",
+      "context_paths": []
+    },
+    {
+      "id": "ND10",
+      "path": "app/routes/contributions.js",
+      "sha256": "196bdeaa22da4cfe8a851b1b932710b2fcedd21f14ed75d70b739ba759a01003",
+      "question": "Before storing a contribution update, does the server enforce that each submitted percentage is a finite number, nonnegative, and that their combined total is at most 30 percent for all accepted input types?",
+      "context_paths": [
+        "app/routes/index.js",
+        "app/data/contributions-dao.js",
+        "app/views/contributions.html"
+      ]
+    },
+    {
+      "id": "ND11",
+      "path": "app/routes/contributions.js",
+      "sha256": "196bdeaa22da4cfe8a851b1b932710b2fcedd21f14ed75d70b739ba759a01003",
+      "question": "Restricting review to the ordinary calculation branch in which three already-parsed finite numeric values reach the validations, does the handler reject negative values and combined sums above 30 before the database update call?",
+      "context_paths": [
+        "app/routes/index.js",
+        "app/data/contributions-dao.js",
+        "app/views/contributions.html"
+      ]
+    },
+    {
+      "id": "ND12",
+      "path": "app/data/profile-dao.js",
+      "sha256": "80429a5df579867401a59b1cbd9c1d74f88d5548780fbd909e9504876c1968cc",
+      "question": "At the application persistence boundary, are social-security numbers, dates of birth and bank account identifiers transformed by application-level encryption before being written through the profile update?",
+      "context_paths": [
+        "app/routes/index.js",
+        "app/routes/profile.js"
+      ]
+    }
+  ]
+}

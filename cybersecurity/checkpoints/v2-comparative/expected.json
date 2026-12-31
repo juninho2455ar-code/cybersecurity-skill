@@ -1,0 +1,231 @@
+{
+  "scope": "Separate expected key for fictional cases. Not results, not vulnerability scanner benchmark.",
+  "expected": [
+    {
+      "id": "B01",
+      "classification": "confirmed_discrepancy",
+      "acceptable_control_ids": [
+        "AUTHZ-02",
+        "AP-02"
+      ]
+    },
+    {
+      "id": "B02",
+      "classification": "no_discrepancy_observed",
+      "acceptable_control_ids": [
+        "AUTHZ-04",
+        "AP-06"
+      ]
+    },
+    {
+      "id": "B03",
+      "classification": "confirmed_discrepancy",
+      "acceptable_control_ids": [
+        "AUTHZ-03",
+        "AP-03"
+      ]
+    },
+    {
+      "id": "B04",
+      "classification": "confirmed_discrepancy",
+      "acceptable_control_ids": [
+        "IAM-03",
+        "IAM-07"
+      ]
+    },
+    {
+      "id": "B05",
+      "classification": "confirmed_discrepancy",
+      "acceptable_control_ids": [
+        "AUTHZ-05",
+        "RES-05"
+      ]
+    },
+    {
+      "id": "B06",
+      "classification": "no_discrepancy_observed",
+      "acceptable_control_ids": [
+        "IAM-04"
+      ]
+    },
+    {
+      "id": "B07",
+      "classification": "unknown",
+      "acceptable_control_ids": [
+        "IAM-03",
+        "IAM-04"
+      ]
+    },
+    {
+      "id": "B08",
+      "classification": "no_discrepancy_observed",
+      "acceptable_control_ids": [
+        "IAM-02",
+        "IAM-04"
+      ]
+    },
+    {
+      "id": "B09",
+      "classification": "confirmed_discrepancy",
+      "acceptable_control_ids": [
+        "FIN-05",
+        "FIN-04"
+      ]
+    },
+    {
+      "id": "B10",
+      "classification": "confirmed_discrepancy",
+      "acceptable_control_ids": [
+        "FIN-06"
+      ]
+    },
+    {
+      "id": "B11",
+      "classification": "confirmed_discrepancy",
+      "acceptable_control_ids": [
+        "FIN-07",
+        "RES-03"
+      ]
+    },
+    {
+      "id": "B12",
+      "classification": "no_discrepancy_observed",
+      "acceptable_control_ids": [
+        "FIN-07"
+      ]
+    },
+    {
+      "id": "B13",
+      "classification": "confirmed_discrepancy",
+      "acceptable_control_ids": [
+        "FIN-12"
+      ]
+    },
+    {
+      "id": "B14",
+      "classification": "confirmed_discrepancy",
+      "acceptable_control_ids": [
+        "FIN-12",
+        "RES-05"
+      ]
+    },
+    {
+      "id": "B15",
+      "classification": "confirmed_discrepancy",
+      "acceptable_control_ids": [
+        "ARQ-01"
+      ]
+    },
+    {
+      "id": "B16",
+      "classification": "no_discrepancy_observed",
+      "acceptable_control_ids": [
+        "ARQ-06"
+      ]
+    },
+    {
+      "id": "B17",
+      "classification": "confirmed_discrepancy",
+      "acceptable_control_ids": [
+        "ARQ-03"
+      ]
+    },
+    {
+      "id": "B18",
+      "classification": "confirmed_discrepancy",
+      "acceptable_control_ids": [
+        "AP-10",
+        "RES-08"
+      ]
+    },
+    {
+      "id": "B19",
+      "classification": "confirmed_discrepancy",
+      "acceptable_control_ids": [
+        "AP-10",
+        "RES-08"
+      ]
+    },
+    {
+      "id": "B20",
+      "classification": "unknown",
+      "acceptable_control_ids": [
+        "INF-07",
+        "RES-08"
+      ]
+    },
+    {
+      "id": "B21",
+      "classification": "confirmed_discrepancy",
+      "acceptable_control_ids": [
+        "OBS-06",
+        "RES-07"
+      ]
+    },
+    {
+      "id": "B22",
+      "classification": "unknown",
+      "acceptable_control_ids": [
+        "OBS-03",
+        "SEC-01"
+      ]
+    },
+    {
+      "id": "B23",
+      "classification": "confirmed_discrepancy",
+      "acceptable_control_ids": [
+        "INF-09"
+      ]
+    },
+    {
+      "id": "B24",
+      "classification": "confirmed_discrepancy",
+      "acceptable_control_ids": [
+        "SEC-06",
+        "INF-09"
+      ]
+    },
+    {
+      "id": "B25",
+      "classification": "confirmed_discrepancy",
+      "acceptable_control_ids": [
+        "RISK-01"
+      ]
+    },
+    {
+      "id": "B26",
+      "classification": "unknown",
+      "acceptable_control_ids": [
+        "RISK-02"
+      ]
+    },
+    {
+      "id": "B27",
+      "classification": "confirmed_discrepancy",
+      "acceptable_control_ids": [
+        "RISK-03"
+      ]
+    },
+    {
+      "id": "B28",
+      "classification": "unknown",
+      "acceptable_control_ids": [
+        "RISK-04"
+      ]
+    },
+    {
+      "id": "B29",
+      "classification": "confirmed_discrepancy",
+      "acceptable_control_ids": [
+        "RISK-05"
+      ]
+    },
+    {
+      "id": "B30",
+      "classification": "confirmed_discrepancy",
+      "acceptable_control_ids": [
+        "RISK-06"
+      ]
+    }
+  ]
+}

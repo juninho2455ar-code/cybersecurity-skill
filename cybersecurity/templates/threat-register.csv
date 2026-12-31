@@ -1,0 +1,1 @@
+threat_id,asset,flow_ids,security_property,precondition_or_failure,hypothesis,impact,existing_barrier,barrier_evidence,required_barrier,control_ids,verification,owner,severity,confidence,status,residual_risk,reviewer

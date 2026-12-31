@@ -1,0 +1,7 @@
+{
+  "status": "declared_isolation_record_complete",
+  "checked_cases": 18,
+  "excluded_surfaces": [],
+  "issues": [],
+  "limitation": "Only structure and declared evidence, not proof of test execution, isolation, authorship, deployment or security."
+}

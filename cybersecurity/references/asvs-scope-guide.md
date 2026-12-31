@@ -1,0 +1,5 @@
+# V2: índice completo de identificadores ASVS, sem alegação de conformidade
+
+O [índice JSON](asvs-5.0.0-id-index.json) contém somente identificadores, capítulos, seções e níveis dos 345 requisitos oficiais da publicação ASVS 5.0.0 fixada no commit 5cf9b032440be53ce345ab3c130fda46ba1ce7a2 (consulta em 2026-12-24 UTC, [JSON oficial](https://github.com/OWASP/ASVS/blob/5cf9b032440be53ce345ab3c130fda46ba1ce7a2/5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.json)). Não reproduz os textos dos requisitos.
+
+O [registro CSV](asvs-scope-ledger.csv) distingue 110 referências parcialmente mapeadas na [crosswalk](asvs-crosswalk.md), ampliada na V2, e 235 IDs ainda não mapeados. Todos os 345 permanecem **não testados em projeto real**. Não há cobertura de nível ASVS completo. Para uma avaliação real, leia os requisitos oficiais pertinentes, determine nível e aplicabilidade com justificativas, mapeie todos os controles relevantes e capture evidência autorizada. Não trate lacuna do mapa como não aplicável nem atribua o nível de ASVS a um produto.

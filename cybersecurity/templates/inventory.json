@@ -1,0 +1,22 @@
+{
+  "project": "preencher",
+  "version": "preencher",
+  "environments": [],
+  "components": [],
+  "routes_and_methods": [],
+  "admin_interfaces": [],
+  "databases": [],
+  "caches": [],
+  "queues_workers": [],
+  "file_stores": [],
+  "scheduled_jobs": [],
+  "webhooks_integrations": [],
+  "exposed_services": [],
+  "identity_systems": [],
+  "service_accounts": [],
+  "delivery_pipelines": [],
+  "data_classes": [],
+  "secrets_names_and_owners_only": [],
+  "unknowns": [],
+  "evidence_references": []
+}

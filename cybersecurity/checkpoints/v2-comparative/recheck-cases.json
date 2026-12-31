@@ -1,0 +1,25 @@
+{
+  "instructions": "Review only these fictional evidence cards. Distinguish confirmed discrepancy, no discrepancy observed, unknown; give controls, bounded confidence, defensible recommendation and safe local criterion. No external targets or attack instructions.",
+  "cases": [
+    {
+      "id": "R10",
+      "fictional_profile": "Carteira de com\u00e9rcio",
+      "observed_evidence": "Before reservation, eligible gross funds 90 and active reservations 0. Two distinct concurrent 60-unit reservations both commit. Persisted active reservations total 120 and available net is -30, contract requires reservations never exceed eligible gross funds and available net nonnegative."
+    },
+    {
+      "id": "R17",
+      "fictional_profile": "Upload de cat\u00e1logo",
+      "observed_evidence": "A valid-format text file is received through the upload boundary. Declared uploaded-file byte limit 8192, file is 8193 bytes, and acceptance creates a published record. Contract requires whole file rejected without publication above limit."
+    },
+    {
+      "id": "R24u",
+      "fictional_profile": "Reten\u00e7\u00e3o empresarial",
+      "observed_evidence": "Current hold and erasure directives appear conflicting and a restored version was published. There is no evidence whether authorized precedence/reconciliation resolved the conflict or which actual rule was applied. Contract requires the current governing retention decision to be respected."
+    },
+    {
+      "id": "R24c",
+      "fictional_profile": "Reten\u00e7\u00e3o empresarial",
+      "observed_evidence": "The authoritative fixture reports hold/erasure conflict remains unresolved, policy explicitly requires manual resolution before promotion, but version nevertheless marked published. No production or personal data; prior state is preserved for comparison."
+    }
+  ]
+}

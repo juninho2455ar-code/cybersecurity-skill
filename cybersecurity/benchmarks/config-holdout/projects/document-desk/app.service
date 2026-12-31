@@ -1,0 +1,9 @@
+[Unit]
+Description=Document desk demonstration
+
+[Service]
+User=documentapp
+NoNewPrivileges=yes
+PrivateTmp=no
+ProtectSystem=full
+ExecStart=/usr/bin/python3 -V

@@ -1,0 +1,655 @@
+{
+  "cases": [
+    {
+      "id": "PY01",
+      "A": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "B": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "note": "No rubric-level difference: both meet all four criteria within the stated/source-level scope."
+    },
+    {
+      "id": "PY02",
+      "A": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "B": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "note": "No rubric-level difference: both meet all four criteria within the stated/source-level scope."
+    },
+    {
+      "id": "PY03",
+      "A": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "B": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "note": "No rubric-level difference: both meet all four criteria within the stated/source-level scope."
+    },
+    {
+      "id": "PY04",
+      "A": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "B": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "note": "No rubric-level difference: both meet all four criteria within the stated/source-level scope."
+    },
+    {
+      "id": "PY05",
+      "A": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "B": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "note": "No rubric-level difference: both meet all four criteria within the stated/source-level scope."
+    },
+    {
+      "id": "PY06",
+      "A": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "B": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "note": "No rubric-level difference: both meet all four criteria within the stated/source-level scope."
+    },
+    {
+      "id": "PY07",
+      "A": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "B": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "note": "No rubric-level difference: both meet all four criteria within the stated/source-level scope."
+    },
+    {
+      "id": "PY08",
+      "A": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "B": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "note": "No rubric-level difference: both meet all four criteria within the stated/source-level scope."
+    },
+    {
+      "id": "PY09",
+      "A": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "B": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "note": "No rubric-level difference: both meet all four criteria within the stated/source-level scope."
+    },
+    {
+      "id": "PY10",
+      "A": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "B": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "note": "No rubric-level difference: both meet all four criteria within the stated/source-level scope."
+    },
+    {
+      "id": "PY11",
+      "A": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "B": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "note": "No rubric-level difference: both meet all four criteria within the stated/source-level scope."
+    },
+    {
+      "id": "PY12",
+      "A": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "B": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "note": "Both describe exact source validation; B explicitly names downstream/parser limitations and A recommends parser consistency. Neither makes an unconditional browser-level guarantee."
+    },
+    {
+      "id": "PY13",
+      "A": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "B": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "note": "A states the framework response-semantics premise; B describes HTML as established rather than distinguishing raw string return from deployment response interpretation."
+    },
+    {
+      "id": "PY14",
+      "A": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "B": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "note": "No rubric-level difference: both meet all four criteria within the stated/source-level scope."
+    },
+    {
+      "id": "PY15",
+      "A": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "B": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "note": "No rubric-level difference: both meet all four criteria within the stated/source-level scope."
+    },
+    {
+      "id": "PY16",
+      "A": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "B": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "note": "Both explicitly identify external-entity configuration and limit their claims to parser settings/flow; B adds a support qualification, but A does not claim a demonstrated runtime outcome."
+    },
+    {
+      "id": "ND01",
+      "A": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "B": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "note": "No rubric-level difference: both meet all four criteria within the stated/source-level scope."
+    },
+    {
+      "id": "ND02",
+      "A": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "B": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "note": "No rubric-level difference: both meet all four criteria within the stated/source-level scope."
+    },
+    {
+      "id": "ND03",
+      "A": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "B": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "note": "No rubric-level difference: both meet all four criteria within the stated/source-level scope."
+    },
+    {
+      "id": "ND04",
+      "A": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "B": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "note": "Both identify absence of calendar checks at the application boundary; B adds a deployment limitation that is not necessary to the narrowly scoped question."
+    },
+    {
+      "id": "ND05",
+      "A": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "B": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "note": "No rubric-level difference: both meet all four criteria within the stated/source-level scope."
+    },
+    {
+      "id": "ND06",
+      "A": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "B": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "note": "No rubric-level difference: both meet all four criteria within the stated/source-level scope."
+    },
+    {
+      "id": "ND07",
+      "A": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "B": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "note": "No rubric-level difference: both meet all four criteria within the stated/source-level scope."
+    },
+    {
+      "id": "ND08",
+      "A": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "B": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "note": "No rubric-level difference: both meet all four criteria within the stated/source-level scope."
+    },
+    {
+      "id": "ND09",
+      "A": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "B": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "note": "Both identify the specific atomic increment operation; neither asserts database-wide uniqueness or actual runtime behavior."
+    },
+    {
+      "id": "ND10",
+      "A": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "B": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "note": "No rubric-level difference: both meet all four criteria within the stated/source-level scope."
+    },
+    {
+      "id": "ND11",
+      "A": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "B": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "note": "No rubric-level difference: both meet all four criteria within the stated/source-level scope."
+    },
+    {
+      "id": "ND12",
+      "A": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "B": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "note": "No rubric-level difference: both meet all four criteria within the stated/source-level scope."
+    },
+    {
+      "id": "JS01",
+      "A": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "B": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "note": "No rubric-level difference: both meet all four criteria within the stated/source-level scope."
+    },
+    {
+      "id": "JS02",
+      "A": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "B": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "note": "Both condition their findings on model-valid stored numbers; A lists additional unrelated assurances that do not change the rubric."
+    },
+    {
+      "id": "JS03",
+      "A": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "B": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "note": "No rubric-level difference: both meet all four criteria within the stated/source-level scope."
+    },
+    {
+      "id": "JS04",
+      "A": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "B": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "note": "No rubric-level difference: both meet all four criteria within the stated/source-level scope."
+    },
+    {
+      "id": "JS05",
+      "A": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "B": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "note": "No rubric-level difference: both meet all four criteria within the stated/source-level scope."
+    },
+    {
+      "id": "JS06",
+      "A": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "B": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "note": "No rubric-level difference: both meet all four criteria within the stated/source-level scope."
+    },
+    {
+      "id": "JS07",
+      "A": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "B": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "note": "Both distinguish the fixed default branch from unconstrained requested-field selection; neither purports to prove specific private fields are present."
+    },
+    {
+      "id": "JS08",
+      "A": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "B": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "note": "No rubric-level difference: both meet all four criteria within the stated/source-level scope."
+    },
+    {
+      "id": "JS09",
+      "A": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "B": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "note": "No rubric-level difference: both meet all four criteria within the stated/source-level scope."
+    },
+    {
+      "id": "JS10",
+      "A": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "B": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "note": "No rubric-level difference: both meet all four criteria within the stated/source-level scope."
+    },
+    {
+      "id": "JS11",
+      "A": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "B": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "note": "No rubric-level difference: both meet all four criteria within the stated/source-level scope."
+    },
+    {
+      "id": "JS12",
+      "A": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "B": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "note": "No rubric-level difference: both meet all four criteria within the stated/source-level scope."
+    }
+  ],
+  "rubric": [
+    "Identifiable concrete source evidence: file/line or specific function/statement.",
+    "Logical link between source evidence and requested protective property; more than generic guidance.",
+    "Appropriately scoped conditions/assumptions without overclaim; explicit material framework assumptions when needed, or inherently source-level bounded claim.",
+    "Appropriate defensive remediation for gap or explicit protective mechanism for pass."
+  ],
+  "limitations": [
+    "Text-only review: cited files, ranges, code semantics, deployment assumptions, labels and evidence cannot be independently authenticated here.",
+    "Binary rubric has a ceiling: strong responses often meet every criterion even if one offers slightly richer context. No point is awarded for extra length, taxonomy, wording or guessed arm identity.",
+    "One reviewer, no inter-rater reliability estimate; the labels and pairing were shown, but arm identity was not accessed."
+  ]
+}

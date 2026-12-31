@@ -1,0 +1,196 @@
+{
+  "version": null,
+  "scope_ref": null,
+  "reviewer_ref": null,
+  "environment": "local",
+  "authorized": false,
+  "synthetic_only": true,
+  "surfaces": {
+    "api": {
+      "applicable": null,
+      "reason": null,
+      "approval_ref": null,
+      "cases": {
+        "authorized_read_write": {
+          "result": "pending",
+          "version": null,
+          "evidence_ref": null,
+          "scope_ref": null,
+          "environment": null
+        },
+        "foreign_object_denied": {
+          "result": "pending",
+          "version": null,
+          "evidence_ref": null,
+          "scope_ref": null,
+          "environment": null
+        },
+        "role_revocation": {
+          "result": "pending",
+          "version": null,
+          "evidence_ref": null,
+          "scope_ref": null,
+          "environment": null
+        }
+      },
+      "version": null,
+      "scope_ref": null,
+      "environment": null
+    },
+    "database": {
+      "applicable": null,
+      "reason": null,
+      "approval_ref": null,
+      "cases": {
+        "own_scope": {
+          "result": "pending",
+          "version": null,
+          "evidence_ref": null,
+          "scope_ref": null,
+          "environment": null
+        },
+        "foreign_scope_denied": {
+          "result": "pending",
+          "version": null,
+          "evidence_ref": null,
+          "scope_ref": null,
+          "environment": null
+        },
+        "atomic_or_context_isolation": {
+          "result": "pending",
+          "version": null,
+          "evidence_ref": null,
+          "scope_ref": null,
+          "environment": null
+        }
+      },
+      "version": null,
+      "scope_ref": null,
+      "environment": null
+    },
+    "cache": {
+      "applicable": null,
+      "reason": null,
+      "approval_ref": null,
+      "cases": {
+        "own_scope": {
+          "result": "pending",
+          "version": null,
+          "evidence_ref": null,
+          "scope_ref": null,
+          "environment": null
+        },
+        "same_object_id_different_tenant": {
+          "result": "pending",
+          "version": null,
+          "evidence_ref": null,
+          "scope_ref": null,
+          "environment": null
+        },
+        "revocation_or_invalidation": {
+          "result": "pending",
+          "version": null,
+          "evidence_ref": null,
+          "scope_ref": null,
+          "environment": null
+        }
+      },
+      "version": null,
+      "scope_ref": null,
+      "environment": null
+    },
+    "queue": {
+      "applicable": null,
+      "reason": null,
+      "approval_ref": null,
+      "cases": {
+        "own_job_effect": {
+          "result": "pending",
+          "version": null,
+          "evidence_ref": null,
+          "scope_ref": null,
+          "environment": null
+        },
+        "foreign_context_denied": {
+          "result": "pending",
+          "version": null,
+          "evidence_ref": null,
+          "scope_ref": null,
+          "environment": null
+        },
+        "delayed_revoked_job_denied": {
+          "result": "pending",
+          "version": null,
+          "evidence_ref": null,
+          "scope_ref": null,
+          "environment": null
+        }
+      },
+      "version": null,
+      "scope_ref": null,
+      "environment": null
+    },
+    "files": {
+      "applicable": null,
+      "reason": null,
+      "approval_ref": null,
+      "cases": {
+        "own_file_access": {
+          "result": "pending",
+          "version": null,
+          "evidence_ref": null,
+          "scope_ref": null,
+          "environment": null
+        },
+        "foreign_file_denied": {
+          "result": "pending",
+          "version": null,
+          "evidence_ref": null,
+          "scope_ref": null,
+          "environment": null
+        },
+        "scope_at_delivery": {
+          "result": "pending",
+          "version": null,
+          "evidence_ref": null,
+          "scope_ref": null,
+          "environment": null
+        }
+      },
+      "version": null,
+      "scope_ref": null,
+      "environment": null
+    },
+    "exports": {
+      "applicable": null,
+      "reason": null,
+      "approval_ref": null,
+      "cases": {
+        "own_export": {
+          "result": "pending",
+          "version": null,
+          "evidence_ref": null,
+          "scope_ref": null,
+          "environment": null
+        },
+        "foreign_export_denied": {
+          "result": "pending",
+          "version": null,
+          "evidence_ref": null,
+          "scope_ref": null,
+          "environment": null
+        },
+        "projection_and_scope_at_delivery": {
+          "result": "pending",
+          "version": null,
+          "evidence_ref": null,
+          "scope_ref": null,
+          "environment": null
+        }
+      },
+      "version": null,
+      "scope_ref": null,
+      "environment": null
+    }
+  }
+}

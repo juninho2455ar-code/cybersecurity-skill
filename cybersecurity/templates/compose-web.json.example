@@ -1,0 +1,21 @@
+{
+  "services": {
+    "fictional-web": {
+      "image": "example.invalid/replace-with-reviewed-digest:placeholder",
+      "profiles": ["explicit-review-only"],
+      "user": "10001:10001",
+      "read_only": true,
+      "cap_drop": ["ALL"],
+      "security_opt": ["no-new-privileges:true"],
+      "privileged": false,
+      "tmpfs": ["/tmp:size=16m,mode=0700,noexec,nosuid,nodev"],
+      "mem_limit": "256m",
+      "cpus": 0.5,
+      "pids_limit": 64,
+      "restart": "no",
+      "network_mode": "none",
+      "ports": [],
+      "volumes": []
+    }
+  }
+}

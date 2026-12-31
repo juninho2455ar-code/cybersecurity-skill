@@ -1,0 +1,8 @@
+[Unit]
+Description=Parcel registry demonstration
+
+[Service]
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=full
+ExecStart=/usr/bin/python3 -V

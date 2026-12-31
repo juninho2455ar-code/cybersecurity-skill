@@ -1,0 +1,23 @@
+{
+  "before_version": "6b30aad0049c0658886bb8892359e2785127a4291c8fe583af52c8989f695b0d",
+  "after_version": "a8adea8cd44101abfc71a88e9ae4749d5b8d44d03082cbc322809c1ef8de8443",
+  "scope_ref": "lumen-books-synthetic-correction-v7",
+  "suite_sha256": "bbf8b5b8c51f280792112ab0f9ae30a070e402873b655ba9aa577546723a2258",
+  "total": 25,
+  "before_pass": 19,
+  "after_pass": 25,
+  "fixed": [
+    "test_properties.Contract.test_cached_reads_follow_selected_tenant",
+    "test_properties.Contract.test_completed_artifact_private_to_requesting_member",
+    "test_properties.Contract.test_overview_aggregates_selected_tenant",
+    "test_properties.Contract.test_provider_namespace_per_tenant",
+    "test_properties.Contract.test_queue_rechecks_current_finance_role",
+    "test_properties.Contract.test_request_key_binds_immutable_amount"
+  ],
+  "regressions": [],
+  "persistent_failures": [],
+  "uncertain": [],
+  "lost_passes": [],
+  "status": "no_observed_regression_and_all_pass",
+  "limitation": "Observed same-suite outcomes only. Does not prove completeness of tests, authorized scope, actual execution or absence of other defects."
+}

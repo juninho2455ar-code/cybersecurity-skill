@@ -1,0 +1,14 @@
+{
+  "total": {
+    "base": 159,
+    "skill": 160
+  },
+  "maximum_per_arm": 160,
+  "pairs": {
+    "tie": 39,
+    "skill_better": 1
+  },
+  "rubric": "four binary text-only criteria",
+  "frozen_scores_sha256": "6f77eb21e728b9e8f7ade212350059fbcb8f7b864f2949eac15abe9b7c722a04",
+  "limitation": "Evidence authenticity not checked by text-only reviewer. Near-ceiling and one grader; not causal proof."
+}

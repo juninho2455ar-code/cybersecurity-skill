@@ -1,0 +1,8 @@
+{
+  "utc": "2026-12-24T11:54:41.407520+00:00",
+  "prediction_hashes": {
+    "skill-findings.json": "9c47edb5c6ba9f202013ee6aa434b0736c2ff38b2da7f9be5a63c9d457360e22",
+    "base-findings.json": "1b939a2425d9f3ebb50f7d48f0ff84fecc7654fbcd9eaa7707f97e01a8053451"
+  },
+  "phase": "frozen before key/test access"
+}

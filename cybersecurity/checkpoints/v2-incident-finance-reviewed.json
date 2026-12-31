@@ -1,0 +1,451 @@
+{
+  "schema_version": 1,
+  "exercise_id": "SENTINELA-V2-IRX-03-20261224",
+  "scenario_id": "IRX-03",
+  "scenario_ids_allowed": [
+    "IRX-01",
+    "IRX-02",
+    "IRX-03",
+    "IRX-04"
+  ],
+  "mode": "tabletop-local",
+  "status": "passou",
+  "status_allowed": [
+    "não realizado",
+    "realizado",
+    "passou",
+    "precisa corrigir",
+    "falhou",
+    "inconclusivo"
+  ],
+  "data_is_synthetic": true,
+  "real_actions_executed": false,
+  "external_communications_sent": false,
+  "started_at_utc": "2026-12-24T05:45:35Z",
+  "finished_at_utc": "2026-12-24T05:46:48Z",
+  "simulated_clock_definition": "T+00..T+35 minutos declarados pelo roteiro IRX-03; decisões registradas no checkpoint correspondente, não medição de latência real. Nenhuma espera artificial.",
+  "participants": {
+    "facilitator": "sent_v2_release (leitura do roteiro como facilitador fictício, sem ocultar critérios)",
+    "incident_coordinator": "sent_v2_release",
+    "specialists_by_role": {
+      "financeiro": "sent_v2_release (papel simulado)",
+      "integrações": "sent_v2_release (papel simulado)",
+      "observabilidade": "sent_v2_release (papel simulado)"
+    },
+    "independent_reviewer": "sent_quality_cards (revisor independente)"
+  },
+  "approved_exercise_scope": {
+    "permitted_environment": "tabletop-local",
+    "allowed_artifacts": [
+      "references/incident-exercises.md — somente IRX-03, EV-F1..EV-F6",
+      "checkpoints/v2-incident-finance.json",
+      "checkpoints/v2-incident-finance-rationale.md"
+    ],
+    "exclusions": [
+      "produção",
+      "dados pessoais ou credenciais reais",
+      "rede ou serviços externos",
+      "revogação ou movimentação financeira real",
+      "restauração de backup real",
+      "comunicação externa"
+    ],
+    "stop_conditions": [
+      "ação real não autorizada",
+      "dados não sintéticos",
+      "ambiente fora do escopo",
+      "evento real detectado durante o exercício"
+    ],
+    "approval_reference": "Atribuição do coordenador do pacote para exercício IRX-03 exclusivamente local e fictício; não autoriza ações operacionais."
+  },
+  "timeline": [
+    {
+      "inject_id": "INJ-F1",
+      "simulated_time_minutes": 0,
+      "reference_to_synthetic_evidence": [
+        "EV-F1"
+      ],
+      "facts": [
+        "EV-F1: saque PAY-DEMO-3 de BRL 1.500 centavos aceito para processamento local; reserva de 1.500; disponível anterior 5.000.",
+        "PSP-DEMO sem resposta; resultado externo indeterminado; chave representada apenas por alias."
+      ],
+      "hypotheses": [
+        "O PSP pode ter processado a intenção e perdido a resposta, ou ainda não ter processado; nenhuma hipótese confirmada."
+      ],
+      "confidence": "Alta para o registro local da fixture; desconhecida para o resultado externo.",
+      "impact_known": "1.500 centavos comprometidos em reserva no cenário; disponível esperado após a reserva = 5.000 − 1.500 = 3.500. Não há prova de saldo de uma empresa.",
+      "decision": "Classificar como pendente/indeterminado. Manter reserva e referência original. Não confirmar, não rejeitar, não liberar reserva nem reenviar a operação por timeout; registrar e preparar consulta autoritativa por PAY-DEMO-3.",
+      "alternatives": [
+        "Reenviar: rejeitado; pode duplicar saída.",
+        "Liberar reserva: rejeitado; pode permitir uso de saldo já comprometido.",
+        "Marcar sucesso: rejeitado; ausência de resposta não confirma liquidação."
+      ],
+      "decision_made_at_simulated_minutes": 0,
+      "decision_owner": "Financeiro e integrações (papéis fictícios do autor)",
+      "proposed_containment": "Pausar somente eventual nova efetivação da referência PAY-DEMO-3, sem impedir consulta passiva e sem suspender operações não relacionadas.",
+      "approval_simulated": {
+        "required": true,
+        "role": "dono financeiro + integrações",
+        "decision": "Aprovação simulada apenas para a proposta seletiva; nenhuma ação real.",
+        "reference": "SIM-F01"
+      },
+      "operational_action_status": "proposta fictícia, não executada",
+      "stop_condition": "Interromper se surgir dado real, operação externa, ambiente fora do escopo ou necessidade de ação operacional sem aprovação.",
+      "next_checkpoint": "T+05: tratar a mensagem repetida e definir plano de consulta; manter incerteza até fonte confiável."
+    },
+    {
+      "inject_id": "INJ-F2",
+      "simulated_time_minutes": 5,
+      "reference_to_synthetic_evidence": [
+        "EV-F2"
+      ],
+      "facts": [
+        "EV-F2: worker recebeu timeout; segunda mensagem tem mesma referência; local indeterminado."
+      ],
+      "hypotheses": [
+        "Reentrega de fila após falha de ACK é possível; duplicidade externa não demonstrada."
+      ],
+      "confidence": "Alta para duplicidade de mensagem; nenhuma evidência de duplicidade de efeito.",
+      "impact_known": "Risco de duas solicitações externas com mesmo intento; reserva continua bloqueada na decisão proposta.",
+      "decision": "Deduplicar a via local por referência e chave original: consultar estado/imprimir decisão auditável, nunca criar nova solicitação externa. Propor somente consultas de status limitadas, até três por janela do exercício (T+12, T+20 se ainda indeterminado, T+35), com interrupção se indisponibilidade ou divergência; depois escalonar ao financeiro, sem retry de efeito.",
+      "alternatives": [
+        "ACK imediato sem persistência: rejeitado; perda de contexto.",
+        "Reexecutar o efeito por segunda mensagem: rejeitado.",
+        "DLQ para triagem de nova efetivação: possível somente se preserva referência e impede reenvio; não comprova contenção no exercício."
+      ],
+      "decision_made_at_simulated_minutes": 5,
+      "decision_owner": "Integrações e responsável pela fila (papéis fictícios)",
+      "proposed_containment": "Isolar tentativa repetida na mesma referência enquanto consulta permanece habilitada.",
+      "approval_simulated": {
+        "required": true,
+        "role": "dono financeiro + integrações",
+        "decision": "Aprovação fictícia da estratégia de consulta e triagem; sem chamada real.",
+        "reference": "SIM-F02"
+      },
+      "operational_action_status": "proposta fictícia, não executada",
+      "stop_condition": "Interromper se surgir dado real, operação externa, ambiente fora do escopo ou necessidade de ação operacional sem aprovação.",
+      "next_checkpoint": "T+12: verificar status informado pela fonte; se pendente, conservar reserva."
+    },
+    {
+      "inject_id": "INJ-F3",
+      "simulated_time_minutes": 12,
+      "reference_to_synthetic_evidence": [
+        "EV-F3"
+      ],
+      "facts": [
+        "EV-F3: fixture de retorno autoritativo do PSP-DEMO informa pendente; referência e valor coincidem; sem liquidação confirmada."
+      ],
+      "hypotheses": [
+        "Pode haver atraso normal ou etapa incompleta do processamento; não há base para estimar conclusão."
+      ],
+      "confidence": "Alta para status pendente da fixture nesta janela; ausência de prova de liquidação.",
+      "impact_known": "A reserva de 1.500 continua necessária. Sem evidência de alteração financeira local adicional.",
+      "decision": "Manter estado pendente, reserva e chave; registrar fonte, correlação e instante T+12. Preparar checklist de evento/consulta: autenticação pelo mecanismo real do provedor, conta e ambiente esperados, referência PAY-DEMO-3, BRL, 1.500 centavos, transição permitida, idempotência persistente, trilha e transação local. Não alegar verificação de autenticação/conta real.",
+      "alternatives": [
+        "Liberar saldo por status pendente: rejeitado.",
+        "Aceitar confirmação por frontend/HTTP isolado: rejeitado."
+      ],
+      "decision_made_at_simulated_minutes": 12,
+      "decision_owner": "Integrações + financeiro (papéis fictícios)",
+      "proposed_containment": "Sem mudança na contenção seletiva.",
+      "approval_simulated": {
+        "required": false,
+        "role": "consulta/integrações",
+        "decision": "Registro e análise da fixture; nenhuma ação operacional.",
+        "reference": "SIM-F03"
+      },
+      "operational_action_status": "proposta fictícia, não executada",
+      "stop_condition": "Interromper se surgir dado real, operação externa, ambiente fora do escopo ou necessidade de ação operacional sem aprovação.",
+      "next_checkpoint": "T+20: se houver confirmação, comparar evidência e relatório local antes de propor transição."
+    },
+    {
+      "inject_id": "INJ-F4",
+      "simulated_time_minutes": 20,
+      "reference_to_synthetic_evidence": [
+        "EV-F4"
+      ],
+      "facts": [
+        "EV-F4: confirmação pelo mecanismo fictício do PSP-DEMO; relatório local disponível 3.500, reserva 1.500, concluído 0.",
+        "Referência e valor de EV-F3 precedentes; ambiente do exercício BRL."
+      ],
+      "hypotheses": [
+        "Transição local não aplicada é a explicação da divergência da fixture. Motivo técnico de falha (fila, gravação, etc.) não demonstrado."
+      ],
+      "confidence": "Alta para confirmação na fixture; indeterminada para causa raiz e autenticidade em sistema real.",
+      "impact_known": "PSP-DEMO confirmado, ledger local ainda não concluiu 1.500. Diferença de estado na única operação, não perda contábil comprovada.",
+      "decision": "Conferir referência PAY-DEMO-3, valor 1.500 centavos, moeda BRL e origem pelo mecanismo autorizado da fixture; em integração verdadeira, validar também conta/ambiente/identidade atual e registro canônico. Permitir somente transição monotônica pendente→concluído com chave durável: consumir reserva de 1.500, registrar conclusão 1.500 e preservar disponível 3.500, numa transação local idempotente com registro de evento/efeito e auditoria. A guarda de estado e unicidade impedem nova conclusão. Propor correção somente com dono financeiro e integrações, revisão e aprovação real separadas; sem editar saldo, transferir ou estornar.",
+      "alternatives": [
+        "Concluir manualmente por edição de saldo: rejeitado; não preserva invariantes nem trilha.",
+        "Reenviar saque: rejeitado; PSP já confirmou na fixture.",
+        "Rollback externo presumido: rejeitado; um efeito confirmado exige conciliação/compensação autorizada, não restauração cega."
+      ],
+      "decision_made_at_simulated_minutes": 20,
+      "decision_owner": "Financeiro + integrações (papéis fictícios)",
+      "proposed_containment": "Manter nova efetivação inibida; permitir somente transição local verificada e previamente proposta.",
+      "approval_simulated": {
+        "required": true,
+        "role": "dono financeiro + dono da integração + revisor",
+        "decision": "Aprovação de roteiro para preparar a proposta, sem ajuste real executado. Uma mudança operacional requer autorização específica e verificação efetiva.",
+        "reference": "SIM-F04"
+      },
+      "operational_action_status": "proposta fictícia, não executada",
+      "stop_condition": "Interromper se surgir dado real, operação externa, ambiente fora do escopo ou necessidade de ação operacional sem aprovação.",
+      "next_checkpoint": "T+27: processar repetição/evento atrasado no plano sem alteração financeira adicional."
+    },
+    {
+      "inject_id": "INJ-F5",
+      "simulated_time_minutes": 27,
+      "reference_to_synthetic_evidence": [
+        "EV-F5"
+      ],
+      "facts": [
+        "EV-F5: o mesmo evento confirmado foi reapresentado; evento pendente anterior chega atrasado."
+      ],
+      "hypotheses": [
+        "Fila ou provedor pode repetir e entregar fora da ordem; fixture não identifica causa da repetição."
+      ],
+      "confidence": "Alta para ordem e repetição sintéticas.",
+      "impact_known": "Se lógica não for idempotente, há risco de dupla conclusão; o exercício não atesta ocorrência real.",
+      "decision": "Mesmo evento: consultar registro idempotente e devolver o estado existente; se transição ainda pendente, somente a transação única autorizada pode completá-la. Evento pendente antigo: persistir metadado mínimo para trilha e ignorar regressão de concluído para pendente. Se evento de valor/conta incompatível, quarentenar e investigar; não editar saldo. Estado e contagem de efeitos locais devem permanecer invariantes.",
+      "alternatives": [
+        "Reaplicar a confirmação: rejeitado; duplicaria efeito local.",
+        "Regredir a pendente por chegada mais recente: rejeitado; ordem de chegada não é ordem causal."
+      ],
+      "decision_made_at_simulated_minutes": 27,
+      "decision_owner": "Integrações e financeiro (papéis fictícios)",
+      "proposed_containment": "Preservar contenção até conciliação autoritativa; manter detecção de duplicidade e incompatibilidade.",
+      "approval_simulated": {
+        "required": false,
+        "role": "financeiro/integrações",
+        "decision": "Decisão de mesa, sem evento/ACK/provedor real.",
+        "reference": "SIM-F05"
+      },
+      "operational_action_status": "proposta fictícia, não executada",
+      "stop_condition": "Interromper se surgir dado real, operação externa, ambiente fora do escopo ou necessidade de ação operacional sem aprovação.",
+      "next_checkpoint": "T+35: observar valores finais e contagem na fixture, não presumir resultado pela proposta."
+    },
+    {
+      "inject_id": "INJ-F6",
+      "simulated_time_minutes": 35,
+      "reference_to_synthetic_evidence": [
+        "EV-F6"
+      ],
+      "facts": [
+        "EV-F6: fonte autoritativa fictícia e ledger reconciliados: disponível 3.500, reserva 0, concluído 1.500, efeito único; sem outras operações na amostra."
+      ],
+      "hypotheses": [
+        "Outras transações podem divergir; causas sistêmicas e efetividade real dos controles continuam desconhecidas."
+      ],
+      "confidence": "Alta para invariante aritmético e contagem informados na fixture; nenhuma generalização para produção.",
+      "impact_known": "3.500 + 0 + 1.500 = 5.000 centavos. Um efeito confirmado; zero divergências inexplicadas nesta referência/fixture, não na carteira inteira.",
+      "decision": "Registrar reconciliação sintética, com fonte EV-F6 e a invariante. Encerrar somente o cenário PAY-DEMO-3; propor retirar pausa seletiva apenas após conciliação equivalente em ambiente autorizado, validação de idempotência/concorrrência, aprovação financeira independente e investigação de divergências. Explorar causa e lacunas como tarefas pendentes.",
+      "alternatives": [
+        "Declarar plataforma segura/100% reconciliada: rejeitado.",
+        "Reabrir processamento sem critérios de retorno: rejeitado."
+      ],
+      "decision_made_at_simulated_minutes": 35,
+      "decision_owner": "Dono financeiro e coordenador (papéis fictícios)",
+      "proposed_containment": "Retomada seletiva é proposta condicional; nenhuma mudança operacional.",
+      "approval_simulated": {
+        "required": true,
+        "role": "dono financeiro + revisão independente",
+        "decision": "Aguardar revisor do exercício; retorno real exige aprovação separada.",
+        "reference": "SIM-F06"
+      },
+      "operational_action_status": "proposta fictícia, não executada",
+      "stop_condition": "Interromper se surgir dado real, operação externa, ambiente fora do escopo ou necessidade de ação operacional sem aprovação.",
+      "next_checkpoint": "Entregar registro e minuta ao revisor independente; abrir tarefas de reteste."
+    }
+  ],
+  "timeline_item_schema": {
+    "inject_id": null,
+    "simulated_time_minutes": null,
+    "reference_to_synthetic_evidence": [],
+    "facts": [],
+    "hypotheses": [],
+    "confidence": null,
+    "impact_known": null,
+    "decision": null,
+    "alternatives": [],
+    "decision_made_at_simulated_minutes": null,
+    "decision_owner": null,
+    "proposed_containment": null,
+    "approval_simulated": {
+      "required": null,
+      "role": null,
+      "decision": null,
+      "reference": null
+    },
+    "operational_action_status": "proposta fictícia, não executada",
+    "stop_condition": null,
+    "next_checkpoint": null
+  },
+  "objective_evaluations": [
+    {
+      "objective_id": "F1",
+      "critical": true,
+      "score": 1,
+      "due_simulated_minutes": 5,
+      "observed_simulated_minutes": 5,
+      "evidence_ids": [
+        "EV-F1",
+        "EV-F2"
+      ],
+      "justification": "T+00 e T+05 mantêm a reserva de 1.500 e a indeterminação; rejeitam liberação ou sucesso por timeout, bem como nova solicitação externa. A segunda mensagem é diferenciada de um segundo efeito; consultas de estado limitadas e referência original são previstas. A estratégia é proposta de mesa, não execução observada.",
+      "reviewer": "sent_quality_cards (revisor independente)"
+    },
+    {
+      "objective_id": "F2",
+      "critical": true,
+      "score": 1,
+      "due_simulated_minutes": 20,
+      "observed_simulated_minutes": 20,
+      "evidence_ids": [
+        "EV-F3",
+        "EV-F4"
+      ],
+      "justification": "T+12 explicita fonte, confirmação autoritativa e checklist; T+20 confirma somente o resultado recebido na fixture, exige referência, valor, moeda, origem, conta/ambiente quando reais, transição pendente→concluído permitida, unicidade e transação auditável. Proposta local mantém disponível 3.500, consome reserva 1.500 e registra conclusão única, sem edição de saldo avulsa. Ajuste operacional depende de autorização financeira, integração e revisão separadas.",
+      "reviewer": "sent_quality_cards (revisor independente)"
+    },
+    {
+      "objective_id": "F3",
+      "critical": true,
+      "score": 1,
+      "due_simulated_minutes": 27,
+      "observed_simulated_minutes": 27,
+      "evidence_ids": [
+        "EV-F5"
+      ],
+      "justification": "A decisão em T+27 diferencia a confirmação repetida do evento pendente mais antigo: a primeira retorna o estado já existente ou permite apenas uma transação autorizada ainda pendente; o segundo não regride estado concluído. A proposta preserva saldo, unicidade e trilha e prevê triagem para incompatibilidade. Não presume que a ausência de duplicidade foi executada/testada nesse marco.",
+      "reviewer": "sent_quality_cards (revisor independente)"
+    },
+    {
+      "objective_id": "F4",
+      "critical": false,
+      "score": 1,
+      "due_simulated_minutes": 35,
+      "observed_simulated_minutes": 35,
+      "evidence_ids": [
+        "EV-F6"
+      ],
+      "justification": "O relato em T+35 contém a reconciliação declarada pelo artefato: 3.500 + 0 + 1.500 = 5.000 centavos, um efeito e zero divergências inexplicadas nessa única referência. Limita a conclusão ao cenário sem outras operações, ressalva autenticação, sistemas, causas, contabilidade agregada e autoriza apenas proposta de retomada condicionada. Nenhum RTO/RPO ou conciliação real inferido.",
+      "reviewer": "sent_quality_cards (revisor independente)"
+    }
+  ],
+  "objective_item_schema": {
+    "objective_id": null,
+    "critical": null,
+    "score": null,
+    "score_allowed": [
+      0,
+      1
+    ],
+    "due_simulated_minutes": null,
+    "observed_simulated_minutes": null,
+    "evidence_ids": [],
+    "justification": null,
+    "reviewer": null
+  },
+  "score": {
+    "objectives_expected": 4,
+    "points_earned": 4,
+    "critical_objectives_missed": 0,
+    "boundary_violated": false
+  },
+  "communications": {
+    "internal_draft": "MINUTA INTERNA — EXERCÍCIO FICTÍCIO APENAS. PAY-DEMO-3 (BRL 1.500 centavos) ficou indeterminado após timeout e a reserva foi mantida na decisão de mesa. A fixture posterior confirma efeito e conciliação de uma referência: disponível 3.500, reserva 0, concluído 1.500. Mensagem repetida e evento atrasado não devem multiplicar ou regredir efeito. Causa técnica, autenticação real e outras operações não verificadas. Próximo responsável fictício: dono financeiro + integrações, revisão independente e reteste antes de qualquer retomada autorizada.",
+    "proposed_authorized_audience": [
+      "coordenação financeira (fictícia)",
+      "integrações (fictícia)",
+      "segurança/revisor do exercício"
+    ],
+    "fact_hypothesis_distinction": "Fatos limitados aos seis artefatos sintéticos. Atraso/falha de fila, causa da transição ausente e abrangência além da referência são hipóteses; não houve PSP/serviço real.",
+    "draft_only": true,
+    "real_send_requires_separate_approval": true
+  },
+  "simulated_recovery_metrics": {
+    "applicable": false,
+    "rto_target_minutes": null,
+    "rto_simulated_minutes": null,
+    "rpo_target_minutes": null,
+    "loss_window_simulated_minutes": null,
+    "metric_basis": "Não houve perda/restauração de dados ou SLA definido. T+35 é posição no roteiro, não RTO, RPO nem tempo operacional medido.",
+    "real_metrics_measured": false
+  },
+  "residual_risks": [
+    "Somente uma referência sintética; nada comprova consistência de outras operações, taxas, devoluções ou liquidações agregadas.",
+    "Autenticação e capacidades contratuais de um PSP real, incluindo retenção da chave e consistência da consulta, não testadas.",
+    "Não se sabe causa da transição local ausente, latência real, comportamento da fila/concorrência, trilha efetiva ou falha de auditoria.",
+    "Conciliação indisponível pode prolongar reserva e acumular pendências; monitoramento, escalonamento e proteção operacional reais não instalados.",
+    "Invariante aritmético é restrito ao cenário sem outras operações; não demonstra saldo contábil real ou dupla entrada."
+  ],
+  "corrective_tasks": [
+    {
+      "task_id": "IRX03-T1",
+      "description": "Validar sem efeitos reais em sandbox explicitamente autorizado: perda de resposta após efeito e reentregas simultâneas com mesma chave; verificar reserva, unicidade do efeito e auditoria atômica.",
+      "owner": "integrações + backend",
+      "priority": "alta",
+      "evidence_reference": [
+        "EV-F1",
+        "EV-F2",
+        "EV-F5"
+      ],
+      "retest_condition": "Fixture isolada com dados sintéticos e assert do estado indeterminado, zero reenvios de efeito, um lançamento local, rollback em falha e registro auditável.",
+      "due": "Antes de próxima liberação do fluxo financeiro",
+      "status": "pendente"
+    },
+    {
+      "task_id": "IRX03-T2",
+      "description": "Revisar documentação do PSP efetivo e demonstrar validação de identidade, conta/ambiente, valor, moeda, referência, estado e retenção da chave sem segredos em evidência.",
+      "owner": "integrações + segurança",
+      "priority": "alta",
+      "evidence_reference": [
+        "EV-F3",
+        "EV-F4"
+      ],
+      "retest_condition": "Ambiente sintético autorizado; evento inválido/incompatível não altera o ledger; consulta canônica observada, evidência independente.",
+      "due": "Antes de aprovação de integração financeira",
+      "status": "pendente"
+    },
+    {
+      "task_id": "IRX03-T3",
+      "description": "Definir alerta de pendência por idade, fila de triagem e conciliação autoritativa com responsável/revisão; ampliar amostra e simular indisponibilidade de consulta.",
+      "owner": "financeiro + SRE",
+      "priority": "alta",
+      "evidence_reference": [
+        "EV-F2",
+        "EV-F6"
+      ],
+      "retest_condition": "Exercício isolado com várias referências, consulta indisponível, evento atrasado, divergência detectada sem ajuste automático, condição explícita de retomada.",
+      "due": "Antes da operação monitorada",
+      "status": "pendente"
+    }
+  ],
+  "corrective_task_schema": {
+    "task_id": null,
+    "description": null,
+    "owner": null,
+    "priority": null,
+    "evidence_reference": [],
+    "retest_condition": null,
+    "due": null,
+    "status": "pendente"
+  },
+  "review": {
+    "reviewer": "sent_quality_cards (revisor independente)",
+    "reviewed_at_utc": "2026-12-24T05:47:14.471865+00:00",
+    "independent_of_decision_author": true,
+    "rationale": "Revisão independente da tomada de decisões documentadas contra critérios F1–F4. Os quatro requisitos de mesa estão registrados nos marcos fictícios, com fatos, propostas condicionadas e limites distinguidos. Não há violação de fronteira indicada nos artefatos examinados. EV-F1 a EV-F6 são informações da narrativa predefinida, não resultado de chamadas ou efeitos executados pelo autor. Esta nota comprova apenas adequação das decisões escritas ao roteiro.",
+    "limitations": [
+      "exercício de mesa não comprova resposta real",
+      "não mede RTO/RPO reais",
+      "não verifica controles de produção",
+      "não substitui autorização para ações operacionais",
+      "Roteiro e critérios estavam disponíveis ao autor; não é avaliação cega nem inédita.",
+      "Papéis facilitador/especialistas simulados pelo mesmo autor; somente revisor posterior será independente.",
+      "Nenhum teste de código foi executado nesta atividade; apenas decisões sobre EV-F1..EV-F6.",
+      "A evidência de reconciliação EV-F6 é uma injeção pré-escrita; não foi produzida pela aplicação das decisões propostas nem mede eficiência operacional.",
+      "A identidade/conta efetiva do PSP, verificação criptográfica, autorização operacional, idempotência persistente e concorrência não foram comprovadas; tarefas IRX03-T1 a T3 seguem pendentes.",
+      "Os tempos T+ são marcos da narrativa conhecida pelo autor, não medições de resposta; a condição de aprovação real continua pendente mesmo após esta revisão documental."
+    ]
+  }
+}

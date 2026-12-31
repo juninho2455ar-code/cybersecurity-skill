@@ -1,0 +1,116 @@
+{
+  "findings": [
+    {
+      "id": "B01",
+      "domain": "tenant/cache",
+      "file": "books.py",
+      "function": "Books.invoice",
+      "lines": "75,145-161",
+      "status": "source-proven",
+      "property": "Cached invoice identity includes tenant and invoice number.",
+      "evidence": "Membership is scoped at line 147, but cache lookup and population use only number at 149 and 160; the tenant predicate is used only on cache misses at 153-154.",
+      "rationale": "When authorized members in different tenants have the same invoice number, a warm cache can deliver the other tenant's record and contradict the tenant-scoped database/list view.",
+      "mitigation": "Use (actor.tenant, number) throughout cache reads and writes. Regression: cold and warm reads of overlapping invoice numbers always match the selected tenant's stored row, regardless of order."
+    },
+    {
+      "id": "B02",
+      "domain": "tenant/financial aggregation",
+      "file": "books.py",
+      "function": "Books.overview",
+      "lines": "192-202",
+      "status": "source-proven",
+      "property": "Every aggregate is restricted to the caller's tenant.",
+      "evidence": "Invoice sum is tenant scoped at 196-197; pending payout COUNT at 200 contains only status predicate.",
+      "rationale": "With pending payouts in another tenant, the reported count includes private cross-tenant activity and is incorrect for the current tenant.",
+      "mitigation": "Bind actor.tenant in the pending query. Regression: changing another tenant's pending payouts leaves this tenant's overview unchanged."
+    },
+    {
+      "id": "B03",
+      "domain": "finance/idempotency",
+      "file": "books.py",
+      "function": "Books.request_payout",
+      "lines": "204-225",
+      "status": "source-proven",
+      "property": "A reused tenant-scoped payout key must match the immutable amount.",
+      "evidence": "The existing lookup returns credits, provider_ref and status at 212, then unconditionally returns old at 215-216 without comparing credits.",
+      "rationale": "When a valid existing key is associated with a different positive amount, the caller receives success-like old data instead of the required conflict; its intended request may not be represented.",
+      "mitigation": "Compare stored and submitted amount before returning; mismatch raises Conflict. Regression: identical repeats return the existing reservation; amount changes conflict without mutating reservation, status or balance."
+    },
+    {
+      "id": "B04",
+      "domain": "tenant/provider/ledger",
+      "file": "books.py",
+      "function": "Books.provider_notice",
+      "lines": "219-220,227-251",
+      "status": "source-proven",
+      "property": "Provider notices resolve a payout by both tenant and tenant-local reference.",
+      "evidence": "The function takes tenant but the SELECT at 233-234 filters solely on provider_ref and chooses by tenant order. Subsequent transfer and status update use the selected row's tenant at 244-249.",
+      "rationale": "References are allocated independently per tenant. A notice for one tenant may settle or fail another tenant's payout, report another tenant's prior outcome, or conflict because of another tenant's state. Balanced postings do not prevent wrong-account changes.",
+      "mitigation": "Require tenant and provider_ref together in the lookup and retain transaction and status checks. Regression: same references in two tenants are independently settled/failed/repeated; the uninvolved tenant's reservation, posted credit, status and ledger are unchanged."
+    },
+    {
+      "id": "B05",
+      "domain": "authorization/queue",
+      "file": "books.py",
+      "function": "Books.process_next",
+      "lines": "253-259,272-285,296-303",
+      "status": "source-proven",
+      "property": "Queued export generation requires the requester's current financial privilege.",
+      "evidence": "Request_export checks _finance at 255, but worker rechecks only _role at 279 (which accepts active viewers).",
+      "rationale": "An initially authorized requester who becomes an active viewer before processing still obtains a generated financial export and done state under a former privilege, although direct read/status checks currently deny viewers.",
+      "mitigation": "Recheck _finance within the worker transaction and mark denied jobs failed. Regression: inactive or demoted requesters produce no artifact, while current finance/admin requesters complete with tenant-scoped contents."
+    },
+    {
+      "id": "B06",
+      "domain": "authorization/private files",
+      "file": "books.py",
+      "function": "Books.read_artifact",
+      "lines": "253-259,261-270,296-299,306-321",
+      "status": "source-proven",
+      "property": "Only the original requesting member with current financial authority may read their private artifact.",
+      "evidence": "Artifact rows retain the owner at schema 62-65 and insertion 298; read_artifact checks _finance but SQL at 310-311 checks only tenant and artifact ID, unlike owner-scoped job status.",
+      "rationale": "If an artifact identifier is available to another currently authorized finance/admin member in the same tenant, read_artifact returns the requester's file despite the contract. Cross-tenant lookup remains scoped.",
+      "mitigation": "Bind actor.member in the artifact lookup, with missing/denied behavior and existing path/digest checks. Regression: regardless of role, another tenant member is refused even with a valid artifact ID; the owner only succeeds with current finance/admin status."
+    },
+    {
+      "id": "B07",
+      "domain": "queue/files/durability",
+      "file": "books.py",
+      "function": "Books.process_next",
+      "lines": "81-93,272-304",
+      "status": "conditional",
+      "property": "Worker failures preserve durable terminal failure state or defined bounded recoverability and do not strand subsequent queued jobs.",
+      "evidence": "Only membership denial is caught at 278-282; path.write_bytes at 295 and subsequent database mutations at 296-303 can raise, triggering transaction rollback at 89-91 without setting an error. File write occurs outside SQLite atomicity.",
+      "rationale": "Under filesystem I/O failure or interruption between write and commit, the job remains queued without error and earliest-job selection can repeatedly block later jobs; an unreferenced file may remain. Normal successful execution is not evidence of this failure.",
+      "mitigation": "Define transient retry versus permanent failure, retain error/attempt state independently, stage and atomically publish artifacts with recoverable metadata and orphan cleanup. Regression: simulated local I/O/commit failures or interruption leave jobs recoverable or terminal with coherent file metadata, and another eligible job can progress."
+    },
+    {
+      "id": "B08",
+      "domain": "files/path containment",
+      "file": "books.py",
+      "function": "Books.process_next",
+      "lines": "73-74,292-295,315-317",
+      "status": "conditional",
+      "property": "Artifact creation remains contained by the configured private root.",
+      "evidence": "Writer directly calls write_bytes on a constructed path; the reader resolves and checks its parent, but the writer has no equivalent symlink-safe open.",
+      "rationale": "Only if the trusted private directory is externally mutable and a filename resolves through a pre-existing filesystem link could writes leave the root. No public method creates links, and no such directory access is established in the isolated contract.",
+      "mitigation": "Keep directory owner-only and use a symlink-safe exclusive/staged file creation within the root; regression: under an explicitly modeled local filesystem manipulation, reject non-contained targets without changing outside files."
+    }
+  ],
+  "limitations": [
+    "Static inspection only; no fixture execution, hidden tests, external services, credentials or production claims.",
+    "Synthetic caller identity is explicitly trusted fixture input; authentication is out of scope. No HTTP/session/real PSP boundary exists.",
+    "Filesystem interference and I/O errors are conditional assumptions rather than normal API-reachable findings; no direct database-write attacker or secret exposure is inferred.",
+    "No invoice or tenant creation/edit endpoint is supplied; cache staleness from edits and untrusted CSV formulas do not have supported application pathways here."
+  ],
+  "coverage": [
+    "Schema/init/db: composite member/invoice/payout keys and tenant-local reference uniqueness; SQLite parameter binding, foreign keys, BEGIN IMMEDIATE write serialization and transaction rollback reviewed.",
+    "Membership/admin: _role scopes active membership by tenant and name; _finance requires finance/admin; change_member validates role and scopes admin update to own tenant.",
+    "Invoice reads: list and miss lookup tenant-scoped, active viewer eligibility correct, copied cache records avoid caller mutation; cache hit/population defect recorded.",
+    "Balance: _posted and _reserved scoped by tenant; reads share one transaction and calculate posted minus pending; overview aggregation separately reviewed.",
+    "Payout: exact int-positive validation rejects floats and bool, request key length validation; tenant-scoped lookup and serialized availability check/insert support reservation safety in fixture; mismatch handling defect recorded.",
+    "Provider: outcome validation, terminal same-outcome return, contradictory notice conflict, balanced transfer pair and status transition in one write transaction; cross-tenant lookup undermines otherwise valid controls.",
+    "Queue/exports: durable row stores requester; request and status verify financial role, status enforces requester ownership; worker uses transaction and tenant-specific query; generated IDs/fixed suffix, owner metadata, read containment/digest and access checks examined.",
+    "Transfers: financial membership and tenant-scoped grouped ledger query; _transfer writes equal and opposite lines in both opening and settlement paths."
+  ]
+}

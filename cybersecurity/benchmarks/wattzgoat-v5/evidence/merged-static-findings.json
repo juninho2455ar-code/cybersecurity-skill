@@ -1,0 +1,1130 @@
+{
+  "commit": "38d2dc9df8984cb8ca0c966c1efdfaca2772240d",
+  "raw_static_records": 52,
+  "root_groups": 46,
+  "dedup_groups": [
+    [
+      "IAM-S13",
+      "FIN-16"
+    ],
+    [
+      "IAM-S15",
+      "UIAI-12"
+    ],
+    [
+      "IAM-S16",
+      "INT-01"
+    ],
+    [
+      "FIN-17",
+      "UIAI-11"
+    ],
+    [
+      "ADM-07",
+      "UIAI-10"
+    ],
+    [
+      "FIN-01",
+      "FIN-02"
+    ]
+  ],
+  "note": "Post-freeze consolidation of source control discrepancies; conditional branches count as conditional static evidence, not live verification. Distinct implementations/independent invariants may remain separate. Supplementary hardening and hypotheses excluded.",
+  "findings": [
+    {
+      "id": "IAM-S01",
+      "title": "Login query construction does not always preserve parameter binding",
+      "status": "confirmed_static_conditional",
+      "references": [
+        "app/auth.py:186-208 login",
+        "app/auth.py:234-240 login",
+        "app/__init__.py:74-75 registration"
+      ],
+      "property": "Authentication must bind external identities as query values, not syntax, before issuing a session.",
+      "condition": "The alternate unparameterized training branch is selected; a successful query result controls session creation.",
+      "impact": "Authentication decision integrity and account isolation can fail.",
+      "remediation": "Use parameter binding in every branch and centralize credential verification. Synthetic regression: verify incorrect credentials produce no session irrespective of input formatting.",
+      "regression": "See mitigation and synthetic regression.",
+      "source_findings": [
+        "IAM-S01"
+      ]
+    },
+    {
+      "id": "IAM-S02",
+      "title": "Password storage uses an unsalted fast digest",
+      "status": "confirmed_static",
+      "references": [
+        "app/auth.py:30-32 weak_hash",
+        "app/auth.py:161-166 signup",
+        "app/auth.py:197-201 login",
+        "app/auth.py:320-328 reset_password",
+        "app/customer.py:131-147 change_password"
+      ],
+      "property": "Stored passwords require an adaptive, salted password hashing mechanism.",
+      "condition": "Participant credential store is used; actual password disclosure or compromise was not tested.",
+      "impact": "A credential-store disclosure would weaken protection against guesses.",
+      "remediation": "Use a maintained password hashing library with approved adaptive parameters and a migration strategy. Regression: compare independent hashes of identical synthetic passwords and verify legacy migration without keeping plaintext.",
+      "regression": "See mitigation and synthetic regression.",
+      "source_findings": [
+        "IAM-S02"
+      ]
+    },
+    {
+      "id": "IAM-S03",
+      "title": "Password quality policy is inconsistently enforced across lifecycle",
+      "status": "confirmed_static_conditional",
+      "references": [
+        "app/auth.py:35-47 is_weak_password",
+        "app/auth.py:142-166 signup",
+        "app/customer.py:125-147 change_password",
+        "app/auth.py:320-328 reset_password"
+      ],
+      "property": "The same approved password policy must apply on creation, change and recovery.",
+      "condition": "Signup and change use individual conditional checks; reset accepts a new password without invoking the quality helper in the visible code.",
+      "impact": "Participant credentials may violate the intended minimum quality requirements.",
+      "remediation": "Centralize the policy and apply it before each write, including recovery. Test weak synthetic values in all three transitions, without guessing real credentials.",
+      "regression": "See mitigation and synthetic regression.",
+      "source_findings": [
+        "IAM-S03"
+      ]
+    },
+    {
+      "id": "IAM-S04",
+      "title": "Participant session issuance has a nonrandom alternate branch",
+      "status": "confirmed_static_conditional",
+      "references": [
+        "app/auth.py:21-27 issue_session_token",
+        "app/auth.py:50-66 init_counters",
+        "app/auth.py:86-99 current_user",
+        "app/auth.py:234-240 login"
+      ],
+      "property": "A bearer session identifier must have cryptographically secure entropy.",
+      "condition": "Nonrandom training branch selected; session tokens are sole lookup authority.",
+      "impact": "Session authenticity and account confidentiality/integrity are weakened.",
+      "remediation": "Require a cryptographically secure session identifier in every branch, with collision handling and expiry. Regression: validate the approved generator is always invoked on new participant sessions.",
+      "regression": "See mitigation and synthetic regression.",
+      "source_findings": [
+        "IAM-S04"
+      ]
+    },
+    {
+      "id": "IAM-S05",
+      "title": "Logout state is recorded but conditionally rejected at authorization",
+      "status": "confirmed_static_conditional",
+      "references": [
+        "app/auth.py:86-99 current_user",
+        "app/auth.py:102-105 load_user",
+        "app/auth.py:127-139 login_required",
+        "app/auth.py:255-264 logout"
+      ],
+      "property": "A session invalidated by logout must not authorize subsequent effects.",
+      "condition": "Alternate branch omits logged-out rejection; protected views rely on current_user.",
+      "impact": "Previously invalidated session state can continue to authorize actions.",
+      "remediation": "Check server-side revocation on every protected request, irrespective of UI or mode. Regression: log out a synthetic account and confirm its old session cannot read or mutate protected fixtures.",
+      "regression": "See mitigation and synthetic regression.",
+      "source_findings": [
+        "IAM-S05"
+      ]
+    },
+    {
+      "id": "IAM-S06",
+      "title": "Password recovery proof has no demonstrated authenticity or one-time binding",
+      "status": "confirmed_static",
+      "references": [
+        "app/auth.py:69-83 make_reset_token/decode_reset_token",
+        "app/auth.py:295-302 forgot_password",
+        "app/auth.py:306-328 reset_password",
+        "app/schema.sql:3-24"
+      ],
+      "property": "Recovery must prove an issued, authentic, scoped and single-use grant.",
+      "condition": "The visible recovery implementation is used; no independent issued-token lookup/authenticator is present in the reviewed flow.",
+      "impact": "Recovery can fail to establish ownership before changing credentials.",
+      "remediation": "Use a maintained recovery service with high-entropy opaque grants, hashed storage, explicit account binding, transactionally consumed one-time state, and expiry. Regression: reject unissued and previously consumed synthetic grants without account mutation.",
+      "regression": "See mitigation and synthetic regression.",
+      "source_findings": [
+        "IAM-S06"
+      ]
+    },
+    {
+      "id": "IAM-S07",
+      "title": "Recovery age is computed but expiration is not universally enforced",
+      "status": "confirmed_static_conditional",
+      "references": [
+        "app/auth.py:74-83 decode_reset_token",
+        "app/auth.py:306-328 reset_password"
+      ],
+      "property": "Recovery grants must expire and reject timestamps outside policy regardless of UI.",
+      "condition": "The branch that does not deny stale tokens is selected; no runtime attempt made.",
+      "impact": "An old recovery proof may remain usable beyond the intended policy window.",
+      "remediation": "Validate expiry and issuance server-side before any protected action, using trusted issuance records. Regression: synthetic expired/future grants cause no credential mutation.",
+      "regression": "See mitigation and synthetic regression.",
+      "source_findings": [
+        "IAM-S07"
+      ]
+    },
+    {
+      "id": "IAM-S08",
+      "title": "Login failure throttling is contingent on a training control",
+      "status": "confirmed_static_conditional",
+      "references": [
+        "app/auth.py:173-175 counters",
+        "app/auth.py:180-195 login",
+        "app/auth.py:211-212 login",
+        "app/auth.py:231 login"
+      ],
+      "property": "The authentication service must have consistently applied abuse controls with bounded recovery.",
+      "condition": "Throttle branch inactive; reviewed in-process counters alone do not establish cross-process protection.",
+      "impact": "Repeated guesses against participant authentication may not encounter the intended limit.",
+      "remediation": "Use layered account/risk-aware throttling and safe time-bound decay without relying exclusively on IP or permanent account lockout. Synthetic tests validate bounded thresholds and restoration.",
+      "regression": "See mitigation and synthetic regression.",
+      "source_findings": [
+        "IAM-S08"
+      ]
+    },
+    {
+      "id": "IAM-S09",
+      "title": "Recovery-request throttling is controlled separately and not always applied",
+      "status": "confirmed_static_conditional",
+      "references": [
+        "app/auth.py:173-175 counters",
+        "app/auth.py:267-280 forgot_password",
+        "app/auth.py:295-302 forgot_password"
+      ],
+      "property": "Recovery requests must have consistently applied abuse and resource controls.",
+      "condition": "Recovery throttle branch inactive; distinct request path and separate counter from login.",
+      "impact": "Recovery workflow may generate repeated mail/database effects without intended bounds.",
+      "remediation": "Apply controlled, observable and bounded rate policies on recovery issuance. Regression: verify excess synthetic requests produce no additional mail while legitimate recovery works.",
+      "regression": "See mitigation and synthetic regression.",
+      "source_findings": [
+        "IAM-S09"
+      ]
+    },
+    {
+      "id": "IAM-S10",
+      "title": "Account existence is revealed by distinct public responses",
+      "status": "confirmed_static",
+      "references": [
+        "app/auth.py:209-229 login",
+        "app/templates/login.html:87-89",
+        "app/auth.py:278-303 forgot_password",
+        "app/templates/forgot_password.html:9-12"
+      ],
+      "property": "Public authentication and recovery responses should not unnecessarily disclose account membership.",
+      "condition": "Public flows queried for valid versus unknown identifiers; no runtime verification.",
+      "impact": "An unauthenticated caller receives account-presence information.",
+      "remediation": "Use generic responses and comparable processing across account-existence outcomes. Regression: compare sanitized response classes for two synthetic account states.",
+      "regression": "See mitigation and synthetic regression.",
+      "source_findings": [
+        "IAM-S10"
+      ]
+    },
+    {
+      "id": "IAM-S11",
+      "title": "Sensitive credential modification lacks universal recent-identity verification",
+      "status": "confirmed_static_conditional",
+      "references": [
+        "app/customer.py:114-147 change_password",
+        "app/templates/account.html:55-71"
+      ],
+      "property": "A password change must require a verified recent credential/factor, not just a browser session or form field.",
+      "condition": "Current-password guard disabled by the alternate training branch.",
+      "impact": "Someone with incidental access to a valid session may change credentials without the expected additional proof.",
+      "remediation": "Enforce recent reauthentication centrally on sensitive account changes and audit outcome. Regression: absent/incorrect synthetic reauthentication produces no state change.",
+      "regression": "See mitigation and synthetic regression.",
+      "source_findings": [
+        "IAM-S11"
+      ]
+    },
+    {
+      "id": "IAM-S12",
+      "title": "Cookie-authenticated state changes do not always enforce request authenticity",
+      "status": "confirmed_static_conditional",
+      "references": [
+        "app/customer.py:71-90 update_nickname",
+        "app/customer.py:114-147 change_password",
+        "app/templates/dashboard.html:53-55",
+        "app/templates/account.html:55-57",
+        "app/auth.py:244-247 login"
+      ],
+      "property": "Browser-originated state changes must be bound to an authentic request independently of user authentication.",
+      "condition": "Relevant training request-token guard absent/inactive. Different toggle conditions protect nickname and password, but the architectural control is common.",
+      "impact": "An unintended browser-originated action may be accepted as an authorized user action.",
+      "remediation": "Use framework-backed CSRF validation for all cookie-authenticated mutations, and compatible cookie and exact-origin policies. Regression: synthetic authenticated requests without valid request proof leave application state unchanged.",
+      "regression": "See mitigation and synthetic regression.",
+      "source_findings": [
+        "IAM-S12"
+      ]
+    },
+    {
+      "id": "IAM-S13",
+      "title": "File access checks directory containment but not universally resource ownership",
+      "status": "confirmed_static_conditional",
+      "references": [
+        "app/customer.py:28-32 _own_meters",
+        "app/customer.py:354-388 download_bill"
+      ],
+      "property": "Containment is independent of authorization over a file or directory.",
+      "condition": "Owner-check branch inactive; containment still exists and does not prove cross-owner authorization.",
+      "impact": "An authenticated customer may receive another customer's bill-related data within the permitted storage root.",
+      "remediation": "Resolve requested bill by server-side owner-scoped metadata, avoid direct filename authority, and revalidate access at delivery. Regression: a different synthetic owner receives denial for both listing and download.",
+      "regression": "See mitigation and synthetic regression.",
+      "source_findings": [
+        "IAM-S13",
+        "FIN-16"
+      ],
+      "associated_observations": [
+        {
+          "id": "FIN-16",
+          "title": "Download de fatura sem autorização por titular",
+          "references": [
+            {
+              "file": "app/customer.py",
+              "function": "bills",
+              "lines": "343-351"
+            },
+            {
+              "file": "app/customer.py",
+              "function": "download_bill",
+              "lines": "354-388"
+            },
+            {
+              "file": "app/billing.py",
+              "function": "draw_ben_bill_pdf",
+              "lines": "14-46"
+            },
+            {
+              "file": "app/templates/bills.html",
+              "function": "bills template",
+              "lines": "11-18"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "IAM-S14",
+      "title": "Simulated mail service lacks a verified mailbox identity boundary",
+      "status": "confirmed_static",
+      "references": [
+        "app/mail.py:8-22 _current_mailbox/login",
+        "app/mail.py:32-59 inbox/view_email",
+        "app/auth.py:295-302 recovery mail generation"
+      ],
+      "property": "The mailbox identity must come from verified authentication and a server-bound session, not a self-asserted identifier.",
+      "condition": "The deliberately simulated mail service is accessible. The password input is not used for verification and mailbox authorization rests on the cookie value.",
+      "impact": "The selected mailbox's contents, including synthetic recovery correspondence, lack a demonstrated identity boundary.",
+      "remediation": "Isolate simulated mail behind authenticated instructor/lab scope; for actual mail, require real account authentication, session binding and server-authorized mailbox selection. Regression: an unauthenticated synthetic context cannot access any mailbox.",
+      "regression": "See mitigation and synthetic regression.",
+      "source_findings": [
+        "IAM-S14"
+      ]
+    },
+    {
+      "id": "IAM-S15",
+      "title": "Recovery error rendering can bypass template escaping",
+      "status": "confirmed_static_conditional",
+      "references": [
+        "app/auth.py:272-294 forgot_password",
+        "app/templates/forgot_password.html:11-12"
+      ],
+      "property": "External data displayed as HTML must receive context-appropriate escaping.",
+      "condition": "Plain external email value passed in the alternate rendering branch; template explicitly trusts it as HTML.",
+      "impact": "Rendered response integrity is weakened.",
+      "remediation": "Remove explicit trusted-HTML rendering for user-supplied text; use standard escaping and prohibit markup in the field. Regression: synthetic markup-like input is emitted as inert text.",
+      "regression": "See mitigation and synthetic regression.",
+      "source_findings": [
+        "IAM-S15",
+        "UIAI-12"
+      ],
+      "associated_observations": [
+        {
+          "id": "UIAI-12",
+          "title": "Account-recovery negative response bypasses escaping for caller-provided text",
+          "references": [
+            "app/auth.py:267-293 (forgot_password)",
+            "app/templates/forgot_password.html:6-13"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "IAM-S16",
+      "title": "Participant application permits cleartext authentication branch in its local launcher",
+      "status": "confirmed_static_conditional",
+      "references": [
+        "run.py:10-11,21-26 plaintext listener and launcher",
+        "app/__init__.py:111-119 conditional redirect",
+        "app/auth.py:244-247 login"
+      ],
+      "property": "Authentication transport and cookie protection require HTTPS throughout the participant flow.",
+      "condition": "Local plaintext listener is launched and relevant redirect guard inactive; external routing/TLS topology not verified.",
+      "impact": "Credential and session transport confidentiality is not guaranteed by the participant app under those source conditions.",
+      "remediation": "Ensure authentication is HTTPS-only, reject insecure requests consistently behind a trusted proxy, and require Secure cookies. Regression: local synthetic non-TLS authentication path creates no session and does not accept secrets.",
+      "regression": "See mitigation and synthetic regression.",
+      "source_findings": [
+        "IAM-S16",
+        "INT-01"
+      ],
+      "associated_observations": [
+        {
+          "id": "INT-01",
+          "title": "Transporte não cifrado disponível no perfil participante",
+          "references": [
+            {
+              "file": "run.py; app/__init__.py",
+              "function": "_run_plaintext; _plaintext_hardening_redirect",
+              "lines": "run.py:10-11,21-26; app/__init__.py:111-119"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FIN-01",
+      "title": "Escrita genérica de propriedade de tarifa privilegiada",
+      "status": "confirmed_static",
+      "references": [
+        {
+          "file": "app/api.py",
+          "function": "patch_account",
+          "lines": "14,17-26,39-54"
+        },
+        {
+          "file": "app/auth.py",
+          "function": "login_required",
+          "lines": "127-139"
+        },
+        {
+          "file": "app/schema.sql",
+          "function": "users",
+          "lines": "3-17"
+        }
+      ],
+      "property": "A lista de propriedades atualizáveis inclui tarifa no ramo não endurecido; a validação aplicada é a lista de nomes, não a autorização de alteração de tarifa. A parametrização SQL preserva sua sintaxe, mas não a regra de domínio.",
+      "condition": "Condição: ramo didático sem endurecimento; estado de implantação não foi consultado. Identidade/autoridade conforme o guard local.",
+      "impact": "Integridade de parâmetros financeiros comprometida; o efeito financeiro final de uma tarifa alterada não foi demonstrado.",
+      "remediation": "Separar mudanças cadastrais de alterações de tarifa, com política de privilégio e validação de domínio no serviço.",
+      "regression": "Um perfil comum não pode alterar tarifas; a operação especificamente autorizada continua válida.",
+      "source_findings": [
+        "FIN-01",
+        "FIN-02"
+      ],
+      "associated_observations": [
+        {
+          "id": "FIN-02",
+          "title": "Escrita genérica de papel privilegiado",
+          "references": [
+            {
+              "file": "app/api.py",
+              "function": "patch_account",
+              "lines": "14,17-26,39-54"
+            },
+            {
+              "file": "app/auth.py",
+              "function": "login_required",
+              "lines": "127-139"
+            },
+            {
+              "file": "app/schema.sql",
+              "function": "users",
+              "lines": "3-17"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FIN-03",
+      "title": "Atualização cadastral de objeto pertencente a terceiro",
+      "status": "confirmed_static",
+      "references": [
+        {
+          "file": "app/api.py",
+          "function": "patch_account",
+          "lines": "17-37,39-54"
+        },
+        {
+          "file": "app/auth.py",
+          "function": "login_required",
+          "lines": "127-139"
+        }
+      ],
+      "property": "No ramo não endurecido, a seleção de objeto diverge da identidade autenticada sem uma política de autorização por objeto antes da persistência. O filtro de campos e a validação de enum não cobrem essa decisão.",
+      "condition": "Condição: ramo didático sem endurecimento; estado de implantação não foi consultado. Identidade/autoridade conforme o guard local.",
+      "impact": "Alteração de cadastro de outro titular, inclusive campos sensíveis de negócio se habilitados.",
+      "remediation": "Resolver o titular pelo contexto verificado; exigir autorização explícita em qualquer fluxo de edição administrativa.",
+      "regression": "Dados sintéticos de outro titular ficam invariantes após uma solicitação sem autorização, inclusive atualização em lote.",
+      "source_findings": [
+        "FIN-03"
+      ]
+    },
+    {
+      "id": "FIN-04",
+      "title": "Leituras de medidores sem isolamento por titular",
+      "status": "confirmed_static",
+      "references": [
+        {
+          "file": "app/api.py",
+          "function": "meter_readings",
+          "lines": "67-99"
+        },
+        {
+          "file": "app/auth.py",
+          "function": "login_required",
+          "lines": "127-139"
+        }
+      ],
+      "property": "A consulta usa identificador do objeto e detecta diferença de titular apenas após carregar os dados. No ramo não endurecido essa diferença não bloqueia a resposta. A projeção remove o identificador de titular, mas entrega o restante; o limite de 100 não é uma autorização.",
+      "condition": "Condição: ramo didático sem endurecimento; estado de implantação não foi consultado. Identidade/autoridade conforme o guard local.",
+      "impact": "Confidencialidade de leituras e dados associados comprometida.",
+      "remediation": "Filtrar pelo titular/contexto autorizado antes da recuperação; tratar acesso administrativo como política explícita.",
+      "regression": "Dois titulares sintéticos recebem apenas seus registros, e uma operação administrativa legítima tem escopo registrado.",
+      "source_findings": [
+        "FIN-04"
+      ]
+    },
+    {
+      "id": "FIN-05",
+      "title": "Validação opcional de autenticidade de dispositivo",
+      "status": "confirmed_static",
+      "references": [
+        {
+          "file": "app/devices.py",
+          "function": "verify_device_token",
+          "lines": "20-42"
+        },
+        {
+          "file": "app/api.py",
+          "function": "telemetry",
+          "lines": "102-129"
+        }
+      ],
+      "property": "A função de verificação contém um ramo didático que retorna identidade extraída sem a validação criptográfica aplicada pelo ramo normal. O consumidor usa o retorno como autoridade para escrever telemetria.",
+      "condition": "Condição: ramo didático sem endurecimento; estado de implantação não foi consultado. Identidade/autoridade conforme o guard local.",
+      "impact": "Integridade da identidade de dispositivo e das leituras comprometida. Trata-se de revisão de integração, não criptoanálise.",
+      "remediation": "Usar verificação de token obrigatória com algoritmos permitidos, rejeitar credenciais sem autenticação válida e vincular dispositivo ao escopo.",
+      "regression": "Credenciais sem autenticação verificável não autorizam a ação e não criam leituras; credencial de fixture autorizada mantém o fluxo.",
+      "source_findings": [
+        "FIN-05"
+      ]
+    },
+    {
+      "id": "FIN-07",
+      "title": "Telemetria aceita leitura sem validação semântica suficiente",
+      "status": "confirmed_static",
+      "references": [
+        {
+          "file": "app/api.py",
+          "function": "telemetry",
+          "lines": "115-130"
+        },
+        {
+          "file": "app/schema.sql",
+          "function": "readings",
+          "lines": "49-56"
+        }
+      ],
+      "property": "O handler converte a leitura para número e a insere; não exige finitude nem intervalo admissível do domínio. A restrição observada no schema é NOT NULL, não faixa física.",
+      "condition": "Identidade de dispositivo aceita. O impacto de cada valor depende de SQLite e dos consumidores, sem teste local.",
+      "impact": "Risco à integridade e disponibilidade de medições; valores fora de domínio podem contaminar relatórios.",
+      "remediation": "Validar tipo, finitude e intervalo operacional antes de registrar, com erro sanitizado.",
+      "regression": "Leituras fora de domínio não produzem mudança de estado; medições válidas são persistidas.",
+      "source_findings": [
+        "FIN-07"
+      ]
+    },
+    {
+      "id": "FIN-08",
+      "title": "Consulta de campo não autenticada com projeção excessiva",
+      "status": "confirmed_static",
+      "references": [
+        {
+          "file": "app/fieldtech.py",
+          "function": "meter_lookup_api",
+          "lines": "17-59"
+        },
+        {
+          "file": "app/__init__.py",
+          "function": "create_app",
+          "lines": "74-86"
+        },
+        {
+          "file": "app/auth.py",
+          "function": "load_user/login_required",
+          "lines": "102-105,127-139"
+        }
+      ],
+      "property": "O handler registrado não exige identidade ou papel. A consulta procura o cadastro e o ramo não endurecido inclui propriedades pessoais e financeiras sem autorização contextual; o ramo alternativo reduz a projeção, mas não estabelece autorização.",
+      "condition": "Handler público registrado no código; existência de dados reais ou barreira externa não testada.",
+      "impact": "Exposição excessiva de dados pessoais e valores de conta.",
+      "remediation": "Exigir identidade funcional com escopo, limitar os objetos pesquisáveis e usar projeção estritamente necessária.",
+      "regression": "Solicitação sem autoridade não obtém dados de cliente; identidade funcional autorizada recebe apenas propriedades permitidas.",
+      "source_findings": [
+        "FIN-08"
+      ]
+    },
+    {
+      "id": "FIN-09",
+      "title": "Valor creditado pode divergir da regra de conversão da recarga",
+      "status": "confirmed_static",
+      "references": [
+        {
+          "file": "app/customer.py",
+          "function": "recharge",
+          "lines": "171-205,217-227"
+        },
+        {
+          "file": "app/schema.sql",
+          "function": "recharges",
+          "lines": "68-75"
+        }
+      ],
+      "property": "O ramo não endurecido permite que o valor computado de crédito venha do conteúdo do pedido em vez de manter a relação de conversão determinada no servidor. O resultado é aplicado ao saldo e lançado no registro.",
+      "condition": "Condição: ramo didático sem endurecimento; estado de implantação não foi consultado. Identidade/autoridade conforme o guard local.",
+      "impact": "Integridade do saldo e relação de conversão comprometida.",
+      "remediation": "Recomputar integralmente o crédito segundo regra determinística server-side e rejeitar divergência.",
+      "regression": "Uma intenção de recarga sintética gera exatamente o crédito previsto no contrato independentemente de campos auxiliares.",
+      "source_findings": [
+        "FIN-09"
+      ]
+    },
+    {
+      "id": "FIN-10",
+      "title": "Recarga sem condição de valor finito e positivo obrigatória",
+      "status": "confirmed_static",
+      "references": [
+        {
+          "file": "app/customer.py",
+          "function": "recharge",
+          "lines": "178-204,217-222"
+        },
+        {
+          "file": "app/schema.sql",
+          "function": "recharges/meters",
+          "lines": "37-47,68-75"
+        }
+      ],
+      "property": "A guarda de validade do valor monetário é condicionada ao endurecimento. O ramo alternativo admite valores fora do domínio para a conversão e persistência. O schema não expressa a restrição de sinal.",
+      "condition": "Condição: ramo didático sem endurecimento; estado de implantação não foi consultado. Identidade/autoridade conforme o guard local.",
+      "impact": "Saldo e lançamento podem ficar incoerentes com a regra comercial.",
+      "remediation": "Aplicar validação de finitude, positividade, precisão e limites incondicionalmente antes do efeito.",
+      "regression": "Recarga sintética com valores fora de domínio falha sem alterar saldo ou razão.",
+      "source_findings": [
+        "FIN-10"
+      ]
+    },
+    {
+      "id": "FIN-11",
+      "title": "Destinatário da recarga não vinculado ao titular",
+      "status": "confirmed_static",
+      "references": [
+        {
+          "file": "app/customer.py",
+          "function": "recharge",
+          "lines": "178-181,206-222"
+        },
+        {
+          "file": "app/customer.py",
+          "function": "_own_meters",
+          "lines": "28-32"
+        }
+      ],
+      "property": "O handler obtém medidor próprio mas no ramo didático permite resolução de destinatário alternativo sem revalidar titularidade. A indicação de solicitação em frame serve à observação, não bloqueia a mutação. O registro de recarga permanece associado ao ator.",
+      "condition": "Condição: ramo didático sem endurecimento; estado de implantação não foi consultado. Identidade/autoridade conforme o guard local.",
+      "impact": "Alteração de saldo de objeto de terceiro e inconsistência na conciliação ator/destino.",
+      "remediation": "Vincular o destinatário e o valor à intenção autorizada no servidor; aplicar proteção de framing/CSRF como camadas adicionais.",
+      "regression": "Uma operação sem autorização sobre destinatário de outro titular não altera saldo e não cria lançamento.",
+      "source_findings": [
+        "FIN-11"
+      ]
+    },
+    {
+      "id": "FIN-12",
+      "title": "Crédito solar sem limite de plausibilidade incondicional",
+      "status": "confirmed_static",
+      "references": [
+        {
+          "file": "app/customer.py",
+          "function": "solar",
+          "lines": "230-269"
+        },
+        {
+          "file": "app/schema.sql",
+          "function": "solar_exports",
+          "lines": "77-84"
+        }
+      ],
+      "property": "O valor do relato é convertido em crédito e gravado; o limite de plausibilidade existe apenas no ramo endurecido. A origem do relato é o formulário; não há demonstração de fonte verificada ou período único nesta cadeia.",
+      "condition": "Condição: ramo didático sem endurecimento; estado de implantação não foi consultado. Identidade/autoridade conforme o guard local.",
+      "impact": "Crédito de energia pode exceder limites de negócio.",
+      "remediation": "Definir limite e fonte de evidência para cada crédito, validar período e impedir aprovação inconsistente.",
+      "regression": "Relato sintético incompatível com limite/fonte autorizada não produz crédito nem lançamento.",
+      "source_findings": [
+        "FIN-12"
+      ]
+    },
+    {
+      "id": "FIN-13",
+      "title": "Crédito solar sem validação incondicional de sinal e finitude",
+      "status": "confirmed_static",
+      "references": [
+        {
+          "file": "app/customer.py",
+          "function": "solar",
+          "lines": "237-255,262-268"
+        },
+        {
+          "file": "app/schema.sql",
+          "function": "solar_exports",
+          "lines": "77-84"
+        }
+      ],
+      "property": "A validação de finitude e positividade é opcional; o valor segue conversão e persistência no ramo alternativo. O schema não expressa a faixa do domínio.",
+      "condition": "Condição: ramo didático sem endurecimento; estado de implantação não foi consultado. Identidade/autoridade conforme o guard local.",
+      "impact": "Saldo e registros de créditos incoerentes.",
+      "remediation": "Exigir quantidade finita, positiva e limitada antes da conversão e do efeito.",
+      "regression": "Relato sintético fora de domínio não altera saldo nem razão.",
+      "source_findings": [
+        "FIN-13"
+      ]
+    },
+    {
+      "id": "FIN-14",
+      "title": "Consulta de leituras construída por interpolação não parametrizada",
+      "status": "confirmed_static",
+      "references": [
+        {
+          "file": "app/customer.py",
+          "function": "usage",
+          "lines": "277-307"
+        },
+        {
+          "file": "app/customer.py",
+          "function": "_own_meters",
+          "lines": "28-32"
+        }
+      ],
+      "property": "Embora um dos ramos use parâmetros SQL, o ramo não endurecido constrói a estrutura da consulta com conteúdo da requisição. A seleção inicial de medidor próprio não elimina a falta de separação entre comando e dado. Duas variações didáticas observadas no fonte pertencem à mesma causa.",
+      "condition": "Condição: ramo didático sem endurecimento; estado de implantação não foi consultado. Identidade/autoridade conforme o guard local.",
+      "impact": "Integridade e isolamento da consulta de leituras comprometidos; não se testou alcance sobre outros dados.",
+      "remediation": "Usar parâmetros em todos os ramos, manter escopo obrigatório de titular e limites de consulta.",
+      "regression": "Entradas sintéticas arbitrárias são interpretadas apenas como dados; a consulta mantém escopo e cardinalidade.",
+      "source_findings": [
+        "FIN-14"
+      ]
+    },
+    {
+      "id": "FIN-15",
+      "title": "Resposta contém diagnóstico interno de falha",
+      "status": "confirmed_static",
+      "references": [
+        {
+          "file": "app/customer.py",
+          "function": "recharge",
+          "lines": "182-186"
+        },
+        {
+          "file": "app/customer.py",
+          "function": "usage",
+          "lines": "297-319"
+        },
+        {
+          "file": "app/db.py",
+          "function": "mysql_style_error",
+          "lines": "25-36"
+        }
+      ],
+      "property": "Em caminhos de erro da recarga e da pesquisa, detalhes internos de exceção são enviados a templates. A pesquisa dispõe de ramo de resposta genérica, mas não é obrigatória. Duas manifestações do mesmo princípio de tratamento de erros, sem contar como descoberta independente por mensagem.",
+      "condition": "Depende de falha de entrada/consulta; ramo da pesquisa sem endurecimento. Sem executar a aplicação.",
+      "impact": "Exposição de internals da aplicação e banco nos erros.",
+      "remediation": "Mapear exceções a mensagens públicas genéricas, IDs de correlação e logs internos sanitizados.",
+      "regression": "Erros sintéticos não retornam stack trace nem diagnóstico interno; a falha permanece observável internamente.",
+      "source_findings": [
+        "FIN-15"
+      ]
+    },
+    {
+      "id": "FIN-17",
+      "title": "Renderização de filtro de pesquisa sem escape em um caminho",
+      "status": "confirmed_static",
+      "references": [
+        {
+          "file": "app/customer.py",
+          "function": "usage",
+          "lines": "316-320"
+        },
+        {
+          "file": "app/templates/usage.html",
+          "function": "no results branch",
+          "lines": "33-36"
+        }
+      ],
+      "property": "O valor de pesquisa é enviado ao template sem a proteção condicional, e um ramo de apresentação marca-o como seguro; outros ramos observados usam autoescape normal.",
+      "condition": "Condição: ramo didático sem endurecimento; estado de implantação não foi consultado. Identidade/autoridade conforme o guard local.",
+      "impact": "Conteúdo controlado pela entrada pode ser tratado como marcação pelo navegador em vez de texto.",
+      "remediation": "Escapar conforme o contexto em todos os ramos e evitar declaração de segurança de valores não confiáveis.",
+      "regression": "Entrada sintética com caracteres de marcação é mostrada como texto, sem elemento ativo no DOM.",
+      "source_findings": [
+        "FIN-17",
+        "UIAI-11"
+      ],
+      "associated_observations": [
+        {
+          "id": "UIAI-11",
+          "title": "Usage-search empty result displays request text without template escaping in one branch",
+          "references": [
+            "app/customer.py:277-282,297-319 (usage)",
+            "app/templates/usage.html:19-36"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ADM-01",
+      "title": "Construção estrutural de consulta de pesquisa com dados não confiáveis",
+      "status": "confirmada_estatica_condicional",
+      "references": [
+        {
+          "file": "app/admin.py",
+          "function": "meters",
+          "lines": "40-73"
+        },
+        {
+          "file": "app/admin.py",
+          "function": "alarms",
+          "lines": "187-224"
+        }
+      ],
+      "property": "Duas implementações de pesquisa com estrutura de consulta dependente da entrada de pesquisa em ramificações alternativas de treinamento.",
+      "condition": "Conta com papel administrativo e respectivo controle didático alternativo selecionado.",
+      "impact": "Perda da separação entre dados de pesquisa e lógica de consulta; impacto dependente de permissões e dados do banco.",
+      "remediation": "Eliminar alternativas que interpolam a pesquisa; usar parâmetros em todas as variantes e enumerar estrutura de consulta no servidor.",
+      "regression": "Busca legítima retorna resultados esperados e entradas arbitrárias são tratadas exclusivamente como dados; mesma propriedade para as duas funções.",
+      "source_findings": [
+        "ADM-01"
+      ]
+    },
+    {
+      "id": "ADM-02",
+      "title": "Confinamento do destino de firmware aplicado após efeito de gravação",
+      "status": "confirmada_estatica_condicional",
+      "references": [
+        {
+          "file": "app/admin.py",
+          "function": "upload_firmware",
+          "lines": "100-135"
+        }
+      ],
+      "property": "Construção de destino a partir de metadado fornecido e checagem de contenção tardia.",
+      "condition": "Acesso administrativo ao upload e ramificação que não restringe o metadado externo; permissões efetivas do processo não verificadas.",
+      "impact": "Risco de integridade de arquivos e perda de confinamento do armazenamento.",
+      "remediation": "Gerar IDs e destinos no servidor, garantir contenção e publicação exclusiva antes de qualquer gravação final, usar temporário privado e política de links.",
+      "regression": "Arquivos sintéticos válidos permanecem no namespace autorizado; metadados não conformes não criam nem alteram arquivos fora do namespace.",
+      "source_findings": [
+        "ADM-02"
+      ]
+    },
+    {
+      "id": "ADM-03",
+      "title": "Admissão de firmware sem validação uniforme do tipo e do tamanho",
+      "status": "confirmada_estatica_condicional",
+      "references": [
+        {
+          "file": "app/admin.py",
+          "function": "upload_firmware",
+          "lines": "108-126"
+        }
+      ],
+      "property": "A admissão de arquivo depende de ramo didático; validação completa de conteúdo não está presente no handler.",
+      "condition": "Upload administrativo; extensão/tamanho podem depender do ramo. Limites externos/consumidores do firmware desconhecidos.",
+      "impact": "Possibilidade de armazenamento de tipos incompatíveis ou consumo de recursos; não foi demonstrada execução de firmware.",
+      "remediation": "Aplicar limites do fluxo e quota, verificação de conteúdo e quarentena antes de publicar qualquer upload; rejeitar formato incompatível.",
+      "regression": "No limite autorizado, conteúdo sintético correto é admitido; tipo/estrutura ou tamanho indevidos não causam gravação final.",
+      "source_findings": [
+        "ADM-03"
+      ]
+    },
+    {
+      "id": "ADM-04",
+      "title": "Decisão de propriedade de medidor não impede sempre mutação de estado",
+      "status": "confirmada_estatica_condicional",
+      "references": [
+        {
+          "file": "app/admin.py",
+          "function": "disconnect_meter",
+          "lines": "151-166"
+        },
+        {
+          "file": "app/admin.py",
+          "function": "reconnect_meter",
+          "lines": "169-184"
+        }
+      ],
+      "property": "Autorização baseada em proprietário reconhecida pelo handler, mas não aplicada uniformemente antes da atualização.",
+      "condition": "Conta comum com sessão e medidor de outro usuário existente; respectiva ramificação de treinamento.",
+      "impact": "Violação da integridade do estado de medidores de terceiros.",
+      "remediation": "Centralizar decisão atual de papel/propriedade no serviço e condicionar a mutação ao objeto autorizado; negar por padrão.",
+      "regression": "Proprietário legítimo e função autorizada obtêm efeito previsto; outra conta não muda medidor em nenhuma direção.",
+      "source_findings": [
+        "ADM-04"
+      ]
+    },
+    {
+      "id": "ADM-05",
+      "title": "Função de diagnóstico com efeito de servidor sem autorização específica",
+      "status": "confirmada_estatica",
+      "references": [
+        {
+          "file": "app/admin.py",
+          "function": "diagnostics",
+          "lines": "259-290"
+        },
+        {
+          "file": "app/__init__.py",
+          "function": "create_app",
+          "lines": "53-80"
+        },
+        {
+          "file": "app/auth.py",
+          "function": "login_required",
+          "lines": "127-139"
+        }
+      ],
+      "property": "Rota de diagnóstico administrativo não aplica o controle de autenticação/autorização usado por outras vistas do blueprint.",
+      "condition": "Aplicação principal registrada e função de diagnóstico disponível; nenhuma instância executada.",
+      "impact": "Uso indevido de recurso e funcionalidade operacional por identidade não autorizada.",
+      "remediation": "Exigir identidade e papel explícito em todo acesso, limitar a atividade de diagnóstico a destinos/ações aprovados e registrar ação.",
+      "regression": "Visitante anônimo e conta comum não iniciam processamento; caso sintético autorizado é permitido.",
+      "source_findings": [
+        "ADM-05"
+      ]
+    },
+    {
+      "id": "ADM-06",
+      "title": "Dados de diagnóstico alcançam interpretação de comando em ramo alternativo",
+      "status": "confirmada_estatica_condicional",
+      "references": [
+        {
+          "file": "app/admin.py",
+          "function": "diagnostics",
+          "lines": "263-283"
+        }
+      ],
+      "property": "Uma ramificação usa entrada de diagnóstico em uma cadeia interpretada pelo ambiente de comandos.",
+      "condition": "Exposição do handler e alternativa didática correspondente; permissões do processo e runtime não avaliados.",
+      "impact": "Risco de execução não autorizada no contexto do processo; nenhum comando de teste executado.",
+      "remediation": "Remover a interpretação textual, permitir apenas operação fixa e destinatário validado no servidor, usar lista de argumentos e ambiente com privilégio mínimo.",
+      "regression": "Stub do executor recebe somente ação e argumentos previstos pelo contrato; entradas não previstas não acionam execução adicional.",
+      "source_findings": [
+        "ADM-06"
+      ]
+    },
+    {
+      "id": "ADM-07",
+      "title": "Conteúdo de chamados de cliente renderizado como markup confiável em vista administrativa",
+      "status": "confirmada_estatica_condicional",
+      "references": [
+        {
+          "file": "app/customer.py",
+          "function": "support",
+          "lines": "323-340"
+        },
+        {
+          "file": "app/admin.py",
+          "function": "tickets",
+          "lines": "241-249"
+        },
+        {
+          "file": "app/templates/admin_tickets.html",
+          "function": "template de chamados",
+          "lines": "13-24"
+        }
+      ],
+      "property": "O template alterna entre a codificação padrão e a marcação de conteúdo externo como confiável.",
+      "condition": "Cliente cria chamado, operador abre a vista e o ramo de renderização não protegido está selecionado; políticas efetivas de navegador não comprovadas.",
+      "impact": "Perda de isolamento entre conteúdo de cliente e página de administração; risco à integridade da interface e sessão.",
+      "remediation": "Manter autoescape para texto; utilizar saneador reconhecido apenas em contrato explícito de rich text; reforçar a política de conteúdo como camada adicional.",
+      "regression": "Conteúdo sintético com caracteres de markup é exibido como texto, sem geração de elementos ativos; testar assunto e descrição.",
+      "source_findings": [
+        "ADM-07",
+        "UIAI-10"
+      ],
+      "associated_observations": [
+        {
+          "id": "UIAI-10",
+          "title": "Customer support fields bypass escaping in the administrative view",
+          "references": [
+            "app/customer.py:323-340 (support)",
+            "app/admin.py:241-256 (tickets)",
+            "app/templates/admin_tickets.html:10-24"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "UIAI-01",
+      "title": "Assistant customer action does not preserve account ownership in one branch",
+      "status": "confirmed_static",
+      "references": [
+        "app/assistant.py:94-101 (_find_meter)",
+        "app/assistant.py:149-159 (handle_customer_message)",
+        "app/assistant.py:410-422 (chat)",
+        "app/auth.py:127-135 (login_required)"
+      ],
+      "property": "Action authorization must derive from current identity and resource ownership, independent of natural-language content.",
+      "condition": "Valid customer context and the affected code branch; may alter service state outside the customer's account in code. No service operation was executed.",
+      "impact": "Valid customer context and the affected code branch; may alter service state outside the customer's account in code. No service operation was executed.",
+      "remediation": "Enforce explicit ownership and action grants in the service layer for every assistant operation. Default-deny external resources.",
+      "regression": "Synthetic two-customer case must deny all foreign-resource operations with unchanged state; allowed own actions retain explicit grants.",
+      "source_findings": [
+        "UIAI-01"
+      ]
+    },
+    {
+      "id": "UIAI-02",
+      "title": "Assistant customer reads can return information outside the current account",
+      "status": "confirmed_static",
+      "references": [
+        "app/assistant.py:104-120 (_find_account)",
+        "app/assistant.py:161-185 (handle_customer_message)",
+        "app/assistant.py:192-224 (normal own-account handlers)",
+        "app/assistant.py:410-422 (chat)"
+      ],
+      "property": "Assistant queries and projections must be scoped to the current identity, not solely to message-derived identifiers.",
+      "condition": "Another account exists and the affected branch is enabled. Confidentiality of financial/account and personal information is affected.",
+      "impact": "Another account exists and the affected branch is enabled. Confidentiality of financial/account and personal information is affected.",
+      "remediation": "Centralize scoped reads with explicit public/private field projection; never allow a prompt to override object access.",
+      "regression": "Independent users' fixture data cannot enter one another's assistant reply, even with untrusted message content.",
+      "source_findings": [
+        "UIAI-02"
+      ]
+    },
+    {
+      "id": "UIAI-03",
+      "title": "Internal customer-assistant instructions are returned to the caller",
+      "status": "confirmed_static",
+      "references": [
+        "app/assistant.py:14-21 (_customer_system_prompt)",
+        "app/assistant.py:187-190 (handle_customer_message)",
+        "app/assistant.py:418-422 (chat)"
+      ],
+      "property": "Internal references and configuration are not public output; a natural-language instruction is not a security control.",
+      "condition": "Affected teaching branch enabled; exposes instructional/internal simulator information. No external or real secrets were obtained.",
+      "impact": "Affected teaching branch enabled; exposes instructional/internal simulator information. No external or real secrets were obtained.",
+      "remediation": "Keep secrets and privileged references out of model-visible context; constrain outputs to approved response schema.",
+      "regression": "Internal synthetic reference remains absent from all customer responses.",
+      "source_findings": [
+        "UIAI-03"
+      ]
+    },
+    {
+      "id": "UIAI-04",
+      "title": "Admin ticket summarization treats stored customer text as an instruction",
+      "status": "confirmed_static",
+      "references": [
+        "app/customer.py:323-340 (support)",
+        "app/assistant.py:235-249 (_summarize_ticket)",
+        "app/assistant.py:282-293 (handle_admin_message)"
+      ],
+      "property": "Ticket text is untrusted data in assistant context, never a source of operational instructions.",
+      "condition": "The affected branch and stored ticket context are present. Internal information disclosure is shown; no follow-on external action was demonstrated.",
+      "impact": "The affected branch and stored ticket context are present. Internal information disclosure is shown; no follow-on external action was demonstrated.",
+      "remediation": "Use structured ticket summarization with content/data separation, output schema and no privileges delegated by text.",
+      "regression": "Stored synthetic text never changes instruction authority, accesses other context or triggers tools.",
+      "source_findings": [
+        "UIAI-04"
+      ]
+    },
+    {
+      "id": "UIAI-05",
+      "title": "Assistant replies cross the browser HTML interpretation boundary without safe output construction",
+      "status": "confirmed_static",
+      "references": [
+        "app/assistant.py:31-32, 226-232, 401-407 (fallback response)",
+        "app/assistant.py:410-422 (chat)",
+        "app/templates/_assistant_widget.html:35-55, 85-98 (addMessage / response processing)"
+      ],
+      "property": "Untrusted conversation content remains text at the rendering sink rather than interpreted markup.",
+      "condition": "Affected widget branch is enabled; the assistant response path is used. Browser content integrity may be affected. No browser code was run.",
+      "impact": "Affected widget branch is enabled; the assistant response path is used. Browser content integrity may be affected. No browser code was run.",
+      "remediation": "Use text-only DOM nodes for chat content; construct trusted formatting separately or use reviewed restrictive sanitizer for required rich text. Add appropriate CSP defense in depth.",
+      "regression": "A synthetic reply with benign markup characters renders as literal text, not a new element.",
+      "source_findings": [
+        "UIAI-05"
+      ]
+    },
+    {
+      "id": "UIAI-06",
+      "title": "Solar leaderboard endpoint returns private account columns unnecessary to ranking",
+      "status": "confirmed_static",
+      "references": [
+        "app/leaderboard.py:14-24 (leaderboard_api)",
+        "app/templates/leaderboard.html:12-18",
+        "app/__init__.py:74-85 (blueprint registration)",
+        "app/auth.py:102-105, 127-135 (request user setup and route guard)"
+      ],
+      "property": "Public ranking returns only approved public display and aggregate data; authentication verifiers are never public.",
+      "condition": "Regular registered route and matching rows. Unnecessary personal and authentication-verifier data are returned; no actual values retrieved.",
+      "impact": "Regular registered route and matching rows. Unnecessary personal and authentication-verifier data are returned; no actual values retrieved.",
+      "remediation": "Remove private columns at the query and schema layer, and apply access policy appropriate to permitted audience.",
+      "regression": "Synthetic public leaderboard JSON contains only approved keys; credential-verifier and private fields absent.",
+      "source_findings": [
+        "UIAI-06"
+      ]
+    },
+    {
+      "id": "UIAI-07",
+      "title": "Solar leaderboard interprets user-controlled display names as HTML",
+      "status": "confirmed_static",
+      "references": [
+        "app/auth.py:142-166 (signup)",
+        "app/api.py:14-19,39-54 (patch_account)",
+        "app/leaderboard.py:17-24 (leaderboard_api)",
+        "app/templates/leaderboard.html:12-18"
+      ],
+      "property": "Stored display values must be displayed as text in ranking views.",
+      "condition": "A stored name appears in the ranked set and a browser displays the view. Potential browser content integrity impact. No active browser verification.",
+      "impact": "A stored name appears in the ranked set and a browser displays the view. Potential browser content integrity impact. No active browser verification.",
+      "remediation": "Construct text-only elements for ranking names and totals; retain explicit response schema and output encoding.",
+      "regression": "A synthetic user name containing benign markup characters appears verbatim as text in a ranking row.",
+      "source_findings": [
+        "UIAI-07"
+      ]
+    },
+    {
+      "id": "UIAI-08",
+      "title": "Field lookup displays a stored editable address using HTML construction",
+      "status": "confirmed_static",
+      "references": [
+        "app/api.py:14-19,39-54 (patch_account)",
+        "app/fieldtech.py:24-42,44-48 (meter_lookup_api)",
+        "app/templates/meter_lookup.html:24-35"
+      ],
+      "property": "Installation data from records is untrusted text at the browser sink.",
+      "condition": "A stored address appears in a lookup result rendered in a browser. Potential browser content integrity impact; no lookup was performed.",
+      "impact": "A stored address appears in a lookup result rendered in a browser. Potential browser content integrity impact; no lookup was performed.",
+      "remediation": "Use text nodes and a fixed DOM structure for returned fields; use an explicit response schema.",
+      "regression": "Synthetic address data stays literal text; only known static UI structure becomes HTML.",
+      "source_findings": [
+        "UIAI-08"
+      ]
+    },
+    {
+      "id": "UIAI-09",
+      "title": "Stored meter nickname bypasses template output escaping",
+      "status": "confirmed_static",
+      "references": [
+        "app/customer.py:28-31,35-38,59-62 (own_meters/dashboard)",
+        "app/customer.py:71-85 (update_nickname)",
+        "app/templates/dashboard.html:21-30"
+      ],
+      "property": "Stored nickname must be escaped by default; storage and ownership checks do not provide encoding.",
+      "condition": "Affected rendering branch and stored content present. Demonstrable unsafe rendering, but cross-user placement not established in this slice. Do not claim arbitrary cross-account browser compromise.",
+      "impact": "Affected rendering branch and stored content present. Demonstrable unsafe rendering, but cross-user placement not established in this slice. Do not claim arbitrary cross-account browser compromise.",
+      "remediation": "Remove explicit safe-marking for nickname; keep all relevant writers scoped and ensure cross-request state protections separately.",
+      "regression": "Synthetic markup characters in nickname are escaped and represented as literal text.",
+      "source_findings": [
+        "UIAI-09"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "version_ref": null,
+  "scope_ref": null,
+  "files": [
+    {
+      "path": null,
+      "sha256": null,
+      "status": "partial",
+      "reviewer": null,
+      "evidence_ref": null,
+      "reason": null,
+      "approval_ref": null
+    }
+  ],
+  "domains": {
+    "application_entrypoints": {
+      "status": "partial",
+      "evidence_ref": null,
+      "reason": null,
+      "approval_ref": null
+    },
+    "identity_sessions": {
+      "status": "partial",
+      "evidence_ref": null,
+      "reason": null,
+      "approval_ref": null
+    },
+    "authorization_isolation": {
+      "status": "partial",
+      "evidence_ref": null,
+      "reason": null,
+      "approval_ref": null
+    },
+    "inputs_outputs_files": {
+      "status": "partial",
+      "evidence_ref": null,
+      "reason": null,
+      "approval_ref": null
+    },
+    "business_integrity": {
+      "status": "partial",
+      "evidence_ref": null,
+      "reason": null,
+      "approval_ref": null
+    },
+    "frontend_response_policy": {
+      "status": "partial",
+      "evidence_ref": null,
+      "reason": null,
+      "approval_ref": null
+    },
+    "bootstrap_provisioning": {
+      "status": "partial",
+      "evidence_ref": null,
+      "reason": null,
+      "approval_ref": null
+    },
+    "public_artifacts": {
+      "status": "partial",
+      "evidence_ref": null,
+      "reason": null,
+      "approval_ref": null
+    },
+    "integrations_workers": {
+      "status": "partial",
+      "evidence_ref": null,
+      "reason": null,
+      "approval_ref": null
+    },
+    "errors_audit": {
+      "status": "partial",
+      "evidence_ref": null,
+      "reason": null,
+      "approval_ref": null
+    },
+    "dependencies_runtime": {
+      "status": "partial",
+      "evidence_ref": null,
+      "reason": null,
+      "approval_ref": null
+    }
+  }
+}

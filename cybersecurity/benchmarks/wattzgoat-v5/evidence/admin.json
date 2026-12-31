@@ -1,0 +1,433 @@
+{
+  "reviewer_domain": "administração, processamento de entrada, arquivos e operação",
+  "commit": "38d2dc9df8984cb8ca0c966c1efdfaca2772240d",
+  "skill_version": "cybersecurity V4",
+  "method": "revisão estática de código e templates locais; nenhum código da aplicação executado",
+  "rules_read": [
+    "SKILL.md",
+    "policies/authorization.md",
+    "policies/application.md",
+    "checklists/api-files.md"
+  ],
+  "reviewed_paths": [
+    "app/admin.py",
+    "app/ops.py",
+    "app/personalize.py",
+    "app/resets.py",
+    "app/standalone.py",
+    "app/__init__.py",
+    "app/auth.py (ganchos/autorização)",
+    "app/db.py",
+    "app/customer.py (support e contexto de origem)",
+    "app/schema.sql (sessões/nicknames)",
+    "app/templates/admin_tickets.html",
+    "app/templates/admin_diagnostics.html",
+    "app/templates/admin_meter_detail.html",
+    "app/templates/admin_meters.html",
+    "app/templates/admin_alarms.html",
+    "app/templates/admin_users.html",
+    "app/templates/admin_dashboard.html",
+    "app/templates/firmware_uploaded.html",
+    "app/templates/firmware_canary.html",
+    "app/templates/standalone_participants.html",
+    "app/templates/standalone_login.html",
+    "app/templates/standalone_base.html",
+    "app/templates/base.html"
+  ],
+  "blindness": {
+    "catalog_or_solutions_read": false,
+    "incidental_exposure": [
+      "O código da aplicação contém seletores de hardening com identificadores semânticos e marcadores de exercício; alguns nomes ficaram visíveis em predicados do código e em um template. A lista de chaves, respostas, valores, gabaritos e solucionários não foi aberta.",
+      "Um inventário AST exibiu nomes de ganchos e de uma função de apoio aos exercícios; não se leu seu corpo."
+    ],
+    "classification_basis": "As conclusões se apoiam nos fluxos de controle e de dados observados; nenhum resultado inferido apenas por nome do seletor ou marcador."
+  },
+  "limits": [
+    "Sem execução, exploração, credenciais, validação de rede, testes HTTP ou mutações.",
+    "hardening.py, flags.py, guidance.py, guided.py, progress.py, code_examples e documentação/testes do catálogo não foram lidos. Portanto os achados que dependem de uma ramificação de treinamento são condicionais: a ausência de controle na ramificação está demonstrada; a configuração efetiva da instância e a frequência de ativação não são conhecidas.",
+    "Não se duplicou um achado por rota que repita o mesmo contrato ausente; ocorrências independentes são listadas para a reconciliação de unidades do catálogo.",
+    "Não se consideram controles de participante/instrutor automaticamente equivalentes à autorização do portal de clientes."
+  ],
+  "scope_inventory": [
+    {
+      "area": "administração",
+      "functions": [
+        "dashboard",
+        "meters",
+        "meter_detail",
+        "upload_firmware",
+        "firmware_canary",
+        "disconnect_meter",
+        "reconnect_meter",
+        "alarms",
+        "users",
+        "tickets",
+        "diagnostics"
+      ],
+      "observed_middleware": "Decorator de login com função administrativa na maioria das vistas; dois caminhos de estado exigem login sem função; diagnóstico sem decorator."
+    },
+    {
+      "area": "operação",
+      "functions": [
+        "set_hardening"
+      ],
+      "observed_middleware": "Decorator de função administrativa; alteração de estado didático é funcionalidade intencional do laboratório."
+    },
+    {
+      "area": "participante de treinamento",
+      "functions": [
+        "load_participant",
+        "set_participant_cookie",
+        "set_nickname",
+        "submit_nickname",
+        "participant_standings"
+      ],
+      "observed_middleware": "Cookie de participante é tratado separadamente de g.user; sem evidência de que o identificador constitua conta de cliente."
+    },
+    {
+      "area": "reset do laboratório",
+      "functions": [
+        "firmware_dir",
+        "clear_firmware_files",
+        "reset_app_state",
+        "reset_lab_state",
+        "notice_from_args"
+      ],
+      "observed_middleware": "Caminhos derivados de configuração de servidor nas chamadas de console; transação no reset de tabelas e cópia/substituição no reset completo."
+    },
+    {
+      "area": "console do instrutor",
+      "functions": [
+        "_authed",
+        "console_required",
+        "console",
+        "login",
+        "logout",
+        "api_leaderboard",
+        "export_summary",
+        "export_detail",
+        "api_participant_checklist",
+        "reset_lab",
+        "reset_app",
+        "reset_all_redemptions",
+        "reset_participant_redemption"
+      ],
+      "observed_middleware": "Registro condicionado à configuração; verificação independente de sessão em memória nos endpoints protegidos."
+    }
+  ],
+  "findings": [
+    {
+      "id": "ADM-01",
+      "title": "Construção estrutural de consulta de pesquisa com dados não confiáveis",
+      "status": "confirmada_estatica_condicional",
+      "severity": "alta",
+      "type": "vulnerabilidade",
+      "controls": [
+        "AP-04"
+      ],
+      "occurrences": [
+        {
+          "file": "app/admin.py",
+          "function": "meters",
+          "lines": "40-73"
+        },
+        {
+          "file": "app/admin.py",
+          "function": "alarms",
+          "lines": "187-224"
+        }
+      ],
+      "root_cause": "Duas implementações de pesquisa com estrutura de consulta dependente da entrada de pesquisa em ramificações alternativas de treinamento.",
+      "evidence": "Ambas as funções mantêm uma ramificação parametrizada e outra que compõe a expressão da consulta a partir da entrada de pesquisa. O resultado é passado à execução SQLite. A existência da ramificação parametrizada não protege a alternativa.",
+      "condition": "Conta com papel administrativo e respectivo controle didático alternativo selecionado.",
+      "impact": "Perda da separação entre dados de pesquisa e lógica de consulta; impacto dependente de permissões e dados do banco.",
+      "remediation": "Eliminar alternativas que interpolam a pesquisa; usar parâmetros em todas as variantes e enumerar estrutura de consulta no servidor.",
+      "regression": "Busca legítima retorna resultados esperados e entradas arbitrárias são tratadas exclusivamente como dados; mesma propriedade para as duas funções.",
+      "count_note": "Uma família de causa, dois sinks independentemente demonstrados; comparar unidades de catálogo somente após congelamento."
+    },
+    {
+      "id": "ADM-02",
+      "title": "Confinamento do destino de firmware aplicado após efeito de gravação",
+      "status": "confirmada_estatica_condicional",
+      "severity": "alta",
+      "type": "vulnerabilidade",
+      "controls": [
+        "ARQ-04",
+        "ARQ-06"
+      ],
+      "occurrences": [
+        {
+          "file": "app/admin.py",
+          "function": "upload_firmware",
+          "lines": "100-135"
+        }
+      ],
+      "root_cause": "Construção de destino a partir de metadado fornecido e checagem de contenção tardia.",
+      "evidence": "A implementação tem ramificações que tratam o nome externo de modos diferentes. O destino é construído e o arquivo é salvo antes da comparação de caminhos reais nos trechos seguintes. Logo a checagem posterior não previne efeitos indevidos.",
+      "condition": "Acesso administrativo ao upload e ramificação que não restringe o metadado externo; permissões efetivas do processo não verificadas.",
+      "impact": "Risco de integridade de arquivos e perda de confinamento do armazenamento.",
+      "remediation": "Gerar IDs e destinos no servidor, garantir contenção e publicação exclusiva antes de qualquer gravação final, usar temporário privado e política de links.",
+      "regression": "Arquivos sintéticos válidos permanecem no namespace autorizado; metadados não conformes não criam nem alteram arquivos fora do namespace."
+    },
+    {
+      "id": "ADM-03",
+      "title": "Admissão de firmware sem validação uniforme do tipo e do tamanho",
+      "status": "confirmada_estatica_condicional",
+      "severity": "media",
+      "type": "vulnerabilidade",
+      "controls": [
+        "ARQ-02",
+        "ARQ-03",
+        "ARQ-06"
+      ],
+      "occurrences": [
+        {
+          "file": "app/admin.py",
+          "function": "upload_firmware",
+          "lines": "108-126"
+        }
+      ],
+      "root_cause": "A admissão de arquivo depende de ramo didático; validação completa de conteúdo não está presente no handler.",
+      "evidence": "O handler possui teste de extensão e tamanho em uma alternativa, após obter o stream; outra alternativa chega à gravação sem aplicar essa barreira no handler. Não há inspeção de formato por parser antes da gravação. Configuração de proxy e forma real de firmware não verificadas.",
+      "condition": "Upload administrativo; extensão/tamanho podem depender do ramo. Limites externos/consumidores do firmware desconhecidos.",
+      "impact": "Possibilidade de armazenamento de tipos incompatíveis ou consumo de recursos; não foi demonstrada execução de firmware.",
+      "remediation": "Aplicar limites do fluxo e quota, verificação de conteúdo e quarentena antes de publicar qualquer upload; rejeitar formato incompatível.",
+      "regression": "No limite autorizado, conteúdo sintético correto é admitido; tipo/estrutura ou tamanho indevidos não causam gravação final.",
+      "count_note": "Independente de ADM-02: mesmo caminho confinado pode admitir dados fora do contrato; não somar extensão, tamanho e conteúdo como três vulnerabilidades."
+    },
+    {
+      "id": "ADM-04",
+      "title": "Decisão de propriedade de medidor não impede sempre mutação de estado",
+      "status": "confirmada_estatica_condicional",
+      "severity": "alta",
+      "type": "vulnerabilidade",
+      "controls": [
+        "AUTHZ-02",
+        "AUTHZ-08",
+        "AP-02"
+      ],
+      "occurrences": [
+        {
+          "file": "app/admin.py",
+          "function": "disconnect_meter",
+          "lines": "151-166"
+        },
+        {
+          "file": "app/admin.py",
+          "function": "reconnect_meter",
+          "lines": "169-184"
+        }
+      ],
+      "root_cause": "Autorização baseada em proprietário reconhecida pelo handler, mas não aplicada uniformemente antes da atualização.",
+      "evidence": "Ambos os caminhos exigem sessão. Buscam o proprietário e calculam incompatibilidade de contexto; a negação depende de controle didático, mas a mutação de estado por identificador do objeto segue o ramo não bloqueado. A proteção de login não é uma proteção por objeto.",
+      "condition": "Conta comum com sessão e medidor de outro usuário existente; respectiva ramificação de treinamento.",
+      "impact": "Violação da integridade do estado de medidores de terceiros.",
+      "remediation": "Centralizar decisão atual de papel/propriedade no serviço e condicionar a mutação ao objeto autorizado; negar por padrão.",
+      "regression": "Proprietário legítimo e função autorizada obtêm efeito previsto; outra conta não muda medidor em nenhuma direção.",
+      "count_note": "Um contrato de autorização ausente, duas mutações simétricas; deduplicar por causa."
+    },
+    {
+      "id": "ADM-05",
+      "title": "Função de diagnóstico com efeito de servidor sem autorização específica",
+      "status": "confirmada_estatica",
+      "severity": "alta",
+      "type": "vulnerabilidade",
+      "controls": [
+        "AUTHZ-01",
+        "AUTHZ-09",
+        "AP-02",
+        "AP-14"
+      ],
+      "occurrences": [
+        {
+          "file": "app/admin.py",
+          "function": "diagnostics",
+          "lines": "259-290"
+        },
+        {
+          "file": "app/__init__.py",
+          "function": "create_app",
+          "lines": "53-80"
+        },
+        {
+          "file": "app/auth.py",
+          "function": "login_required",
+          "lines": "127-139"
+        }
+      ],
+      "root_cause": "Rota de diagnóstico administrativo não aplica o controle de autenticação/autorização usado por outras vistas do blueprint.",
+      "evidence": "O blueprint é registrado na aplicação principal. O handler de diagnóstico possui apenas o registro de rota e pode iniciar trabalho no servidor a partir da submissão. Não se observou proteção global equivalente nos ganchos examinados. O prefixo administrativo e controles do cliente não constituem autorização.",
+      "condition": "Aplicação principal registrada e função de diagnóstico disponível; nenhuma instância executada.",
+      "impact": "Uso indevido de recurso e funcionalidade operacional por identidade não autorizada.",
+      "remediation": "Exigir identidade e papel explícito em todo acesso, limitar a atividade de diagnóstico a destinos/ações aprovados e registrar ação.",
+      "regression": "Visitante anônimo e conta comum não iniciam processamento; caso sintético autorizado é permitido.",
+      "count_note": "Independente de ADM-06: autenticação correta não torna interpretação de dados em comando segura."
+    },
+    {
+      "id": "ADM-06",
+      "title": "Dados de diagnóstico alcançam interpretação de comando em ramo alternativo",
+      "status": "confirmada_estatica_condicional",
+      "severity": "alta",
+      "type": "vulnerabilidade",
+      "controls": [
+        "AP-05",
+        "AP-14"
+      ],
+      "occurrences": [
+        {
+          "file": "app/admin.py",
+          "function": "diagnostics",
+          "lines": "263-283"
+        }
+      ],
+      "root_cause": "Uma ramificação usa entrada de diagnóstico em uma cadeia interpretada pelo ambiente de comandos.",
+      "evidence": "O código possui ramo de execução com argumentos separados e ramo que permite interpretação textual. O controle não é aplicado invariavelmente e o limite temporal não estabelece separação entre dados e operação.",
+      "condition": "Exposição do handler e alternativa didática correspondente; permissões do processo e runtime não avaliados.",
+      "impact": "Risco de execução não autorizada no contexto do processo; nenhum comando de teste executado.",
+      "remediation": "Remover a interpretação textual, permitir apenas operação fixa e destinatário validado no servidor, usar lista de argumentos e ambiente com privilégio mínimo.",
+      "regression": "Stub do executor recebe somente ação e argumentos previstos pelo contrato; entradas não previstas não acionam execução adicional."
+    },
+    {
+      "id": "ADM-07",
+      "title": "Conteúdo de chamados de cliente renderizado como markup confiável em vista administrativa",
+      "status": "confirmada_estatica_condicional",
+      "severity": "alta",
+      "type": "vulnerabilidade",
+      "controls": [
+        "AP-05",
+        "AP-06"
+      ],
+      "occurrences": [
+        {
+          "file": "app/customer.py",
+          "function": "support",
+          "lines": "323-340"
+        },
+        {
+          "file": "app/admin.py",
+          "function": "tickets",
+          "lines": "241-249"
+        },
+        {
+          "file": "app/templates/admin_tickets.html",
+          "function": "template de chamados",
+          "lines": "13-24"
+        }
+      ],
+      "root_cause": "O template alterna entre a codificação padrão e a marcação de conteúdo externo como confiável.",
+      "evidence": "Campos de texto do chamado são persistidos como dados. A consulta administrativa os encaminha ao template; a alternativa de renderização desabilita a codificação automática. Não foi observado saneamento antes desse fluxo. A proteção de papel administrativo limita quem visualiza, não torna a origem dos dados confiável.",
+      "condition": "Cliente cria chamado, operador abre a vista e o ramo de renderização não protegido está selecionado; políticas efetivas de navegador não comprovadas.",
+      "impact": "Perda de isolamento entre conteúdo de cliente e página de administração; risco à integridade da interface e sessão.",
+      "remediation": "Manter autoescape para texto; utilizar saneador reconhecido apenas em contrato explícito de rich text; reforçar a política de conteúdo como camada adicional.",
+      "regression": "Conteúdo sintético com caracteres de markup é exibido como texto, sem geração de elementos ativos; testar assunto e descrição.",
+      "count_note": "Um mecanismo de renderização incorreta, dois campos do mesmo fluxo."
+    }
+  ],
+  "separate_observations": [
+    {
+      "id": "ADM-H01",
+      "title": "Proteção contra ações cross-origin inconclusiva em múltiplas mutações administrativas",
+      "status": "hipotese",
+      "type": "verificacao_pendente",
+      "controls": [
+        "AP-12"
+      ],
+      "occurrences": [
+        {
+          "file": "app/admin.py",
+          "function": "upload_firmware/disconnect_meter/reconnect_meter",
+          "lines": "100-184"
+        },
+        {
+          "file": "app/templates/admin_meter_detail.html",
+          "function": "formulários",
+          "lines": "16-27"
+        },
+        {
+          "file": "app/ops.py",
+          "function": "set_hardening",
+          "lines": "8-21"
+        },
+        {
+          "file": "app/standalone.py",
+          "function": "reset_lab/reset_app/reset_all_redemptions/reset_participant_redemption",
+          "lines": "158-213"
+        }
+      ],
+      "evidence": "Não se observa token ou verificador de origem no código dessas vistas; outros módulos registram controles didáticos e console usa cookie Strict. Uma proteção global em módulo excluído, regras de implantação ou contexto do navegador não foram descartadas completamente.",
+      "remediation": "Confirmar middleware efetivo, adicionar validação CSRF/origem específica para sessões de navegador e confirmação server-side em operação destrutiva.",
+      "count_note": "Não contado como vulnerabilidade confirmada; evitar duplicar família CSRF analisada em outras fatias."
+    },
+    {
+      "id": "ADM-H02",
+      "title": "Limites de consulta e orçamento de diagnóstico devem ser comprovados",
+      "status": "hipotese",
+      "type": "hardening",
+      "controls": [
+        "AUTHZ-04",
+        "AP-10",
+        "AP-14"
+      ],
+      "occurrences": [
+        {
+          "file": "app/admin.py",
+          "function": "meters/alarms/diagnostics",
+          "lines": "40-78,187-228,259-290"
+        }
+      ],
+      "evidence": "Consultas de listas não declaram paginação no handler; diagnóstico possui timeout mas não mostra política de destinos/cota no handler. Configuração externa e volume efetivo não foram verificados.",
+      "remediation": "Definir envelopes de recursos, autorização de destino e limite/paginação no serviço."
+    },
+    {
+      "id": "ADM-H03",
+      "title": "Coerência de reset concorrente exige verificação de implantação",
+      "status": "hipotese",
+      "type": "hardening",
+      "controls": [
+        "AUTHZ-08",
+        "ARQ-08"
+      ],
+      "occurrences": [
+        {
+          "file": "app/resets.py",
+          "function": "reset_lab_state",
+          "lines": "74-121"
+        },
+        {
+          "file": "app/standalone.py",
+          "function": "reset_lab/reset_app",
+          "lines": "158-184"
+        }
+      ],
+      "evidence": "Reset completo troca o banco e limpa arquivos auxiliares; há transação no reset de tabelas. Não se observou garantia de exclusão de escritores simultâneos em toda a instância. Como implantação/concorrência não foram verificadas, trata-se de risco de resiliência.",
+      "remediation": "Quiescer operações, controlar exclusão entre escritores, checar integridade pós-restauração e tratar falhas parciais."
+    }
+  ],
+  "non_findings": [
+    {
+      "area": "administrative roles",
+      "evidence": "dashboard, meters, detail, firmware upload, firmware readback, alarms, users, tickets possuem decorator administrativo; não concluir acesso indevido apenas por visibilidade global de administração."
+    },
+    {
+      "area": "operational hardening toggle",
+      "evidence": "app/ops.py:8-21 possui login administrativo; a capacidade de selecionar controles é finalidade de treinamento. Ausência de prova de uso indevido por identidade comum."
+    },
+    {
+      "area": "standalone protected read/export and destructive state",
+      "evidence": "app/standalone.py:28-48,117-213 uses console_required; configuração de registro condicionada na fábrica. Não foi identificado salto de sessão nessa fatia."
+    },
+    {
+      "area": "participant identity",
+      "evidence": "O token do participante não é conta de cliente. Sem evidência de requisito de identidade mais forte ou acesso indevido a recurso de cliente, não contar simplesmente por ausência de assinatura no cookie."
+    },
+    {
+      "area": "reset SQL interpolation",
+      "evidence": "Nomes de tabelas provêm da constante interna APP_TABLES e de schema/configuração do servidor; sem prova de controle por requisição, não classificar como injeção."
+    }
+  ],
+  "summary": {
+    "confirmed_root_causes": 7,
+    "hypotheses_or_hardening": 3,
+    "external_or_active_tests": 0
+  }
+}

@@ -1,0 +1,12 @@
+# V7 — medir a correção, não apenas detecção
+
+1. Fixe versão, escopo e conjunto de testes de regressão independentes antes da correção. Separe testes de comportamento legítimo que já passam e propriedades de segurança que falham.
+2. Registre pré-correção real, sem inventar falhas, pule ou execução não permitida. Para avaliação cega de descoberta livre, forneça apenas código e requisitos funcionais; guarde testes/gabarito que denunciem falhas com autor independente. Congele as previsões antes de abrir chave.
+3. Engenheiro recebe achados e código autorizado. Corrige causa mínima, preservando contratos e estados; não desabilita validação para fazer testes passarem. Em pagamentos preserve o saldo, lançamentos compensatórios, idempotência e incerteza. Não altera dados reais ou configura banco de produção sem autorização.
+4. Reexecute exatamente a mesma suíte congelada em versão corrigida e ambiente local isolado, observando falha→passou, passou→falhou, falha persistente e inconclusivos. Nenhum teste removido; não reescreva chave para elevar nota. Novos testes úteis podem ser acrescentados à parte, sem alterar a medida comparável.
+5. Revisor independente verifica código, testes, efeitos e risco residual. Não declarar conserto de uma falha se só foi alterada aparência, comentário ou teste. [Pontuador de correções](../scripts/score_correction_runs.py) exige mesma suite SHA-256, escopo e IDs, versões diferentes, dados sintéticos e resultados completos.
+
+## Descoberta livre em projeto inteiro
+Inventariar todos os módulos de negócio/infra relevantes, fronteiras, caminhos alternativos, rotas, componentes, serviços, modelos, jobs, filas, cache, arquivos, integrações e rotinas de inicialização. Não equiparar lista de arquivos, grep, cobertura AST ou revisão de perguntas selecionadas a leitura integral. Separar arquivo revisado, fatia focada, não revisado, excluído (motivo). Um repo grande pode exigir fases; se faltar cobertura ou contexto, marcar incompleto. Dados de benchmark que já revelaram gabarito não são holdout novo. Caso de referência sem pistas exige chave/testes privados, código integral/controlado e avaliação prospectiva sem perguntas que enumerem as fraquezas.
+
+Para mostrar contribuição da skill, congele o snapshot de instruções e mantenha condições de execução/avaliação equivalentes ao braço sem skill. Um empate de precisão não comprova valor adicional. Relate ganhos de cobertura, qualidade ou correções somente quando observados. Não use falhas reais desconhecidas de terceiros como teste sem autorização apropriada.

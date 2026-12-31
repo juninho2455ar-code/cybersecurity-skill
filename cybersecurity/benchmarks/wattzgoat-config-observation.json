@@ -1,0 +1,30 @@
+{
+  "source": "wattzgoat/wattzgoat-web",
+  "date_utc": "2026-12-24",
+  "mode": "public repository static configuration only",
+  "records": [
+    {
+      "file": "Dockerfile",
+      "github_blob_sha": "14e69db4178ca0b2d9f121f7882bf3c3ed6a6aba",
+      "sha256": "0363f643f3a432bb2c68631ec0246d6f6b224c2d6d405d0a1b07cca6f91a9cbe",
+      "source_url": "https://github.com/wattzgoat/wattzgoat-web/blob/main/Dockerfile",
+      "observations": 2,
+      "counts": {
+        "gap": 2
+      }
+    },
+    {
+      "file": "docker-compose.instructor.yml",
+      "github_blob_sha": "6d71695c7b2d1eb3cef6ad796fea630e6ad708f0",
+      "sha256": "47563a89fcece997d81e3d8842d93005bf3a0cf4061e17b6dc0f60dd6b903454",
+      "source_url": "https://github.com/wattzgoat/wattzgoat-web/blob/main/docker-compose.instructor.yml",
+      "observations": 8,
+      "counts": {
+        "pass": 2,
+        "gap": 4,
+        "inconclusive": 2
+      }
+    }
+  ],
+  "limitation": "Only explicit static hardening policies. No live host, image build, app code audit, vulnerability verification, deployment or external tests. Training app intentionally vulnerable."
+}

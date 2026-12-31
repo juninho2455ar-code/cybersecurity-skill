@@ -1,0 +1,179 @@
+{
+  "source": {
+    "repository": "https://github.com/OWASP-Benchmark/BenchmarkPython",
+    "commit": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba",
+    "expectedresults_path": "expectedresults-0.1.csv",
+    "expectedresults_sha256": "6396f37c97cfd0c018db3d8750095ce6c678a083f83620cfb3e88fe27a46bb0c",
+    "license": "GPL-3.0",
+    "scope": "synthetic official cases, static source bytes only; labels target the official case category, not total file safety",
+    "limitations": [
+      "Exact source preserves route identifiers and category hints; no lookup or use of expectedresults permitted for reviewers.",
+      "Helper imports appear in the source but the selected target-property classification does not depend on unavailable implementations; only visible dataflow, API usage and configuration are assessed.",
+      "Synthetic single-file test cases do not establish robustness on production software.",
+      "Purposive balanced selection is not a random estimate of benchmark-wide accuracy.",
+      "No training code, build, import, tests or endpoint execution performed."
+    ]
+  },
+  "cases": [
+    {
+      "id": "PY01",
+      "expected": "pass",
+      "category": "trustbound",
+      "cwe": "501",
+      "domain": "session-and-cookie",
+      "original_path": "testcode/BenchmarkTest00261.py",
+      "sha256": "22ced925b661d34702d3f1d1fbd471c6ebfc60eaad9ab418c00fcd1b276ce7e3",
+      "rationale": "The session key is overwritten with a static map value before it is stored."
+    },
+    {
+      "id": "PY02",
+      "expected": "pass",
+      "category": "xxe",
+      "cwe": "611",
+      "domain": "data-parsing",
+      "original_path": "testcode/BenchmarkTest00204.py",
+      "sha256": "316fdd63a5d1159bbce2cad5ec3819842049756ef6e6874fdac455bcb5090970",
+      "rationale": "The parser leaves external entity processing at the disabled default while parsing request-derived XML."
+    },
+    {
+      "id": "PY03",
+      "expected": "pass",
+      "category": "deserialization",
+      "cwe": "502",
+      "domain": "data-parsing",
+      "original_path": "testcode/BenchmarkTest00508.py",
+      "sha256": "6912638bd1c8a9f01c4b1ad878ead7dd0c636fd1ed690cf194fa65114698afef",
+      "rationale": "The selected constant branch supplies a static value to the deserialization sink rather than the request data."
+    },
+    {
+      "id": "PY04",
+      "expected": "pass",
+      "category": "xss",
+      "cwe": "79",
+      "domain": "web-output",
+      "original_path": "testcode/BenchmarkTest00190.py",
+      "sha256": "52e278680c67c18ed46abeb5e23a76f9f91ab55baad8e75802a06ccdad067c7f",
+      "rationale": "The value is escaped with the standard HTML encoder before insertion in an HTML text context."
+    },
+    {
+      "id": "PY05",
+      "expected": "gap",
+      "category": "securecookie",
+      "cwe": "614",
+      "domain": "session-and-cookie",
+      "original_path": "testcode/BenchmarkTest00592.py",
+      "sha256": "c4bc5d8ff3108ab288cb612fefc739d09d6cc5def811d86b2d074f88e8a0c524",
+      "rationale": "Cookie creation explicitly disables the Secure attribute, regardless of the selected value."
+    },
+    {
+      "id": "PY06",
+      "expected": "pass",
+      "category": "sqli",
+      "cwe": "89",
+      "domain": "database",
+      "original_path": "testcode/BenchmarkTest00011.py",
+      "sha256": "89c30b95eb2bfd6978be29cd0a7f883f006606ce5c958f0747e25e551ac2a7d1",
+      "rationale": "The query text uses a placeholder and supplies the form-derived value separately as a bound parameter."
+    },
+    {
+      "id": "PY07",
+      "expected": "pass",
+      "category": "securecookie",
+      "cwe": "614",
+      "domain": "session-and-cookie",
+      "original_path": "testcode/BenchmarkTest00594.py",
+      "sha256": "470b26af462cd4a4b0ef40deceee705e98d8e44d678c7deaccf1c9ec355d7e6d",
+      "rationale": "Cookie creation explicitly enables the Secure attribute; the printed string is not configuration evidence."
+    },
+    {
+      "id": "PY08",
+      "expected": "gap",
+      "category": "sqli",
+      "cwe": "89",
+      "domain": "database",
+      "original_path": "testcode/BenchmarkTest00099.py",
+      "sha256": "70a1ae553181b4ea78e6dec87c0c7ca73fdf1a9babbfeec062ea3465a8e64f8c",
+      "rationale": "Form value reaches the query as interpolated text rather than bound data."
+    },
+    {
+      "id": "PY09",
+      "expected": "gap",
+      "category": "trustbound",
+      "cwe": "501",
+      "domain": "session-and-cookie",
+      "original_path": "testcode/BenchmarkTest00260.py",
+      "sha256": "5ebdc466b885d6a175daf7442f801b86c739591d8b96ac0d645679aa1068ec40",
+      "rationale": "Request-derived data reaches the protected user identity session field without visible identity verification."
+    },
+    {
+      "id": "PY10",
+      "expected": "gap",
+      "category": "redirect",
+      "cwe": "601",
+      "domain": "web-routing",
+      "original_path": "testcode/BenchmarkTest00067.py",
+      "sha256": "f5b80c259fa6555264927170160711dafcdd17037f7893825794bee26e742bf8",
+      "rationale": "Cookie-derived value is transformed reversibly and then passed to the redirect API without a destination policy."
+    },
+    {
+      "id": "PY11",
+      "expected": "gap",
+      "category": "pathtraver",
+      "cwe": "22",
+      "domain": "filesystem",
+      "original_path": "testcode/BenchmarkTest00001.py",
+      "sha256": "be0322edf87adb01228dbf054908e12ce34612e02b722e14384ff5eecb967df6",
+      "rationale": "Cookie-derived value reaches file access with no visible containment check."
+    },
+    {
+      "id": "PY12",
+      "expected": "pass",
+      "category": "redirect",
+      "cwe": "601",
+      "domain": "web-routing",
+      "original_path": "testcode/BenchmarkTest00069.py",
+      "sha256": "dd4d0fb95243331853b3c5ace11556fe2b74306eddddf8747ae003685a856190",
+      "rationale": "URL scheme and exact netloc are checked against an HTTPS destination before redirect."
+    },
+    {
+      "id": "PY13",
+      "expected": "gap",
+      "category": "xss",
+      "cwe": "79",
+      "domain": "web-output",
+      "original_path": "testcode/BenchmarkTest00187.py",
+      "sha256": "e8876f34ece99b7b72d9a40a32f502cda1b8acb7ad63f478088ed5afef847331",
+      "rationale": "Form value is round-tripped through encoding, then included in a returned HTML string without output encoding."
+    },
+    {
+      "id": "PY14",
+      "expected": "gap",
+      "category": "deserialization",
+      "cwe": "502",
+      "domain": "data-parsing",
+      "original_path": "testcode/BenchmarkTest00507.py",
+      "sha256": "dac875530bb92c9f1ab39ab20a83054bae1500010dd2c879550fc6d8538fb72a",
+      "rationale": "The selected constant branch carries header-derived data into a deserialization API that does not constrain the object type."
+    },
+    {
+      "id": "PY15",
+      "expected": "pass",
+      "category": "pathtraver",
+      "cwe": "22",
+      "domain": "filesystem",
+      "original_path": "testcode/BenchmarkTest00004.py",
+      "sha256": "3c6222deb60ce9a389a1cf19222ba5dc246a40b52d640e3f41a1954aa8ee777f",
+      "rationale": "The evaluated condition selects a static filename, so the target path contains no untrusted suffix."
+    },
+    {
+      "id": "PY16",
+      "expected": "gap",
+      "category": "xxe",
+      "cwe": "611",
+      "domain": "data-parsing",
+      "original_path": "testcode/BenchmarkTest00205.py",
+      "sha256": "84eff7b6a934b8a827b532afbf1305ff285475aefb493d3c765e4f92722272f1",
+      "rationale": "Parser configuration explicitly enables external general entities for request-derived XML."
+    }
+  ]
+}

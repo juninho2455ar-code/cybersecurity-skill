@@ -1,0 +1,164 @@
+control_id,rule_summary,reference,applicability,evidence_status
+AP-01,"Inventariar rotas, verbos, versões públicas/internas, eventos, resolvers e consumidores. Declarar proprietário e desligar versões sem suporte de forma planejada.",policies/application.md:9,to_assess,not_project_tested
+AP-02,"Toda ação protegida, inclusive consulta, exportação, download e tarefa, verifica identidade e permissão no servidor para operação, objeto e organização. Negação padrão. Validar novamente se contexto mudar.",policies/application.md:10,to_assess,not_project_tested
+AP-03,"Contrato de entrada explícito: tipo, campos, enumerações, limites, regras semânticas e tratamento de duplicatas. Não aceitar campos privilegiados em atualizações genéricas. Normalizar apenas conforme contrato, com decisões de identidade consistentes.",policies/application.md:11,to_assess,not_project_tested
+AP-04,"Dados usados para consultas são parâmetros, não estrutura de expressão ou identificadores livres. Operadores, ordenação e campos de seleção seguem enumerações. Para NoSQL manter construção controlada pelo servidor; evitar passar objetos do cliente como filtros.",policies/application.md:12,to_assess,not_project_tested
+AP-05,"Valores não confiáveis não se transformam em código, templates arbitrários ou comandos. Se operação de sistema for indispensável, ação e argumentos devem ser definidos por contrato, sem interpretação de shell, com identidade de processo restrita.",policies/application.md:13,to_assess,not_project_tested
+AP-06,"A saída é construída por schema com projeção explícita por público/papel; codificação e sanitização adequadas ao contexto de HTML, URL, atributos e outras renderizações. Não depender de filtragem na entrada para proteger apresentação.",policies/application.md:14,to_assess,not_project_tested
+AP-07,"Validar versão, media type, tamanho e estrutura de mensagem antes de processamento custoso. Formatos complexos só se necessários, com parsers mantidos e sem recursos externos indevidos; desabilitar extensões e desserialização de objetos ativos quando desnecessárias.",policies/application.md:15,to_assess,not_project_tested
+AP-08,"Endpoints retornam códigos coerentes e erros genéricos para o cliente com correlação interna. Exceções não concedem acesso nem simulam sucesso; entradas, tokens e stack traces não vazam.",policies/application.md:16,to_assess,not_project_tested
+AP-09,"Autorização interna e autenticação entre serviços usam identidades específicas e permissões mínimas. Evento de terceiro é entrada não confiável; integração valida contrato, contexto e procedência.",policies/application.md:17,to_assess,not_project_tested
+AP-10,"Limitar consumo por operação, com teto por conta/organização e orçamento agregado conforme risco; também tamanhos, lotes, páginas, queries custosas, jobs, conexões, resposta e armazenamento.",policies/application.md:18,to_assess,not_project_tested
+AP-11,"Operações econômicas/irreversíveis mantêm estado e transições no servidor, com idempotência persistente e tratamento explícito de repetição, concorrência e resultado desconhecido.",policies/application.md:19,to_assess,not_project_tested
+AP-12,"Definir política do browser: CORS mínimo por origem confiável, credenciais apenas se necessárias, proteção CSRF conforme autenticação, cabeçalhos de segurança coerentes com o conteúdo e sem depender deles para autorizar.",policies/application.md:20,to_assess,not_project_tested
+AP-13,"Cabeçalhos de identidade de rede/host só são confiáveis de proxies explicitamente autorizados; remover valores externos na borda e usar origem canônica configurada para URLs sensíveis. IP é sinal, não identidade única.",policies/application.md:21,to_assess,not_project_tested
+AP-14,"Destinos de saída restritos por funcionalidade, protocolo, porta e identidade; impor política também na rede, sem permitir acesso a segredos/serviços internos por serviços que tratam dados externos.",policies/application.md:22,to_assess,not_project_tested
+AP-15,"Timeouts totais e por etapa, cancelamento, fila limitada e retry finito com atraso e contrato de idempotência. Serviço crítico não concede o efeito se verificações falharem.",policies/application.md:23,to_assess,not_project_tested
+AP-16,"Logs de violação de contrato, negação e consumo anormal com correlação, código de motivo e contexto mínimo; limites e alertas sem registrar conteúdo ou credenciais.",policies/application.md:24,to_assess,not_project_tested
+ARQ-01,"Autorizar criação, leitura, substituição, exportação e exclusão no servidor; separar público/privado e tenant. Identificador opaco não equivale a autorização.",policies/application.md:54,to_assess,not_project_tested
+ARQ-02,"Permitir só formatos necessários; verificar declaração e conteúdo real por parser apropriado, além de dimensões, estrutura e quantidade conforme tipo; MIME informado e extensão não bastam.",policies/application.md:55,to_assess,not_project_tested
+ARQ-03,"Limite de bytes transmitidos e processados, contagem por lote, quota por usuário/organização, espaço e concorrência. Rejeitar excesso antes de alocação relevante; não confiar em Content-Length.",policies/application.md:56,to_assess,not_project_tested
+ARQ-04,Caminhos gerados pelo servidor; nomes recebidos apenas metadados tratados como dados; armazenamento privado não executável nem servido pelo origin principal; permissões mínimas.,policies/application.md:57,to_assess,not_project_tested
+ARQ-05,"ZIP/compactados: somente se necessários. Validar membros, tipo e destino, rejeitar links/objetos especiais e caminhos ambíguos, limitar tamanho expandido real, arquivos, profundidade, tempo e espaço. Não extrair parcialmente para o destino final.",policies/application.md:58,to_assess,not_project_tested
+ARQ-06,Ciclo de processamento: admissão → temporário/quarentena → validação/scan/processamento quando aplicável → publicação atômica ou estado que habilita acesso → limpeza. Estado intermediário é inacessível.,policies/application.md:59,to_assess,not_project_tested
+ARQ-07,"Download exige autorização atual ou URL temporária emitida após autorização, escopo de objeto/ação, validade mínima necessária e política de revogação. Conteúdo inseguro não deve ser renderizado como página da aplicação.",policies/application.md:60,to_assess,not_project_tested
+ARQ-08,"Retenção documentada, descarte de temporários e dados por política, metadados mínimos, backups coerentes com a classificação e restauração auditada.",policies/application.md:61,to_assess,not_project_tested
+ARQ-09,"Se scan, conversor ou verificador obrigatório não estiver disponível, conteúdo fica pendente/quarentenado; não publicado silenciosamente.",policies/application.md:62,to_assess,not_project_tested
+AUTHZ-01,Negação padrão e função/método,policies/authorization.md:24,to_assess,not_project_tested
+AUTHZ-02,"Isolamento por objeto, proprietário e organização",policies/authorization.md:29,to_assess,not_project_tested
+AUTHZ-03,Propriedades e escrita explícita,policies/authorization.md:34,to_assess,not_project_tested
+AUTHZ-04,"Consultas, listagens, lote, exportação e relatórios",policies/authorization.md:39,to_assess,not_project_tested
+AUTHZ-05,"Delegação a workers, filas e integrações",policies/authorization.md:44,to_assess,not_project_tested
+AUTHZ-06,"Caches, canais e arquivos",policies/authorization.md:49,to_assess,not_project_tested
+AUTHZ-07,Camadas adicionais de dados,policies/authorization.md:54,to_assess,not_project_tested
+AUTHZ-08,Concorrência e momento de decisão,policies/authorization.md:59,to_assess,not_project_tested
+AUTHZ-09,"Admin, suporte e exceções",policies/authorization.md:64,to_assess,not_project_tested
+AUTHZ-10,"Efeitos observáveis, negação e auditoria",policies/authorization.md:69,to_assess,not_project_tested
+AUTHZ-11,Isolamento de ponta a ponta com evidência,policies/authorization.md:74,to_assess,not_project_tested
+FIN-01,Valor e moeda,policies/payments.md:10,to_assess,not_project_tested
+FIN-02,Autorização contextual,policies/payments.md:11,to_assess,not_project_tested
+FIN-03,Unidade contábil,policies/payments.md:12,to_assess,not_project_tested
+FIN-04,Idempotência de intenção,policies/payments.md:13,to_assess,not_project_tested
+FIN-05,Exclusividade do efeito,policies/payments.md:14,to_assess,not_project_tested
+FIN-06,Reserva atômica,policies/payments.md:15,to_assess,not_project_tested
+FIN-07,Máquina de estados,policies/payments.md:16,to_assess,not_project_tested
+FIN-08,Autenticação de evento,policies/payments.md:17,to_assess,not_project_tested
+FIN-09,Resultado desconhecido,policies/payments.md:18,to_assess,not_project_tested
+FIN-10,Conciliação,policies/payments.md:19,to_assess,not_project_tested
+FIN-11,Estorno/devolução,policies/payments.md:20,to_assess,not_project_tested
+FIN-12,Destinos e alçadas,policies/payments.md:21,to_assess,not_project_tested
+FIN-13,Trilha de auditoria,policies/payments.md:22,to_assess,not_project_tested
+FIN-14,PCI e minimização,policies/payments.md:23,to_assess,not_project_tested
+FIN-15,Contenção e recuperação,policies/payments.md:24,to_assess,not_project_tested
+FIN-16,Equilíbrio contábil por lote e moeda,policies/payments.md:25,to_assess,not_project_tested
+FIN-17,Matriz de concorrência e falha observável,policies/payments.md:26,to_assess,not_project_tested
+GATE-01,Revisão independente da alteração. Mesmo sujeito não pode aprovar sua própria correção; papel e contexto do revisor são revalidados.,policies/gate-integrity.md:7,to_assess,not_project_tested
+GATE-02,"Evidência vinculada a artefato, versão, escopo, configuração, critérios de teste e instante observado. Mudança invalida decisão anterior.",policies/gate-integrity.md:8,to_assess,not_project_tested
+GATE-03,Requer resultado observado atual e inventário canônico dos testes exigidos. Não escolher resultado antigo aprovado e ocultar falha mais recente; empate ambíguo requer revisão.,policies/gate-integrity.md:9,to_assess,not_project_tested
+GATE-04,Rollback necessário e verificado para mudança crítica; sua evidência também precisa ser atual/canônica para o alvo de restauração.,policies/gate-integrity.md:10,to_assess,not_project_tested
+GATE-05,"Ausência de evidência, teste ignorado, resultado desconhecido ou escopo indefinido não é aprovação.",policies/gate-integrity.md:11,to_assess,not_project_tested
+GATE-06,"Risco alto/crítico em aberto impede aprovação técnica; exceções de baixo/médio risco não excepcionáveis também não são permitidas. Exceção elegível tem responsável autorizado, justificativa, prazo, compensação e reavaliação.",policies/gate-integrity.md:12,to_assess,not_project_tested
+GATE-07,"Contagem de testes, scanner sem alertas ou digest não autentica execução nem prova ausência de falha. Relatar cobertura e resultados não verificados.",policies/gate-integrity.md:13,to_assess,not_project_tested
+GATE-08,Separar decisão de release de promoção real. Revalidar no ponto de mudança com política atual; efeito externo desconhecido nunca é sucesso fictício.,policies/gate-integrity.md:14,to_assess,not_project_tested
+GATE-09,Medir a correção em suíte congelada com estado antes/depois e preservar testes legítimos.,policies/gate-integrity.md:15,to_assess,not_project_tested
+IAM-01,"Login, cadastro e ativação",policies/identity.md:18,to_assess,not_project_tested
+IAM-02,Redução de abuso e exposição de contas,policies/identity.md:25,to_assess,not_project_tested
+IAM-03,MFA e autenticação sensível,policies/identity.md:30,to_assess,not_project_tested
+IAM-04,Ciclo de autenticadores e recuperação,policies/identity.md:35,to_assess,not_project_tested
+IAM-05,Sessão e token,policies/identity.md:40,to_assess,not_project_tested
+IAM-06,"Cookies, transporte e CSRF",policies/identity.md:45,to_assess,not_project_tested
+IAM-07,"Vida da sessão, reautenticação e revogação",policies/identity.md:50,to_assess,not_project_tested
+IAM-08,Federação e serviços,policies/identity.md:55,to_assess,not_project_tested
+IAM-09,Contas de emergência e suporte,policies/identity.md:60,to_assess,not_project_tested
+IAM-10,Falha segura e auditoria,policies/identity.md:65,to_assess,not_project_tested
+INF-01,Manter inventário e apenas serviços necessários; remover/desativar serviços aposentados após aprovação.,policies/server.md:16,to_assess,not_project_tested
+INF-02,"Apenas entradas necessárias por origem e destino, portas administrativas restritas e banco/cache/filas privados por padrão.",policies/server.md:17,to_assess,not_project_tested
+INF-03,"Administração com contas individuais, MFA quando suportado, privilégios mínimos e acesso de emergência controlado; evitar administração anônima ou compartilhada.",policies/server.md:18,to_assess,not_project_tested
+INF-04,Processos de aplicação executam com identidade dedicada de privilégio mínimo. Dados graváveis ficam separados do binário e da configuração; proprietários e permissões coerentes.,policies/server.md:19,to_assess,not_project_tested
+INF-05,"SO, kernel, runtime, proxy e bibliotecas suportados com atualização planejada; triagem de avisos com versão/risco e testes de compatibilidade.",policies/server.md:20,to_assess,not_project_tested
+INF-06,"Separar rede, dados, chaves, identidades, runners e permissões por ambientes. Sem cópia de dados de produção para teste por padrão.",policies/server.md:21,to_assess,not_project_tested
+INF-07,"Definir limites efetivamente impostos de CPU, memória, processos e armazenamento por workload; quota de escrita e retenção de logs quando cabível.",policies/server.md:22,to_assess,not_project_tested
+INF-08,"Logs de administração e mudanças críticos acessíveis só a funções necessárias, horário consistente e retenção/alertas definidos.",policies/server.md:23,to_assess,not_project_tested
+INF-09,"Backup segregado, acessos independentes, criptografia conforme ameaça, verificação de integridade e plano testado de restauração isolada.",policies/server.md:24,to_assess,not_project_tested
+INF-10,"Container sem root quando compatível, conjunto mínimo de capabilities, sem modo privilegiado e sem expor socket/recursos sensíveis host a workloads não confiáveis.",policies/server.md:25,to_assess,not_project_tested
+INF-11,Sistema de arquivos do workload somente leitura quando viável; volumes privados por identidade/tenant e montagens limitadas; saída de rede explícita por necessidade.,policies/server.md:26,to_assess,not_project_tested
+INF-12,"Perfis de isolamento suportados ativos conforme risco (namespaces, seccomp, AppArmor/SELinux e/ou VM), sem desativar mecanismos para contornar incompatibilidade.",policies/server.md:27,to_assess,not_project_tested
+INF-13,Serviço que executa código de cliente não recebe credenciais de controle da plataforma ou permissões de criar processos globais. API de execução usa opções fixas validadas pelo servidor.,policies/server.md:28,to_assess,not_project_tested
+INF-14,"Dependências externas (DB, resolver, proxy, armazenamento) têm timeout, retries limitados e comportamento ao falhar; configuração crítica inválida bloqueia ativação em vez de liberar acesso.",policies/server.md:29,to_assess,not_project_tested
+IR-01,Plano de resposta a incidentes,runbooks/incident-plan.md:1,to_assess,not_project_tested
+IR-02,Conta administrativa possivelmente comprometida,runbooks/admin-compromise.md:1,to_assess,not_project_tested
+IR-03,Segredo exposto ou possivelmente exposto,runbooks/secret-exposure.md:1,to_assess,not_project_tested
+IR-04,Inconsistência financeira,runbooks/financial-inconsistency.md:1,to_assess,not_project_tested
+IR-05,Serviço indisponível,runbooks/outage.md:1,to_assess,not_project_tested
+IR-06,Perda ou suspeita de perda de integridade,runbooks/integrity-loss.md:1,to_assess,not_project_tested
+IR-07,Restauração segura e exercício de recuperação,runbooks/restore.md:1,to_assess,not_project_tested
+IR-08,Evidências e comunicação de incidentes,runbooks/evidence-communication.md:1,to_assess,not_project_tested
+OBS-01,"Eventos com semântica explícita: nome, versão, identificador, momento UTC, produtor, resultado e motivo categórico. Distinguir intenção, execução e confirmação.",policies/observability.md:9,to_assess,not_project_tested
+OBS-02,"Correlação interna com identificador não secreto, criado/validado em fronteira confiável; contexto de ator e organização só se necessário. Não usar cookie, token ou identificador de sessão que autentica.",policies/observability.md:10,to_assess,not_project_tested
+OBS-03,"Coleta por allowlist de campos antes de persistir ou transmitir. Proibir segredos, credenciais, cabeçalhos/corpos integrais, dados de cartão, payloads de usuários, mensagens livres de exceções e URLs completas com query.",policies/observability.md:11,to_assess,not_project_tested
+OBS-04,"Restringir gravação, leitura, exportação e administração. Escritores não precisam poder ler/apagar. Separar logs por ambiente, limitar retenção, controlar cópias e descarte.",policies/observability.md:12,to_assess,not_project_tested
+OBS-05,"Integridade proporcional ao risco. Preservar ordem observável e origem; detectar lacunas, atrasos, relógio divergente e alterações não autorizadas; optar por armazenamento independente/protegido quando o produtor tiver alto privilégio.",policies/observability.md:13,to_assess,not_project_tested
+OBS-06,Auditoria obrigatória de ações críticas não pode sumir silenciosamente. Vincular à mesma transação local (registro/outbox durável) ou definir resultado indeterminado e recuperação se o efeito externo não for transacional.,policies/observability.md:14,to_assess,not_project_tested
+OBS-07,"Alertas acionáveis com condição contextual, prioridade, dono, destino, tempo esperado, procedimento de escalada, deduplicação e janela.",policies/observability.md:15,to_assess,not_project_tested
+OBS-08,"Telemetria de segurança não substitui autorização, validação, idempotência ou integridade financeira. Relatar lacunas e cobertura real.",policies/observability.md:16,to_assess,not_project_tested
+RES-01,Banco indisponível ou transação interrompida,policies/resilience.md:7,to_assess,not_project_tested
+RES-02,"Cache perdido, desatualizado ou isolamento alterado",policies/resilience.md:8,to_assess,not_project_tested
+RES-03,Timeout de serviço externo após envio,policies/resilience.md:9,to_assess,not_project_tested
+RES-04,"Mensagem repetida, parada de worker e mensagens fora de ordem",policies/resilience.md:10,to_assess,not_project_tested
+RES-05,Permissão muda durante ação sensível,policies/resilience.md:11,to_assess,not_project_tested
+RES-06,Implantação parcial ou falha de migração,policies/resilience.md:12,to_assess,not_project_tested
+RES-07,Gravação obrigatória de auditoria falha,policies/resilience.md:13,to_assess,not_project_tested
+RES-08,"Capacidade da fila, disco, CPU, memória ou conexões esgotada",policies/resilience.md:14,to_assess,not_project_tested
+RISK-01,Restringir a menor operação/tenant/identidade necessária; preservar fluxos legítimos que não dependem da condição de risco.,policies/risk-response.md:7,to_assess,not_project_tested
+RISK-02,"Sinal de dispositivo não reconhecido, contexto incomum ou risco ambíguo aciona verificação proporcional, não prova fraude nem bloqueio global automático.",policies/risk-response.md:8,to_assess,not_project_tested
+RISK-03,Somente eventos de source autenticada/autorizada e contexto específico alteram estado de restrição. Sinais fornecidos pelo cliente não são autoridade.,policies/risk-response.md:9,to_assess,not_project_tested
+RISK-04,"A reabertura de operação crítica exige política explícita, revisão e autenticação recente; caso necessário, duas pessoas/instituições autorizadas independentes.",policies/risk-response.md:10,to_assess,not_project_tested
+RISK-05,Revalidar os aprovadores e o contexto no instante de reabertura; permissão revogada impede efeito.,policies/risk-response.md:11,to_assess,not_project_tested
+RISK-06,Registro e decisão vinculados à geração da restrição. Evento repetido ou aprovação antiga não altera novo incidente.,policies/risk-response.md:12,to_assess,not_project_tested
+RISK-07,"Restrições e alertas precisam de dono, prioridade, expiração de revisão (não liberação automática), métricas de falso positivo, recuperação e continuidade.",policies/risk-response.md:13,to_assess,not_project_tested
+RISK-08,Falha da fonte de identidade/auditoria não concede operação sensível. Um sinal inválido também não concede privilégio.,policies/risk-response.md:14,to_assess,not_project_tested
+SEC-01,"Segredos não entram em código, histórico Git, documentação, builds públicos, imagens, frontend, diffs, stdout, logs ou relatórios. Templates contêm somente exemplos inertes.",policies/secrets.md:9,to_assess,not_project_tested
+SEC-02,"Segregação por ambiente e por função, privilégio mínimo; identidade de workload ou credenciais curtas preferíveis quando suportadas.",policies/secrets.md:10,to_assess,not_project_tested
+SEC-03,"Provisionamento por canal protegido do provedor, armazenamento em cofre/KMS quando adequado, injeção controlada em runtime sem persistir em imagem; arquivos restritos quando inevitáveis.",policies/secrets.md:11,to_assess,not_project_tested
+SEC-04,Definir expiração/rotação de credenciais de máquina e chaves com revogação e processo de recuperação. Senhas humanas não recebem troca periódica arbitrária sem justificativa; seguir orientação específica de identidade.,policies/secrets.md:12,to_assess,not_project_tested
+SEC-05,"Criptografia usa bibliotecas, serviços e protocolos reconhecidos, com validação de modo/contexto, ciclo de vida e acesso às chaves.",policies/secrets.md:13,to_assess,not_project_tested
+SEC-06,"Minimizar dados, mascarar por padrão quando cabível, autorizar exportações e controlar retenção/descarte, inclusive cópias e backups.",policies/secrets.md:14,to_assess,not_project_tested
+SEC-07,"Registro auditável de acesso a segredos, alteração, rotação e falhas com correlação, sem registrar valores nem excesso de dados pessoais.",policies/secrets.md:15,to_assess,not_project_tested
+SEC-08,"Pipeline não dá acesso a credenciais de produção para PR externo ou código não revisado; deploy utiliza credencial separada, mínima e de validade limitada quando suportado.",policies/secrets.md:16,to_assess,not_project_tested
+SUP-01,"Manifestos e lockfiles coerentes, versões resolvidas estáveis quando o gerenciador suporta, origens explícitas e componentes de origem confiável.",policies/supply-chain.md:10,to_assess,not_project_tested
+SUP-02,Inventário direto/transitivo e SBOM por artefato quando aplicável; reavaliar bibliotecas sem manutenção e ambientes fora de suporte.,policies/supply-chain.md:11,to_assess,not_project_tested
+SUP-03,"Triar advisories por versão, ecossistema, alcance, impacto e exposição; usar avisos do fornecedor e exploração conhecida como fatores de prioridade.",policies/supply-chain.md:12,to_assess,not_project_tested
+SUP-04,"Revisar novos scripts de instalação, plugins, registries, ações e código executado durante build. Reduzir privilégios e rede no ambiente de build, segundo compatibilidade.",policies/supply-chain.md:13,to_assess,not_project_tested
+SUP-05,PRs de confiança menor executam em jobs separados dos privilegiados; não processar código externo em contexto com acesso de publicação ou segredos; runner efêmero ou segregado.,policies/supply-chain.md:14,to_assess,not_project_tested
+SUP-06,"Permissões explícitas mínimas por job, credenciais curtas quando possível, condições de confiança do provedor vinculadas à identidade e ambiente autorizados; não autorizar domínio amplo de repos/branches.",policies/supply-chain.md:15,to_assess,not_project_tested
+SUP-07,"Branch/release protegida conforme plataforma: revisão de mudança sensível, checks mandatórios, revisão nova após alterações, proteção contra deleção e force push indevidos, caminhos de bypass revisados.",policies/supply-chain.md:16,to_assess,not_project_tested
+SUP-08,Código de terceiros em workflows pinado a commit imutável verificado no repositório correto; imagens pinadas por digest quando adequado e processo de atualização deliberada.,policies/supply-chain.md:17,to_assess,not_project_tested
+SUP-09,"Gates adequados de SAST, segredos, dependências, infraestrutura e testes funcionais críticos; nenhum gate obrigatório mascarado por sucesso artificial.",policies/supply-chain.md:18,to_assess,not_project_tested
+SUP-10,"Artefato aprovado identificável por commit e digest; verificar proveniência/assinatura/atestado quando suportados, promover o mesmo artefato revisado em vez de rebuild não controlado.",policies/supply-chain.md:19,to_assess,not_project_tested
+SUP-11,"Migrações compatíveis, mudanças sensíveis condicionadas à autorização, release rastreável, rollback ensaiado sem reativar defeito de segurança; guardar material de recuperação protegido.",policies/supply-chain.md:20,to_assess,not_project_tested
+SUP-12,Exceções registradas e com vencimento; ferramentas que não rodaram/serviços desabilitados permanecem pendências.,policies/supply-chain.md:21,to_assess,not_project_tested
+WEB-01,"Inventariar versões instaladas de runtime, frameworks, drivers/bancos, topologia e proxies",checklists/web-release.md:7,to_assess,not_project_tested
+WEB-02,"Extrair rotas e interfaces legítimas (handlers, ações de servidor, endpoints antigos, jobs, WebSockets)",checklists/web-release.md:8,to_assess,not_project_tested
+WEB-03,Identidade validada por mecanismo estabelecido; autorização na camada de serviço e na resposta/efeito,checklists/web-release.md:9,to_assess,not_project_tested
+WEB-04,"Next App/Pages: DAL comum, Server Action, Route Handler, API Route",checklists/web-release.md:10,to_assess,not_project_tested
+WEB-05,Next: DTO/projeção e separação server/client,checklists/web-release.md:11,to_assess,not_project_tested
+WEB-06,Next: configuração de cache e modo de render compatíveis com versão,checklists/web-release.md:12,to_assess,not_project_tested
+WEB-07,"Express: montagem de rotas, ordem de middleware, limites de parser, cookies/CSRF aplicáveis",checklists/web-release.md:13,to_assess,not_project_tested
+WEB-08,Express/FastAPI/Django: confiança de proxy por topologia e headers controlados,checklists/web-release.md:14,to_assess,not_project_tested
+WEB-09,Django: settings de implantação e proteção de sessão/CSRF/Host,checklists/web-release.md:15,to_assess,not_project_tested
+WEB-10,"Django: ORM por tenant, administração, formulários, tarefas",checklists/web-release.md:16,to_assess,not_project_tested
+WEB-11,FastAPI: dependências reais e autorização contextual,checklists/web-release.md:17,to_assess,not_project_tested
+WEB-12,FastAPI: modelos de entrada/saída e limites,checklists/web-release.md:18,to_assess,not_project_tested
+WEB-13,Interface de socket/stream e tarefas assíncronas,checklists/web-release.md:19,to_assess,not_project_tested
+WEB-14,"PostgreSQL: privilégios/RLS, owner/migração separados, acesso por papel real",checklists/web-release.md:20,to_assess,not_project_tested
+WEB-15,"MongoDB: filtros de tenant e campos, unicidade/índices, topologia",checklists/web-release.md:21,to_assess,not_project_tested
+WEB-16,"Banco/PSP: atomicidade, estados, eventos idempotentes, retries limitados",checklists/web-release.md:22,to_assess,not_project_tested
+WEB-17,Vercel: isolamento Preview/Development/staging/Production de recursos e segredos,checklists/web-release.md:23,to_assess,not_project_tested
+WEB-18,"Vercel: exposição de deploy, proteção de URLs e funções/cron",checklists/web-release.md:24,to_assess,not_project_tested
+WEB-19,"Cloudflare: TLS até origem, ingresso e identidade de borda",checklists/web-release.md:25,to_assess,not_project_tested
+WEB-20,Cloudflare/Vercel: cache de borda e cabeçalhos efetivos,checklists/web-release.md:26,to_assess,not_project_tested
+WEB-21,Caches de app/render/browser,checklists/web-release.md:27,to_assess,not_project_tested
+WEB-22,Erro e respostas com cookie,checklists/web-release.md:28,to_assess,not_project_tested
+WEB-23,Build e artefato,checklists/web-release.md:29,to_assess,not_project_tested
+WEB-24,"Mudança de classificação público→privado, migração e rollback",checklists/web-release.md:30,to_assess,not_project_tested
+WEB-25,Escopo de teste e evidência independente,checklists/web-release.md:31,to_assess,not_project_tested

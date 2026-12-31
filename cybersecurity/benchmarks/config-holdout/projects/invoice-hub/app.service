@@ -1,0 +1,9 @@
+[Unit]
+Description=Invoice hub demonstration
+
+[Service]
+User=1001
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ExecStart=/usr/bin/python3 -V

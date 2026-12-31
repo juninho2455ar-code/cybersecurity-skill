@@ -1,0 +1,8 @@
+[Unit]
+Description=Metrics lab demonstration
+
+[Service]
+User=2002
+PrivateTmp=yes
+ProtectSystem=no
+ExecStart=/usr/bin/python3 -V

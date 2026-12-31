@@ -1,0 +1,9 @@
+{
+  "operations":[
+    {"id":"http-change","kind":"http","decision_policy":"current-role-and-resource","tenant_policy":"verified-company","failure_policy":"no-effect","identity_ref":"session-context","effect_boundary_ref":"repository-transaction","test_ref":"positive-negative-http-fixture","owner":"backend","server_enforced":true,"reauthorize_at_effect":true,"audit_ref":"atomic-log"},
+    {"id":"worker-change","kind":"worker","decision_policy":"current-role-and-resource","tenant_policy":"verified-company","failure_policy":"no-effect","identity_ref":"worker-and-original-context","effect_boundary_ref":"repository-transaction","test_ref":"role-change-before-worker-fixture","owner":"worker","server_enforced":true,"reauthorize_at_effect":true,"audit_ref":"atomic-log"}
+  ],
+  "effects":[
+    {"id":"change-sensitive","effect_contract":"change fixture document state","critical":true,"decision_policy":"current-role-and-resource","tenant_policy":"verified-company","failure_policy":"no-effect","owner":"application","interfaces":["http-change","worker-change"]}
+  ]
+}

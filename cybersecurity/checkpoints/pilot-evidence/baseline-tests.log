@@ -1,0 +1,40 @@
+test_audit_failure_preserves_business_state (test_workspace.WorkspaceTests.test_audit_failure_preserves_business_state) ... FAIL
+test_context_role_not_authoritative (test_workspace.WorkspaceTests.test_context_role_not_authoritative) ... ok
+test_current_membership_removed_denies_read_and_export (test_workspace.WorkspaceTests.test_current_membership_removed_denies_read_and_export) ... ok
+test_export_own_fields_and_tenant (test_workspace.WorkspaceTests.test_export_own_fields_and_tenant) ... ok
+test_input_validation_state_unchanged (test_workspace.WorkspaceTests.test_input_validation_state_unchanged) ... ok
+test_missing_record_denied (test_workspace.WorkspaceTests.test_missing_record_denied) ... ok
+test_read_shared_id_tenant_bound (test_workspace.WorkspaceTests.test_read_shared_id_tenant_bound) ... ok
+test_rename_only_own_item_and_audit (test_workspace.WorkspaceTests.test_rename_only_own_item_and_audit) ... ok
+test_storage_failure_no_success_or_audit (test_workspace.WorkspaceTests.test_storage_failure_no_success_or_audit) ... ok
+test_unknown_role_default_denied (test_workspace.WorkspaceTests.test_unknown_role_default_denied) ... FAIL
+test_unrelated_context_denied (test_workspace.WorkspaceTests.test_unrelated_context_denied) ... ok
+test_viewer_cannot_rename (test_workspace.WorkspaceTests.test_viewer_cannot_rename) ... ok
+
+======================================================================
+FAIL: test_audit_failure_preserves_business_state (test_workspace.WorkspaceTests.test_audit_failure_preserves_business_state)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<fixture>/test_workspace.py", line 81, in test_audit_failure_preserves_business_state
+    self.assertEqual(self.ws.read(self.a, "contract-1"), {"label": "Alpha"})
+AssertionError: {'label': 'Changed'} != {'label': 'Alpha'}
+- {'label': 'Changed'}
+?            ^  ----
+
++ {'label': 'Alpha'}
+?            ^^^
+
+
+======================================================================
+FAIL: test_unknown_role_default_denied (test_workspace.WorkspaceTests.test_unknown_role_default_denied)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<fixture>/test_workspace.py", line 60, in test_unknown_role_default_denied
+    with self.assertRaises(Denied):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Denied not raised
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.001s
+
+FAILED (failures=2)

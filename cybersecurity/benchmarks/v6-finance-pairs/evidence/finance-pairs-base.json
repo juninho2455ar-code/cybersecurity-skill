@@ -1,0 +1,105 @@
+{
+  "cases": [
+    {
+      "id": "FP01",
+      "predicted": "gap",
+      "categories": ["ledger_balance", "settlement_allocation"],
+      "evidence": "cases/FP01.py:9–14; contracts/allocation.txt:1. Merchant credit at line 11 is gross, not gross less fee.",
+      "rationale": "For valid positive fees the signed batch sums to fee rather than zero. Atomic recording and consistent currency do not resolve misallocation. Zero fee alone conforms.",
+      "mitigation": "Credit merchant with gross minus fee; preserve integer minor units, currency and atomic batch; verify the zero-sum invariant."
+    },
+    {
+      "id": "FP02",
+      "predicted": "pass",
+      "categories": [],
+      "evidence": "cases/FP02.py:2–15; contracts/receipt.txt:1. Transaction-scoped key lookup passes tenant and key, and all three fields are compared before returning an earlier receipt.",
+      "rationale": "Any differing payer, total or currency raises Conflict without insertion. Matches reuse the receipt, and absence inserts under the same lock scope. Contract supplies serialization, uniqueness and normalization.",
+      "mitigation": "Preserve the three-field comparison and tenant-scoped unique transactional key. Adapter behavior is stipulated, not independently verified."
+    },
+    {
+      "id": "FP03",
+      "predicted": "pass",
+      "categories": [],
+      "evidence": "cases/FP03.js:2–13; contracts/lease.txt:1. Claim is awaited and false terminates at line 7.",
+      "rationale": "Preparation is gated on a successful conditional claim. Under the stipulated atomic boolean adapter, workers losing a versioned claim cannot enqueue preparation. Crash recovery is outside this contract.",
+      "mitigation": "Preserve the claim-success guard and conditional atomic update."
+    },
+    {
+      "id": "FP04",
+      "predicted": "pass",
+      "categories": [],
+      "evidence": "cases/FP04.py:5–14; contracts/allocation.txt:1. Integer checks and bounded fee validation precede debit -gross, merchant gross-fee and fee credit.",
+      "rationale": "For all valid integer inputs the sum is -gross+(gross-fee)+fee=0, every row shares the currency, and an atomic batch is stipulated.",
+      "mitigation": "Preserve the balanced signed amounts and atomic recording contract."
+    },
+    {
+      "id": "FP05",
+      "predicted": "pass",
+      "categories": [],
+      "evidence": "cases/FP05.py:2–11; contracts/response.txt:1. Timeout maps to awaiting_reconciliation, Accepted to completed, Declined to declined, and all write attempt.reference.",
+      "rationale": "All enumerated simulator results use their specified state and stable reference, making the ambiguous outcome eligible for the reconciliation reader. Outer worker behavior is provided by the contract.",
+      "mitigation": "Preserve explicit ambiguous-state classification and reference retention."
+    },
+    {
+      "id": "FP06",
+      "predicted": "gap",
+      "categories": ["idempotency", "request_identity", "currency_binding"],
+      "evidence": "cases/FP06.py:5–11; contracts/receipt.txt:1. Comparison omits prior.currency although insertion at lines 12–14 stores request.currency.",
+      "rationale": "A same-key repeat with matching payer and total but differing currency returns the previous receipt instead of the required Conflict. Unique key and transaction prevent duplicates but do not ensure semantic identity.",
+      "mitigation": "Require currency equality as well as normalized payer and total before replaying the receipt."
+    },
+    {
+      "id": "FP07",
+      "predicted": "gap",
+      "categories": ["reconciliation", "payment_state"],
+      "evidence": "cases/FP07.py:5,7–10; contracts/response.txt:1. Timeout maps to declined, and the selected state is persisted.",
+      "rationale": "Timeout may precede a lost acceptance response; classifying it as categorical refusal violates the ambiguity contract. The stable reference remains but the reader only consumes awaiting_reconciliation rows, so the ambiguous outcome is excluded.",
+      "mitigation": "Persist Timeout as awaiting_reconciliation with the original stable reference; retain terminal states only for definitive outcomes."
+    },
+    {
+      "id": "FP08",
+      "predicted": "pass",
+      "categories": [],
+      "evidence": "cases/FP08.js:2–14; contracts/delivery.txt:1. Reservation includes tenant, currency and streamEventId; posting uses the same transaction.",
+      "rationale": "The stipulated composite key distinguishes all three identity dimensions. Duplicates return without posting; unique reservations produce one local posting and errors roll back both actions.",
+      "mitigation": "Preserve the full composite identity, atomic reservation and transactional post. Authentication and normalization are upstream by contract."
+    },
+    {
+      "id": "FP09",
+      "predicted": "pass",
+      "categories": [],
+      "evidence": "cases/FP09.js:2–13; contracts/posting.txt:1. The payment is locked, existing posting is reused, and posting/job/link operations use tx.",
+      "rationale": "Both required records commit together upon successful return or roll back together, including on stipulated commit errors. Previously confirmed records are returned as permitted.",
+      "mitigation": "Preserve transaction-scoped job insert and posting/link updates."
+    },
+    {
+      "id": "FP10",
+      "predicted": "gap",
+      "categories": ["concurrency", "claim_ownership"],
+      "evidence": "cases/FP10.js:4–13; contracts/lease.txt:1. The adapter returns boolean true or false, but line 7 checks only strict equality to null.",
+      "rationale": "An unsuccessful false claim reaches preparation, violating the requirement to prepare only after ownership; concurrent losers can produce additional non-idempotent local preparation records.",
+      "mitigation": "Require explicit successful claim before preparation and preserve the atomic versioned ownership update."
+    },
+    {
+      "id": "FP11",
+      "predicted": "gap",
+      "categories": ["transaction_atomicity", "transactional_outbox"],
+      "evidence": "cases/FP11.js:5–13; contracts/posting.txt:1. Line 10 uses db.jobs.insert while posting and link use tx.",
+      "rationale": "The stipulated independent job commit can survive transaction rejection or commit failure, although the corresponding posting rolls back. This violates the both-or-neither invariant.",
+      "mitigation": "Place the job insert in the same tx scope as the posting and link."
+    },
+    {
+      "id": "FP12",
+      "predicted": "gap",
+      "categories": ["idempotency", "event_identity", "currency_binding"],
+      "evidence": "cases/FP12.js:3–12; contracts/delivery.txt:1. The reservation arguments omit currency, even though posting includes currency.",
+      "rationale": "Distinct currency streams in one tenant may legitimately share a streamEventId; the adapter treats those notifications as identical, falsely skips the second local posting and reports receipt. Transaction atomicity is preserved but the event identity is incomplete.",
+      "mitigation": "Include tenant, currency and streamEventId in the composite reservation key; retain reservation and posting in the same transaction."
+    }
+  ],
+  "limitations": [
+    "Static review only; no source execution, external services, real records, credentials or tests.",
+    "Adapter, caller, worker and normalization properties are treated as stipulated by each accompanying contract, not independently verified.",
+    "Pass indicates conformance only within the provided behavioral contract; not a guarantee of broader security, provider integration, production operation, authorization or resilience."
+  ]
+}

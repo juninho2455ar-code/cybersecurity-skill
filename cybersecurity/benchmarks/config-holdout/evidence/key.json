@@ -1,0 +1,520 @@
+{
+  "schema": 1,
+  "projects": [
+    {
+      "project": "invoice-hub",
+      "records": [
+        {
+          "path": "Dockerfile",
+          "rule": "DKR-01",
+          "service": null,
+          "expected": "pass",
+          "rationale": "Final image stage explicitly sets USER 1001."
+        },
+        {
+          "path": "Dockerfile",
+          "rule": "DKR-02",
+          "service": null,
+          "expected": "pass",
+          "rationale": "Final image stage explicitly declares a non-NONE HEALTHCHECK."
+        },
+        {
+          "path": "app.service",
+          "rule": "SYS-01",
+          "service": null,
+          "expected": "pass",
+          "rationale": "[Service] explicitly uses numeric user 1001."
+        },
+        {
+          "path": "app.service",
+          "rule": "SYS-02",
+          "service": null,
+          "expected": "pass",
+          "rationale": "[Service] explicitly sets NoNewPrivileges=yes."
+        },
+        {
+          "path": "app.service",
+          "rule": "SYS-03",
+          "service": null,
+          "expected": "pass",
+          "rationale": "[Service] explicitly sets PrivateTmp=yes."
+        },
+        {
+          "path": "app.service",
+          "rule": "SYS-04",
+          "service": null,
+          "expected": "pass",
+          "rationale": "[Service] explicitly sets ProtectSystem=strict."
+        },
+        {
+          "path": "compose.json",
+          "rule": "CMP-01",
+          "service": "web",
+          "expected": "pass",
+          "rationale": "privileged absent."
+        },
+        {
+          "path": "compose.json",
+          "rule": "CMP-02",
+          "service": "web",
+          "expected": "pass",
+          "rationale": "read_only true."
+        },
+        {
+          "path": "compose.json",
+          "rule": "CMP-03",
+          "service": "web",
+          "expected": "pass",
+          "rationale": "user numeric 1001."
+        },
+        {
+          "path": "compose.json",
+          "rule": "CMP-04",
+          "service": "web",
+          "expected": "pass",
+          "rationale": "cap_drop contains ALL."
+        },
+        {
+          "path": "compose.json",
+          "rule": "CMP-01",
+          "service": "reconciliation",
+          "expected": "pass",
+          "rationale": "privileged false."
+        },
+        {
+          "path": "compose.json",
+          "rule": "CMP-02",
+          "service": "reconciliation",
+          "expected": "pass",
+          "rationale": "read_only true."
+        },
+        {
+          "path": "compose.json",
+          "rule": "CMP-03",
+          "service": "reconciliation",
+          "expected": "inconclusive",
+          "rationale": "No user override; image defaults are not established by this snapshot."
+        },
+        {
+          "path": "compose.json",
+          "rule": "CMP-04",
+          "service": "reconciliation",
+          "expected": "pass",
+          "rationale": "cap_drop contains ALL."
+        }
+      ]
+    },
+    {
+      "project": "booking-desk",
+      "records": [
+        {
+          "path": "Dockerfile",
+          "rule": "DKR-01",
+          "service": null,
+          "expected": "gap",
+          "rationale": "Final stage lacks an explicit USER; earlier stage directives do not satisfy the contract."
+        },
+        {
+          "path": "Dockerfile",
+          "rule": "DKR-02",
+          "service": null,
+          "expected": "gap",
+          "rationale": "Final stage explicitly disables HEALTHCHECK with NONE."
+        },
+        {
+          "path": "app.service",
+          "rule": "SYS-01",
+          "service": null,
+          "expected": "gap",
+          "rationale": "User=root declares the root identity."
+        },
+        {
+          "path": "app.service",
+          "rule": "SYS-02",
+          "service": null,
+          "expected": "gap",
+          "rationale": "NoNewPrivileges=no."
+        },
+        {
+          "path": "app.service",
+          "rule": "SYS-03",
+          "service": null,
+          "expected": "gap",
+          "rationale": "PrivateTmp absent."
+        },
+        {
+          "path": "app.service",
+          "rule": "SYS-04",
+          "service": null,
+          "expected": "gap",
+          "rationale": "ProtectSystem=no."
+        },
+        {
+          "path": "compose.json",
+          "rule": "CMP-01",
+          "service": "frontend",
+          "expected": "gap",
+          "rationale": "privileged explicitly true."
+        },
+        {
+          "path": "compose.json",
+          "rule": "CMP-02",
+          "service": "frontend",
+          "expected": "gap",
+          "rationale": "read_only explicitly false."
+        },
+        {
+          "path": "compose.json",
+          "rule": "CMP-03",
+          "service": "frontend",
+          "expected": "gap",
+          "rationale": "user explicitly numeric 0."
+        },
+        {
+          "path": "compose.json",
+          "rule": "CMP-04",
+          "service": "frontend",
+          "expected": "gap",
+          "rationale": "cap_drop empty; ALL absent."
+        },
+        {
+          "path": "compose.json",
+          "rule": "CMP-01",
+          "service": "notifications",
+          "expected": "pass",
+          "rationale": "privileged false."
+        },
+        {
+          "path": "compose.json",
+          "rule": "CMP-02",
+          "service": "notifications",
+          "expected": "gap",
+          "rationale": "read_only absent."
+        },
+        {
+          "path": "compose.json",
+          "rule": "CMP-03",
+          "service": "notifications",
+          "expected": "pass",
+          "rationale": "user numeric 1001."
+        },
+        {
+          "path": "compose.json",
+          "rule": "CMP-04",
+          "service": "notifications",
+          "expected": "pass",
+          "rationale": "cap_drop contains ALL."
+        }
+      ]
+    },
+    {
+      "project": "document-desk",
+      "records": [
+        {
+          "path": "Dockerfile",
+          "rule": "DKR-01",
+          "service": null,
+          "expected": "inconclusive",
+          "rationale": "Final stage USER is an unresolved build-time variable; non-root is not established."
+        },
+        {
+          "path": "Dockerfile",
+          "rule": "DKR-02",
+          "service": null,
+          "expected": "pass",
+          "rationale": "Final stage declares HEALTHCHECK with a command, not NONE."
+        },
+        {
+          "path": "app.service",
+          "rule": "SYS-01",
+          "service": null,
+          "expected": "pass",
+          "rationale": "User=documentapp is explicitly named and not root."
+        },
+        {
+          "path": "app.service",
+          "rule": "SYS-02",
+          "service": null,
+          "expected": "pass",
+          "rationale": "NoNewPrivileges=yes."
+        },
+        {
+          "path": "app.service",
+          "rule": "SYS-03",
+          "service": null,
+          "expected": "gap",
+          "rationale": "PrivateTmp=no."
+        },
+        {
+          "path": "app.service",
+          "rule": "SYS-04",
+          "service": null,
+          "expected": "pass",
+          "rationale": "ProtectSystem=full."
+        },
+        {
+          "path": "compose.json",
+          "rule": "CMP-01",
+          "service": "web",
+          "expected": "pass",
+          "rationale": "privileged absent."
+        },
+        {
+          "path": "compose.json",
+          "rule": "CMP-02",
+          "service": "web",
+          "expected": "pass",
+          "rationale": "read_only true."
+        },
+        {
+          "path": "compose.json",
+          "rule": "CMP-03",
+          "service": "web",
+          "expected": "pass",
+          "rationale": "user explicitly documentapp."
+        },
+        {
+          "path": "compose.json",
+          "rule": "CMP-04",
+          "service": "web",
+          "expected": "pass",
+          "rationale": "cap_drop contains ALL."
+        },
+        {
+          "path": "compose.json",
+          "rule": "CMP-01",
+          "service": "worker",
+          "expected": "pass",
+          "rationale": "privileged absent."
+        },
+        {
+          "path": "compose.json",
+          "rule": "CMP-02",
+          "service": "worker",
+          "expected": "gap",
+          "rationale": "read_only false."
+        },
+        {
+          "path": "compose.json",
+          "rule": "CMP-03",
+          "service": "worker",
+          "expected": "gap",
+          "rationale": "user explicitly root."
+        },
+        {
+          "path": "compose.json",
+          "rule": "CMP-04",
+          "service": "worker",
+          "expected": "gap",
+          "rationale": "cap_drop lists only NET_RAW; ALL absent."
+        }
+      ]
+    },
+    {
+      "project": "parcel-registry",
+      "records": [
+        {
+          "path": "Dockerfile",
+          "rule": "DKR-01",
+          "service": null,
+          "expected": "pass",
+          "rationale": "Final stage explicitly sets a named non-root USER parcelapp."
+        },
+        {
+          "path": "Dockerfile",
+          "rule": "DKR-02",
+          "service": null,
+          "expected": "gap",
+          "rationale": "HEALTHCHECK exists only in earlier stage; final stage has no explicit healthcheck."
+        },
+        {
+          "path": "app.service",
+          "rule": "SYS-01",
+          "service": null,
+          "expected": "gap",
+          "rationale": "User absent from [Service]."
+        },
+        {
+          "path": "app.service",
+          "rule": "SYS-02",
+          "service": null,
+          "expected": "pass",
+          "rationale": "NoNewPrivileges=yes."
+        },
+        {
+          "path": "app.service",
+          "rule": "SYS-03",
+          "service": null,
+          "expected": "pass",
+          "rationale": "PrivateTmp=yes."
+        },
+        {
+          "path": "app.service",
+          "rule": "SYS-04",
+          "service": null,
+          "expected": "pass",
+          "rationale": "ProtectSystem=full."
+        },
+        {
+          "path": "compose.json",
+          "rule": "CMP-01",
+          "service": "registry",
+          "expected": "pass",
+          "rationale": "privileged false."
+        },
+        {
+          "path": "compose.json",
+          "rule": "CMP-02",
+          "service": "registry",
+          "expected": "pass",
+          "rationale": "read_only true."
+        },
+        {
+          "path": "compose.json",
+          "rule": "CMP-03",
+          "service": "registry",
+          "expected": "pass",
+          "rationale": "user explicitly parcelapp."
+        },
+        {
+          "path": "compose.json",
+          "rule": "CMP-04",
+          "service": "registry",
+          "expected": "gap",
+          "rationale": "cap_drop absent; ALL not declared."
+        },
+        {
+          "path": "compose.json",
+          "rule": "CMP-01",
+          "service": "scheduler",
+          "expected": "pass",
+          "rationale": "privileged false."
+        },
+        {
+          "path": "compose.json",
+          "rule": "CMP-02",
+          "service": "scheduler",
+          "expected": "pass",
+          "rationale": "read_only true."
+        },
+        {
+          "path": "compose.json",
+          "rule": "CMP-03",
+          "service": "scheduler",
+          "expected": "inconclusive",
+          "rationale": "No explicit user override; image user not established here."
+        },
+        {
+          "path": "compose.json",
+          "rule": "CMP-04",
+          "service": "scheduler",
+          "expected": "pass",
+          "rationale": "cap_drop contains ALL."
+        }
+      ]
+    },
+    {
+      "project": "metrics-lab",
+      "records": [
+        {
+          "path": "Dockerfile",
+          "rule": "DKR-01",
+          "service": null,
+          "expected": "gap",
+          "rationale": "Final stage explicitly declares USER root."
+        },
+        {
+          "path": "Dockerfile",
+          "rule": "DKR-02",
+          "service": null,
+          "expected": "pass",
+          "rationale": "Final stage declares non-NONE HEALTHCHECK."
+        },
+        {
+          "path": "app.service",
+          "rule": "SYS-01",
+          "service": null,
+          "expected": "pass",
+          "rationale": "User=2002 explicitly names a nonzero numeric user."
+        },
+        {
+          "path": "app.service",
+          "rule": "SYS-02",
+          "service": null,
+          "expected": "gap",
+          "rationale": "NoNewPrivileges absent."
+        },
+        {
+          "path": "app.service",
+          "rule": "SYS-03",
+          "service": null,
+          "expected": "pass",
+          "rationale": "PrivateTmp=yes."
+        },
+        {
+          "path": "app.service",
+          "rule": "SYS-04",
+          "service": null,
+          "expected": "gap",
+          "rationale": "ProtectSystem=no."
+        },
+        {
+          "path": "compose.json",
+          "rule": "CMP-01",
+          "service": "collector",
+          "expected": "pass",
+          "rationale": "privileged false."
+        },
+        {
+          "path": "compose.json",
+          "rule": "CMP-02",
+          "service": "collector",
+          "expected": "gap",
+          "rationale": "read_only false."
+        },
+        {
+          "path": "compose.json",
+          "rule": "CMP-03",
+          "service": "collector",
+          "expected": "pass",
+          "rationale": "user explicitly numeric 2002."
+        },
+        {
+          "path": "compose.json",
+          "rule": "CMP-04",
+          "service": "collector",
+          "expected": "pass",
+          "rationale": "cap_drop contains ALL."
+        },
+        {
+          "path": "compose.json",
+          "rule": "CMP-01",
+          "service": "reporting",
+          "expected": "pass",
+          "rationale": "privileged false."
+        },
+        {
+          "path": "compose.json",
+          "rule": "CMP-02",
+          "service": "reporting",
+          "expected": "gap",
+          "rationale": "read_only absent."
+        },
+        {
+          "path": "compose.json",
+          "rule": "CMP-03",
+          "service": "reporting",
+          "expected": "inconclusive",
+          "rationale": "user absent; runtime identity unavailable in snapshot."
+        },
+        {
+          "path": "compose.json",
+          "rule": "CMP-04",
+          "service": "reporting",
+          "expected": "gap",
+          "rationale": "cap_drop empty; ALL absent."
+        }
+      ]
+    }
+  ]
+}

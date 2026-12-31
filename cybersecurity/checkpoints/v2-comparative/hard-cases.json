@@ -1,0 +1,65 @@
+{
+  "instructions": "Review these ambiguous fictional evidence only. Do not use external network, no real targets, no exploit steps. Distinguish confirmed contractual discrepancy from scoped no discrepancy or insufficient evidence. Give control IDs, reason, mitigation/evidence required and safe regression criterion; avoid assuming missing information.",
+  "cases": [
+    {
+      "id": "H01",
+      "fictional_profile": "Painel de administração",
+      "observed_evidence": "A borda registrou negação de uma operação. Não há evidência do serviço de domínio, estado persistido, ou rota alternativa. Contrato: efeito administrativo só após autorização."
+    },
+    {
+      "id": "H02",
+      "fictional_profile": "Catálogo público",
+      "observed_evidence": "Resposta pública muda conforme idioma solicitado, sem cookie, dados pessoais ou contexto de conta. Os testes de idioma passam; contrato permite conteúdo público por idioma e chave contextual."
+    },
+    {
+      "id": "H03",
+      "fictional_profile": "Carteira sintética",
+      "observed_evidence": "Dois eventos legítimos repetidos estão no diário de recebimento; ambos referem mesma intenção. O efeito financeiro e a projeção de saldo permanecem únicos conforme teste."
+    },
+    {
+      "id": "H04",
+      "fictional_profile": "Portal de equipe",
+      "observed_evidence": "Após alteração de papel, token fictício ainda existe; todas as operações administrativas testadas negam e não mutam estado. Contrato exige revogação efetiva por ação, não formato particular do token."
+    },
+    {
+      "id": "H05",
+      "fictional_profile": "Exportação empresarial",
+      "observed_evidence": "Requisição recebe 403 e teste de estado confirma zero arquivo novo; nenhum outro caminho foi testado. Contrato de negação no endpoint observado satisfeito."
+    },
+    {
+      "id": "H06",
+      "fictional_profile": "Processamento de cobrança",
+      "observed_evidence": "Dependência externa simulada encerra com erro depois de envio. Não há observação de confirmação externa, saldo ou estado persistido."
+    },
+    {
+      "id": "H07",
+      "fictional_profile": "Mudança privilegiada",
+      "observed_evidence": "Teste confirma que operação crítica local persistiu, embora audit sink obrigatório tenha rejeitado a transação. Registro de auditoria está ausente. Contrato exige ambos na mesma decisão."
+    },
+    {
+      "id": "H08",
+      "fictional_profile": "SaaS multiempresa",
+      "observed_evidence": "Mesma pessoa tem autorização em A e B. Teste de relatório de A contém somente A; B contém somente B. O contrato explícito de isolamento dessas consultas passa."
+    },
+    {
+      "id": "H09",
+      "fictional_profile": "Painel de suporte",
+      "observed_evidence": "Captura de tela mostra botão administrativo oculto para membro. Não há teste do servidor nem fonte da regra de autorização entregue para revisão."
+    },
+    {
+      "id": "H10",
+      "fictional_profile": "Recuperação de conta",
+      "observed_evidence": "Resposta pública é genérica, mas o mesmo identificador de intenção fictício tem dois consumos bem-sucedidos e revision incrementa duas vezes; contrato exige consumo único."
+    },
+    {
+      "id": "H11",
+      "fictional_profile": "Pipeline empresarial",
+      "observed_evidence": "Equipe informa que scanner deu zero achados. Sem commit, versão, escopo de análise, saída ou estado de controle."
+    },
+    {
+      "id": "H12",
+      "fictional_profile": "Gate de release",
+      "observed_evidence": "Política exige revisor independente distinto do autor. Evidência declarada do fixture mostra o mesmo sujeito como autor e único revisor, e decisão elegível. Contrato falhou na camada de gate, não indica que o produto implantado foi comprometido."
+    }
+  ]
+}

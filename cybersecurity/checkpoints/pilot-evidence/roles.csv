@@ -1,0 +1,4 @@
+role,action,resource,tenant_scope,state_constraints,require_reauth,approval_required,default_decision,owner,test_reference
+editor,read/rename/export,contract label,own tenant,"membership current, valid label for rename",not modeled,not required by fixture,deny unless allowed,demo owner,test_read_shared_id_tenant_bound/test_rename_only_own_item_and_audit
+viewer,read/export,contract label,own tenant,membership current,not modeled,not required by fixture,deny unless allowed,demo owner,test_export_own_fields_and_tenant/test_viewer_cannot_rename
+unknown/unassigned,all,contract label,none,none,not modeled,not modeled,deny,demo owner,test_unknown_role_default_denied/test_current_membership_removed_denies_read_and_export

@@ -1,0 +1,22 @@
+{
+  "scope_ref": "DEMO-synthetic-scope",
+  "version": "demo-v1",
+  "environment": "local",
+  "inventory_ref": "DEMO-inventory",
+  "coverage_ref": "DEMO-coverage",
+  "architect": "papel-exemplo",
+  "synthetic_only": true,
+  "scope_authorized": true,
+  "secrets_in_artifacts": false,
+  "sensitive_change": true,
+  "rollback_ref": "DEMO-rollback",
+  "implementers": ["autor-exemplo"],
+  "reviewer": {"identity": "revisor-exemplo", "version": "demo-v1", "decision": "approved", "evidence_ref": "DEMO-review"},
+  "controls": [{"id": "DEMO-1", "owner": "equipe-exemplo", "requirement": "Regra sintética", "implementation": "ponto-exemplo", "applicable": true, "status": "verified", "evidence_ref": "DEMO-control", "test_ids": ["T1", "T2", "T3"]}],
+  "tests": [
+    {"id": "T1", "kind": "positive", "required": true, "status": "passed", "version": "demo-v1", "evidence_ref": "DEMO-T1"},
+    {"id": "T2", "kind": "negative", "required": true, "status": "passed", "version": "demo-v1", "evidence_ref": "DEMO-T2"},
+    {"id": "T3", "kind": "failure", "required": true, "status": "passed", "version": "demo-v1", "evidence_ref": "DEMO-T3"}
+  ],
+  "findings": []
+}

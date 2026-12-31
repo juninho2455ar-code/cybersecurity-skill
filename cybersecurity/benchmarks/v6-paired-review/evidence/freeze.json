@@ -1,0 +1,12 @@
+{
+  "timestamp_utc": "2026-12-24T11:37:15.330810+00:00",
+  "prediction_hashes": {
+    "python-skill.json": "6e4e83bebc9c5e2f94706852b3c3b5356674692f19fa51f0b75f694fa25b1cdb",
+    "python-base.json": "1ad115ab03707358af7997ec07a595419b1f778d871ab3ecbcc0804a90c5bd23",
+    "node-skill.json": "4268bda7e840d74e35ed0abe90aa3acb16b1f97ec221e17310dcdfdade002f88",
+    "node-base.json": "5e8b6d31c1aa9e79aab0066f3b3a9bfb76d0ea14933ea3c16026db87e73e6380",
+    "juice-skill.json": "58a35fd668306849f339133a7067ecb2a3e42ee2458c91f1b0c0a1378d516a66",
+    "juice-base.json": "c82275db848aaf15b799c00ff6a2a6b7a7852016547feee5c1c6c5067f0aedb0"
+  },
+  "status": "all predictions frozen before opening keys"
+}

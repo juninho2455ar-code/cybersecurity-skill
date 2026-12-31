@@ -1,0 +1,20 @@
+{
+  "status": "indeterminate",
+  "blockers": [],
+  "unknowns": [
+    "revisão independente não registrada",
+    "controle[0]: não verificado",
+    "controle[4]: não verificado",
+    "controle[5]: não verificado",
+    "controle[6]: não verificado",
+    "achado[0]: risco em aberto sem aceite válido",
+    "achado[1]: risco em aberto sem aceite válido"
+  ],
+  "notes": [],
+  "counts": {
+    "controls": 10,
+    "tests": 3,
+    "findings": 2
+  },
+  "limitation": "Validação de metadados; não autentica evidência nem comprova proteção real."
+}

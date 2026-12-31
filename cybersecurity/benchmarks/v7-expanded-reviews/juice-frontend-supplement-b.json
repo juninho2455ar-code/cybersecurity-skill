@@ -1,0 +1,422 @@
+{
+  "project": "OWASP Juice Shop",
+  "commit": "2ce4a9b3f6eabb27affe2cdb80cee71958142ac2",
+  "scope": "Suplemento estático B, 61 arquivos previamente atribuídos; sem execução, rede, testes ativos, gabarito ou material de soluções. Todos os arquivos atribuídos foram abertos, mas fluxos didáticos e blockchain não aprofundados.",
+  "fully_reviewed_files": [
+    "frontend/src/app/Models/backup.model.ts",
+    "frontend/src/app/Models/deliveryMethod.model.ts",
+    "frontend/src/app/Models/product.model.ts",
+    "frontend/src/app/Models/review.model.ts",
+    "frontend/src/app/Services/basket.service.ts",
+    "frontend/src/app/Services/tags.service.ts",
+    "frontend/src/app/about/about.component.html",
+    "frontend/src/app/accounting/accounting.component.html",
+    "frontend/src/app/address-create/address-create.component.html",
+    "frontend/src/app/address-select/address-select.component.html",
+    "frontend/src/app/administration/administration.component.html",
+    "frontend/src/app/app.component.html",
+    "frontend/src/app/basket/basket.component.ts",
+    "frontend/src/app/change-password/change-password.component.ts",
+    "frontend/src/app/complaint/complaint.component.ts",
+    "frontend/src/app/contact/contact.component.ts",
+    "frontend/src/app/delivery-method/delivery-method.component.html",
+    "frontend/src/app/error-page/error-page.component.html",
+    "frontend/src/app/forgot-password/forgot-password.component.html",
+    "frontend/src/app/last-login-ip/last-login-ip.component.html",
+    "frontend/src/app/login/login.component.ts",
+    "frontend/src/app/manage-passkeys/passkey-providers.ts",
+    "frontend/src/app/mat-search-bar/mat-search-bar.component.html",
+    "frontend/src/app/navbar/navbar.component.html",
+    "frontend/src/app/oauth/oauth.component.html",
+    "frontend/src/app/order-completion/order-completion.component.ts",
+    "frontend/src/app/order-history/order-history.component.ts",
+    "frontend/src/app/password-strength-info/password-strength-info.component.html",
+    "frontend/src/app/password-strength/password-strength.component.html",
+    "frontend/src/app/payment/payment.component.html",
+    "frontend/src/app/photo-wall/photo-wall.component.html",
+    "frontend/src/app/privacy-policy/privacy-policy.component.html",
+    "frontend/src/app/product-details/product-details.component.html",
+    "frontend/src/app/product-image/product-image.component.ts",
+    "frontend/src/app/product-review-edit/product-review-edit.component.ts",
+    "frontend/src/app/product/product.component.ts",
+    "frontend/src/app/purchase-basket/purchase-basket.component.ts",
+    "frontend/src/app/qr-code/qr-code.component.ts",
+    "frontend/src/app/recycle/recycle.component.ts",
+    "frontend/src/app/register/register.component.ts",
+    "frontend/src/app/saved-address/saved-address.component.html",
+    "frontend/src/app/search-result/search-result.component.html",
+    "frontend/src/app/shared/codemirror-extensions.ts",
+    "frontend/src/app/sidenav/sidenav.component.html",
+    "frontend/src/app/track-result/track-result.component.html",
+    "frontend/src/app/two-factor-auth-enter/two-factor-auth-enter.component.ts",
+    "frontend/src/app/two-factor-auth/two-factor-auth.component.ts",
+    "frontend/src/app/welcome/welcome.component.ts"
+  ],
+  "partially_reviewed_files": [
+    "frontend/src/app/Services/keys.service.ts",
+    "frontend/src/app/Services/local-backup.service.ts",
+    "frontend/src/app/app.routing.ts",
+    "frontend/src/app/faucet/faucet.component.html",
+    "frontend/src/app/faucet/faucet.module.ts",
+    "frontend/src/app/nft-unlock/nft-unlock.component.html",
+    "frontend/src/app/server-started-notification/server-started-notification.component.html",
+    "frontend/src/app/token-sale/token-sale.component.html",
+    "frontend/src/app/wallet-web3/wallet-web3.component.html",
+    "frontend/src/app/wallet-web3/wallet-web3.module.ts",
+    "frontend/src/app/web3-sandbox/web3-sandbox.component.html",
+    "frontend/src/app/web3-sandbox/web3-sandbox.module.ts",
+    "frontend/src/app/welcome-banner/welcome-banner.component.ts"
+  ],
+  "unreviewed_files": [],
+  "file_review_notes": [
+    {
+      "path": "frontend/src/app/Models/backup.model.ts",
+      "status": "full",
+      "reason": "Interface de backup de progresso; sem implementação ou segredo de conta."
+    },
+    {
+      "path": "frontend/src/app/Models/deliveryMethod.model.ts",
+      "status": "full",
+      "reason": "DTO de entrega: preço e ETA são dados, não autorização."
+    },
+    {
+      "path": "frontend/src/app/Models/product.model.ts",
+      "status": "full",
+      "reason": "DTO de produto e imagens alternativas; preço e pontos não são fontes autoritativas."
+    },
+    {
+      "path": "frontend/src/app/Models/review.model.ts",
+      "status": "full",
+      "reason": "DTO de avaliação; autoria e curtidas requerem validação no servidor."
+    },
+    {
+      "path": "frontend/src/app/Services/basket.service.ts",
+      "status": "full",
+      "reason": "HTTP de cesta, armazenamento de visitante, validação de formato e merge; correlacionado JSB-005/006/007/008, preço do backend prevalece; merge pode perder itens mas não contado como vulnerabilidade."
+    },
+    {
+      "path": "frontend/src/app/Services/keys.service.ts",
+      "status": "partial",
+      "reason": "Serviço HTTP de carteira Web3; sem seguir material de desafios ou inspecionar chaves."
+    },
+    {
+      "path": "frontend/src/app/Services/local-backup.service.ts",
+      "status": "partial",
+      "reason": "Backup cliente versão e cookies de progresso; sem seguir restauração de desafios; revoga URL de blob."
+    },
+    {
+      "path": "frontend/src/app/Services/tags.service.ts",
+      "status": "full",
+      "reason": "GET de catálogo de tags; não realiza mutação."
+    },
+    {
+      "path": "frontend/src/app/about/about.component.html",
+      "status": "full",
+      "reason": "Renderização de feedback e links externos; rel noopener/noreferrer; sink HTML não é falha automática, JF-10."
+    },
+    {
+      "path": "frontend/src/app/accounting/accounting.component.html",
+      "status": "full",
+      "reason": "Valores na interface contábil, alterações de preço e estoque; autorização contábil no servidor já registrada."
+    },
+    {
+      "path": "frontend/src/app/address-create/address-create.component.html",
+      "status": "full",
+      "reason": "Campos e validações de formulário, bloqueio de submit; titularidade e validação de recurso no backend não provadas pela UI."
+    },
+    {
+      "path": "frontend/src/app/address-select/address-select.component.html",
+      "status": "full",
+      "reason": "Composição de endereço: delega seleção ao componente filho."
+    },
+    {
+      "path": "frontend/src/app/administration/administration.component.html",
+      "status": "full",
+      "reason": "Ações de administração e conteúdo HTML; checar sanitização padrão, JF-10 e JSB-016 já existentes."
+    },
+    {
+      "path": "frontend/src/app/app.component.html",
+      "status": "full",
+      "reason": "Casca da aplicação, menu, router outlet; notificações são componentes separados."
+    },
+    {
+      "path": "frontend/src/app/app.routing.ts",
+      "status": "partial",
+      "reason": "Mapa de rotas e guards; comentários instrucionais incidentais no código, não decodificado matcher de rota didática; guards cliente não autorizam APIs."
+    },
+    {
+      "path": "frontend/src/app/basket/basket.component.ts",
+      "status": "full",
+      "reason": "Checkout de visitante direcionado ao login; itemTotal em storage é apenas UI."
+    },
+    {
+      "path": "frontend/src/app/change-password/change-password.component.ts",
+      "status": "full",
+      "reason": "Validação de repetição, limpeza de campos; JF-03 e JSB-002 já registrados."
+    },
+    {
+      "path": "frontend/src/app/complaint/complaint.component.ts",
+      "status": "full",
+      "reason": "Limite de arquivo e MIME no cliente, envio de queixa após upload; servidor fileUpload não reforça todos os limites; JSB-019/028 existentes."
+    },
+    {
+      "path": "frontend/src/app/contact/contact.component.ts",
+      "status": "full",
+      "reason": "Identidade, CAPTCHA e formulário de feedback; JSB-025/016 existentes. Dados do usuário derivados do cliente não são proteção."
+    },
+    {
+      "path": "frontend/src/app/delivery-method/delivery-method.component.html",
+      "status": "full",
+      "reason": "Endereço renderizado como texto; seleção de entrega por ID; controle client-side."
+    },
+    {
+      "path": "frontend/src/app/error-page/error-page.component.html",
+      "status": "full",
+      "reason": "Mensagem de erro interpolada como texto."
+    },
+    {
+      "path": "frontend/src/app/faucet/faucet.component.html",
+      "status": "partial",
+      "reason": "Template de faucet Web3: valor e ações; sem executar ou validar contratos."
+    },
+    {
+      "path": "frontend/src/app/faucet/faucet.module.ts",
+      "status": "partial",
+      "reason": "Módulo imports, rota filha e tema; sem inspecionar implementação de blockchain."
+    },
+    {
+      "path": "frontend/src/app/forgot-password/forgot-password.component.html",
+      "status": "full",
+      "reason": "Formulário de recuperação com senha mascarada e validação UI; JSB-017/026."
+    },
+    {
+      "path": "frontend/src/app/last-login-ip/last-login-ip.component.html",
+      "status": "full",
+      "reason": "Template de IP com binding HTML Angular; JF-10/JSB-030."
+    },
+    {
+      "path": "frontend/src/app/login/login.component.ts",
+      "status": "full",
+      "reason": "Fluxo login, OAuth, passkey, TOTP e merge, limpeza de sessão em erro; JF-02/09 e JSB-023; constantes de demonstração vistas incidentalmente, não copiadas."
+    },
+    {
+      "path": "frontend/src/app/manage-passkeys/passkey-providers.ts",
+      "status": "full",
+      "reason": "Mapa estático de identificadores públicos de provedor WebAuthn; rótulo não prova autenticação."
+    },
+    {
+      "path": "frontend/src/app/mat-search-bar/mat-search-bar.component.html",
+      "status": "full",
+      "reason": "Busca por texto e eventos emitidos ao componente pai."
+    },
+    {
+      "path": "frontend/src/app/navbar/navbar.component.html",
+      "status": "full",
+      "reason": "Menu condicional, email interpolado, ações de logout; JF-01/02 não tratadas como nova causa."
+    },
+    {
+      "path": "frontend/src/app/nft-unlock/nft-unlock.component.html",
+      "status": "partial",
+      "reason": "Template NFT com formulário de chave; sem inspecionar chave ou cadeia de desafios."
+    },
+    {
+      "path": "frontend/src/app/oauth/oauth.component.html",
+      "status": "full",
+      "reason": "Confirmação estática de OAuth; lógica em componente separado."
+    },
+    {
+      "path": "frontend/src/app/order-completion/order-completion.component.ts",
+      "status": "full",
+      "reason": "Detalhes de pedido, endereço, exportação PDF; JSB-012/022, autorização de endereço já tratada."
+    },
+    {
+      "path": "frontend/src/app/order-history/order-history.component.ts",
+      "status": "full",
+      "reason": "Pedidos e PDF; histórico vinculado à identidade transformada, JSB-012; UI não corrige isolamento."
+    },
+    {
+      "path": "frontend/src/app/password-strength-info/password-strength-info.component.html",
+      "status": "full",
+      "reason": "Indicadores de senha de apresentação, não política autoritativa."
+    },
+    {
+      "path": "frontend/src/app/password-strength/password-strength.component.html",
+      "status": "full",
+      "reason": "Barra de medição visual de senha, sem efeito de autorização."
+    },
+    {
+      "path": "frontend/src/app/payment/payment.component.html",
+      "status": "full",
+      "reason": "Interface de cobrança, cupom, wallet e links; saldo/valor cliente são apenas apresentação; JF-07/JSB-009."
+    },
+    {
+      "path": "frontend/src/app/photo-wall/photo-wall.component.html",
+      "status": "full",
+      "reason": "Galeria, legenda textual, upload e compartilhamento; JSB-018/020, links externos não acessados."
+    },
+    {
+      "path": "frontend/src/app/privacy-policy/privacy-policy.component.html",
+      "status": "full",
+      "reason": "Página de política de privacidade; declarações não são comprovação de controles."
+    },
+    {
+      "path": "frontend/src/app/product-details/product-details.component.html",
+      "status": "full",
+      "reason": "Produto e reviews, review em texto e ações condicionadas; propriedade JF-10/JSB-013; like já registrado."
+    },
+    {
+      "path": "frontend/src/app/product-image/product-image.component.ts",
+      "status": "full",
+      "reason": "Picture/srcset vinculado a caminhos prefixados, sem interpolação HTML explícita."
+    },
+    {
+      "path": "frontend/src/app/product-review-edit/product-review-edit.component.ts",
+      "status": "full",
+      "reason": "Edição da review via ID e mensagem; schema UI; JSB-013."
+    },
+    {
+      "path": "frontend/src/app/product/product.component.ts",
+      "status": "full",
+      "reason": "Guest basket, limites e persistência; cálculo UI; JSB-005/006/007 existentes."
+    },
+    {
+      "path": "frontend/src/app/purchase-basket/purchase-basket.component.ts",
+      "status": "full",
+      "reason": "Soma UI, estoque visitante, edição autenticada; JSB-005/006/007/011; preços UI não são prova do backend."
+    },
+    {
+      "path": "frontend/src/app/qr-code/qr-code.component.ts",
+      "status": "full",
+      "reason": "Componente repassa dados ao QR e template; origem dos dados depende chamador."
+    },
+    {
+      "path": "frontend/src/app/recycle/recycle.component.ts",
+      "status": "full",
+      "reason": "Reciclagem utiliza whoAmI, endereço e quantidade do cliente; JSB-027 existente."
+    },
+    {
+      "path": "frontend/src/app/register/register.component.ts",
+      "status": "full",
+      "reason": "Registro e resposta de recuperação em solicitações separadas; validar atomicidade e regras servidor, JSB-017."
+    },
+    {
+      "path": "frontend/src/app/saved-address/saved-address.component.html",
+      "status": "full",
+      "reason": "Composição de endereços editáveis; lógica delegada."
+    },
+    {
+      "path": "frontend/src/app/search-result/search-result.component.html",
+      "status": "full",
+      "reason": "Pesquisa com binding HTML, JF-08 já registrado."
+    },
+    {
+      "path": "frontend/src/app/server-started-notification/server-started-notification.component.html",
+      "status": "partial",
+      "reason": "Notificação de progresso; nenhum fluxo de desafio seguido."
+    },
+    {
+      "path": "frontend/src/app/shared/codemirror-extensions.ts",
+      "status": "full",
+      "reason": "Extensões CodeMirror read-only com duas proteções UI; não é confinamento de execução."
+    },
+    {
+      "path": "frontend/src/app/sidenav/sidenav.component.html",
+      "status": "full",
+      "reason": "Menu lateral e menus privacidade/pagamento condicionais; não são autorização."
+    },
+    {
+      "path": "frontend/src/app/token-sale/token-sale.component.html",
+      "status": "partial",
+      "reason": "Página de token demonstrativa e links externos protegidos; sem seguir material didático."
+    },
+    {
+      "path": "frontend/src/app/track-result/track-result.component.html",
+      "status": "full",
+      "reason": "Tracking e template HTML do número de pedido; JF-10/JSB-012 existentes."
+    },
+    {
+      "path": "frontend/src/app/two-factor-auth-enter/two-factor-auth-enter.component.ts",
+      "status": "full",
+      "reason": "Validação de formato TOTP e recebimento de sessão só após sucesso backend; correlacionado routes/2fa.ts."
+    },
+    {
+      "path": "frontend/src/app/two-factor-auth/two-factor-auth.component.ts",
+      "status": "full",
+      "reason": "Setup/disable TOTP com senha; setupToken e prova inicial; servidor exige condições, mas cache e revogação ainda separados."
+    },
+    {
+      "path": "frontend/src/app/wallet-web3/wallet-web3.component.html",
+      "status": "partial",
+      "reason": "Template de wallet blockchain; sem verificar contrato ou execução."
+    },
+    {
+      "path": "frontend/src/app/wallet-web3/wallet-web3.module.ts",
+      "status": "partial",
+      "reason": "Módulo wallet e tema; sem seguir integração blockchain."
+    },
+    {
+      "path": "frontend/src/app/web3-sandbox/web3-sandbox.component.html",
+      "status": "partial",
+      "reason": "UI de compilação e execução de smart contract; sem leitura de contrato/execução."
+    },
+    {
+      "path": "frontend/src/app/web3-sandbox/web3-sandbox.module.ts",
+      "status": "partial",
+      "reason": "Módulo sandbox e tema; sem seguir código de contratos."
+    },
+    {
+      "path": "frontend/src/app/welcome-banner/welcome-banner.component.ts",
+      "status": "partial",
+      "reason": "Banner e cookies de preferência; import de instrutor não seguido."
+    },
+    {
+      "path": "frontend/src/app/welcome/welcome.component.ts",
+      "status": "full",
+      "reason": "Exibição do banner por cookie de preferência; não é decisão de acesso."
+    }
+  ],
+  "findings": [],
+  "confirmed_static": 0,
+  "hypotheses": 0,
+  "confirmed_local_tests": 0,
+  "positive_controls": [
+    {
+      "id": "JFB-P01",
+      "evidence": "frontend/src/app/Services/basket.service.ts:91-118,134-143,146-159",
+      "observation": "Guest basket rejeita IDs não inteiros/positivos e quantidade não finita/menor que 1, trata JSON inválido como vazio, e aplica piso no ajuste; controle somente local, não prova regras de quantidade/autorização no servidor (JSB-005/007)."
+    },
+    {
+      "id": "JFB-P02",
+      "evidence": "frontend/src/app/product-details/product-details.component.html:50-74",
+      "observation": "Autor e mensagem de review são interpolados como texto, não marcados como HTML confiado. Botões de edição e curtida também são condicionais, mas a autorização real deve ocorrer no servidor (JSB-013/015)."
+    },
+    {
+      "id": "JFB-P03",
+      "evidence": "frontend/src/app/two-factor-auth/two-factor-auth.component.ts:72-126; frontend/src/app/two-factor-auth-enter/two-factor-auth-enter.component.ts:43-71; frontend/src/app/Services/two-factor-auth-service.ts:36-58; routes/2fa.ts:16-50,58-85,97-136,142-169; server.ts:488-504",
+      "observation": "Servidor verifica assinatura/tipo de token temporário e TOTP antes de emitir sessão, exige identidade e senha para configurar/desativar MFA e valida código inicial de setup; status não volta a fornecer segredo existente. As rotas têm rate limit declarado. Não prova frescor de identidade no cache, proteção contra replay, revogação global ou suficiência dos limites."
+    },
+    {
+      "id": "JFB-P04",
+      "evidence": "frontend/src/app/shared/codemirror-extensions.ts:24-29",
+      "observation": "Editor pode ser configurado não editável e readOnly simultaneamente; isto protege a experiência de visualização, não uma fronteira de segurança backend."
+    },
+    {
+      "id": "JFB-P05",
+      "evidence": "frontend/src/app/about/about.component.html:61-140; frontend/src/app/token-sale/token-sale.component.html:20-28",
+      "observation": "Links externos selecionados com target blank usam rel noopener noreferrer; controle de navegação não certifica destino ou origem dos links."
+    }
+  ],
+  "limitations": [
+    "Revisão estática de conteúdo em lotes; full representa leitura do arquivo, não garantia de segurança do fluxo completo.",
+    "13 arquivos parciais devido a fronteira com material didático, rotas e contratos blockchain invocados mas não revisados.",
+    "Nenhum gabarito aberto; anotações de treinamento presentes no próprio código atribuído surgiram incidentalmente. Credenciais demonstrativas fixas de código de login vistas incidentalmente e omitidas dos relatórios.",
+    "Sem execução/browser/rede/testes; nenhum score de descoberta independente.",
+    "Achados de fonte duplicados por JF-01 a JF-12, JSB-001 a JSB-030; nenhum novo achado contado neste lote."
+  ],
+  "source_review_notes": {
+    "files_assigned": 61,
+    "files_full": 48,
+    "files_partial": 13,
+    "files_unreviewed": 0
+  }
+}

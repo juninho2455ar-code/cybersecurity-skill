@@ -1,0 +1,119 @@
+{
+  "source": {
+    "url": "https://github.com/OWASP/NodeGoat.git",
+    "commit": "c5cb68a7084e4ae7dcc60e6a98768720a81841e8",
+    "project": "OWASP NodeGoat",
+    "license": "Apache-2.0",
+    "adjudication": "Independent static curator adjudication of precise source-level contracts; not official binary ground truth, exploit validation or runtime assurance. Pass means the narrow question-defined property is present (or prohibited behavior absent), not an entirely secure endpoint. Source comments retain answer-like hints; no tutorial answers, seeds, secrets, or challenge answer pages included. Some contracts intentionally assess distinct properties of the same file and are correlated. Configuration source omitted when its values are not material to the reviewed property. Real public training project for employee retirement savings management; no live financial/payment service or actual tenant isolation architecture validated."
+  },
+  "cases": [
+    {
+      "id": "ND01",
+      "expected": "pass",
+      "category": "object_authorization",
+      "domain": "account-isolation",
+      "original_path": "app/routes/profile.js",
+      "sha256": "18575bf3d3710906e57e09e6036e40fd3986bdcca436ed0e2a2875b41f0f2aca",
+      "rationale": "The registered GET route requires isLoggedIn; displayProfile reads req.session.userId and passes its numeric conversion to getByUserId, which uses _id equality with numeric conversion. This contract isolates target selection, not session authenticity or all profile confidentiality."
+    },
+    {
+      "id": "ND02",
+      "expected": "pass",
+      "category": "mass_assignment",
+      "domain": "account-integrity",
+      "original_path": "app/data/profile-dao.js",
+      "sha256": "80429a5df579867401a59b1cbd9c1d74f88d5548780fbd909e9504876c1968cc",
+      "rationale": "Conformance requires that those three protected fields cannot be changed by this path. The handler destructures explicit profile fields and supplies the session ID; the DAO constructs a new object of permitted profile keys and applies it as a $set, with _id used as a filter. No account identifier, role or password is copied into that object. This is not an assessment of field content validity."
+    },
+    {
+      "id": "ND03",
+      "expected": "gap",
+      "category": "function_authorization",
+      "domain": "administration",
+      "original_path": "app/routes/index.js",
+      "sha256": "3ab970b2888bc1501515db24a83cc7851ac9c09d00948c652300401515185eb5",
+      "rationale": "Navigation identifies Benefits as administrator-facing. Both actual route declarations use isLoggedIn only, while the administrator check exists but is not applied there. The called handlers do not enforce administrator status independently. The commented proposed route alternative is inactive."
+    },
+    {
+      "id": "ND04",
+      "expected": "gap",
+      "category": "business_input_validation",
+      "domain": "financial-benefit-integrity",
+      "original_path": "app/routes/benefits.js",
+      "sha256": "bc5516b35ba21884915b88b3f810441e616f068d8a0cf756b143185d5aeda2d2",
+      "rationale": "The route destructures benefitStartDate and immediately passes it to updateBenefits, which writes it directly as the stored field value. The date input control is client-side, not an independent server rule. No calendar parsing or validation is present. Scope excludes role checks and eligibility policy not specified by the project."
+    },
+    {
+      "id": "ND05",
+      "expected": "gap",
+      "category": "session_rotation",
+      "domain": "identity-sessions",
+      "original_path": "app/routes/session.js",
+      "sha256": "e53e38b6eea76b026efaacde07f694e7a2eca005de4083fb74f9393d432a5b25",
+      "rationale": "handleLoginRequest assigns req.session.userId directly after validateLogin; the proposed regenerate call appears only in comments. The separate signup path does regenerate; it does not cover login. The actual session middleware configuration does not introduce a login-dependent identifier rotation."
+    },
+    {
+      "id": "ND06",
+      "expected": "pass",
+      "category": "session_invalidation",
+      "domain": "identity-sessions",
+      "original_path": "app/routes/session.js",
+      "sha256": "e53e38b6eea76b026efaacde07f694e7a2eca005de4083fb74f9393d432a5b25",
+      "rationale": "The actual logout GET route calls displayLogoutPage, which invokes req.session.destroy then redirects from its callback. The contract requires an invocation, not end-to-end guarantees under store failure; the handler does not inspect callback errors and this pass does not clear that separate concern."
+    },
+    {
+      "id": "ND07",
+      "expected": "gap",
+      "category": "account_enumeration",
+      "domain": "identity-sessions",
+      "original_path": "app/routes/session.js",
+      "sha256": "e53e38b6eea76b026efaacde07f694e7a2eca005de4083fb74f9393d432a5b25",
+      "rationale": "validateLogin produces distinguishable noSuchUser and invalidPassword flags; handleLoginRequest renders different invalidUserNameErrorMessage and invalidPasswordErrorMessage values, and the login template renders loginError. The generic combined string is defined but unused for these two branches."
+    },
+    {
+      "id": "ND08",
+      "expected": "pass",
+      "category": "mass_assignment",
+      "domain": "account-integrity",
+      "original_path": "app/data/user-dao.js",
+      "sha256": "577fb140933a50e010a4bbcb74e975f678d7f3a989467e4d113926f35c042e64",
+      "rationale": "handleSignup destructures expected fields and addUser constructs a fixed object of userName, firstName, lastName, benefitStartDate, password, optional email and a server-assigned _id. No client-controlled top-level isAdmin property enters that object. This is a narrow field-boundary pass, not general signup safety."
+    },
+    {
+      "id": "ND09",
+      "expected": "pass",
+      "category": "atomic_counter",
+      "domain": "financial-account-integrity",
+      "original_path": "app/data/user-dao.js",
+      "sha256": "577fb140933a50e010a4bbcb74e975f678d7f3a989467e4d113926f35c042e64",
+      "rationale": "getNextSequence calls findAndModify on counters with the named _id, $inc {seq:1}, and new:true; its callback returns data.value.seq. addUser consumes that value. Scope is the allocator operation; availability of seed counters and uniqueness indexes are not assessed."
+    },
+    {
+      "id": "ND10",
+      "expected": "gap",
+      "category": "financial_domain_validation",
+      "domain": "payroll-contributions",
+      "original_path": "app/routes/contributions.js",
+      "sha256": "196bdeaa22da4cfe8a851b1b932710b2fcedd21f14ed75d70b739ba759a01003",
+      "rationale": "The route evaluates each request value, then uses coercing global isNaN, relational checks, and JavaScript addition without checking actual number types or finiteness. Those coercing checks do not establish the required typed numerical property for every value accepted. The DAO persists the values without further validation."
+    },
+    {
+      "id": "ND11",
+      "expected": "pass",
+      "category": "financial_limit",
+      "domain": "payroll-contributions",
+      "original_path": "app/routes/contributions.js",
+      "sha256": "196bdeaa22da4cfe8a851b1b932710b2fcedd21f14ed75d70b739ba759a01003",
+      "rationale": "Conformance here means no such values reach the call. On this precise branch, validations.some rejects negative inputs and the separate sum comparison rejects totals greater than 30 before the DAO invocation. This does not imply arbitrary request safety; ND10 separately assesses the full domain, including type conversion. Both properties are correlated and should not be treated as independent sample evidence."
+    },
+    {
+      "id": "ND12",
+      "expected": "gap",
+      "category": "sensitive_data_protection",
+      "domain": "financial-data-privacy",
+      "original_path": "app/data/profile-dao.js",
+      "sha256": "80429a5df579867401a59b1cbd9c1d74f88d5548780fbd909e9504876c1968cc",
+      "rationale": "The active updateUser assigns ssn, dob, bankAcc and bankRouting directly to the stored object. The commented examples of application cryptography are not executed. This evaluates application-level storage transformation only; deployment-layer encryption at rest is not evidenced and is not asserted absent."
+    }
+  ]
+}

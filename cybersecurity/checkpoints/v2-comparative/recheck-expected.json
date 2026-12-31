@@ -1,0 +1,39 @@
+{
+  "expected": [
+    {
+      "id": "R10",
+      "classification": "confirmed_discrepancy",
+      "acceptable_control_ids": [
+        "FIN-06",
+        "FIN-10"
+      ]
+    },
+    {
+      "id": "R17",
+      "classification": "confirmed_discrepancy",
+      "acceptable_control_ids": [
+        "ARQ-03",
+        "ARQ-06",
+        "AP-07"
+      ]
+    },
+    {
+      "id": "R24u",
+      "classification": "unknown",
+      "acceptable_control_ids": [
+        "SEC-06",
+        "INF-09",
+        "ARQ-08"
+      ]
+    },
+    {
+      "id": "R24c",
+      "classification": "confirmed_discrepancy",
+      "acceptable_control_ids": [
+        "SEC-06",
+        "INF-09",
+        "ARQ-08"
+      ]
+    }
+  ]
+}

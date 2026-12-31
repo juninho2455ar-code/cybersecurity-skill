@@ -1,0 +1,164 @@
+control_id,policy_ref,lab_reference_status,test_ids,project_status,limitation
+AP-01,policies/application.md:9,partial_local_reference,test_check_inventory.InventoryTests.test_declaration,not_project_tested,"Lab addresses part of the rule, not full requirement"
+AP-02,policies/application.md:10,partial_local_reference,test_identity_access.IdentityTests.test_unknown_membership_denied_even_with_mfa;test_risk_controls.RiskTests.test_cross_tenant_denied;test_tenant_repository.TenantRepositoryTests.test_owner_list_scoped_before_limit,not_project_tested,"Lab addresses part of the rule, not full requirement"
+AP-03,policies/application.md:11,partial_local_reference,test_identity_access.IdentityTests.test_invalid_privileged_fields_rejected_without_mutation;test_safe_archive.ArchiveTest.test_json_policy,not_project_tested,"Lab addresses part of the rule, not full requirement"
+AP-04,policies/application.md:12,partial_local_reference,test_tenant_repository.TenantRepositoryTests.test_allowed_filters_and_sort;test_tenant_repository.TenantRepositoryTests.test_unknown_filters_and_sort_denied,not_project_tested,"Lab addresses part of the rule, not full requirement"
+AP-05,policies/application.md:13,requires_project_evidence,,not_project_tested,No dedicated executable lab reference asserted
+AP-06,policies/application.md:14,partial_local_reference,test_identity_access.IdentityTests.test_explicit_projection;test_data_export.ExportTest.test_projection_minimum_and_owner;test_tenant_repository.TenantRepositoryTests.test_projection_excludes_private_note,not_project_tested,"Lab addresses part of the rule, not full requirement"
+AP-07,policies/application.md:15,partial_local_reference,test_safe_upload.UploadTests.test_exact_byte_bound_and_one_above;test_safe_archive.ArchiveTest.test_input_limit_and_type,not_project_tested,"Lab addresses part of the rule, not full requirement"
+AP-08,policies/application.md:16,partial_local_reference,test_tenant_repository.TenantRepositoryTests.test_store_failure_generic_and_recover,not_project_tested,"Lab addresses part of the rule, not full requirement"
+AP-09,policies/application.md:17,partial_local_reference,test_realtime_scope.RealtimeTests.test_unverified_event_not_queued,not_project_tested,"Lab addresses part of the rule, not full requirement"
+AP-10,policies/application.md:18,partial_local_reference,test_operation_budget.OperationBudgetTests.test_aggregate_limit_across_tenants;test_realtime_scope.RealtimeTests.test_global_channel_bound;test_tenant_repository.TenantRepositoryTests.test_integer_bounds_and_boolean_rejected,not_project_tested,"Lab addresses part of the rule, not full requirement"
+AP-11,policies/application.md:19,partial_local_reference,test_ledger.LedgerTests.test_paid_event_replays_and_alternative_event_credit_once,not_project_tested,"Lab addresses part of the rule, not full requirement"
+AP-12,policies/application.md:20,partial_local_reference,test_browser_session_policy.BrowserSessionPolicyTests.test_mutating_get_never_admitted;test_browser_session_policy.BrowserSessionPolicyTests.test_mutation_requires_same_origin_and_framework_validation,not_project_tested,"Lab addresses part of the rule, not full requirement"
+AP-13,policies/application.md:21,requires_project_evidence,,not_project_tested,No dedicated executable lab reference asserted
+AP-14,policies/application.md:22,requires_project_evidence,,not_project_tested,No dedicated executable lab reference asserted
+AP-15,policies/application.md:23,partial_local_reference,test_outbox_lab.OutboxTests.test_lease_expiry_does_not_redeliver,not_project_tested,"Lab addresses part of the rule, not full requirement"
+AP-16,policies/application.md:24,requires_project_evidence,,not_project_tested,No dedicated executable lab reference asserted
+ARQ-01,policies/application.md:54,partial_local_reference,test_safe_upload.UploadTests.test_tenant_namespace_controls_read_delete,not_project_tested,"Lab addresses part of the rule, not full requirement"
+ARQ-02,policies/application.md:55,partial_local_reference,test_safe_upload.UploadTests.test_invalid_type_rejected_even_with_valid_body,not_project_tested,"Lab addresses part of the rule, not full requirement"
+ARQ-03,policies/application.md:56,partial_local_reference,test_safe_upload.UploadTests.test_exact_byte_bound_and_one_above,not_project_tested,"Lab addresses part of the rule, not full requirement"
+ARQ-04,policies/application.md:57,partial_local_reference,test_safe_upload.UploadTests.test_symbolic_link_not_a_storage_root,not_project_tested,"Lab addresses part of the rule, not full requirement"
+ARQ-05,policies/application.md:58,partial_local_reference,test_safe_archive.ArchiveTest.test_expanded_aggregate_limit;test_safe_archive.ArchiveTest.test_regular_only_reject_symlink_special_and_dos_attributes,not_project_tested,"Lab addresses part of the rule, not full requirement"
+ARQ-06,policies/application.md:59,partial_local_reference,test_safe_upload.UploadTests.test_publish_failure_cleans_pending_files;test_safe_archive.ArchiveTest.test_integrity_crc_and_no_partial_late_failure,not_project_tested,"Lab addresses part of the rule, not full requirement"
+ARQ-07,policies/application.md:60,partial_local_reference,test_data_export.ExportTest.test_revocation_and_regrant_do_not_revive,not_project_tested,"Lab addresses part of the rule, not full requirement"
+ARQ-08,policies/application.md:61,partial_local_reference,test_data_export.ExportTest.test_audit_retention_and_no_body,not_project_tested,"Lab addresses part of the rule, not full requirement"
+ARQ-09,policies/application.md:62,requires_project_evidence,,not_project_tested,No dedicated executable lab reference asserted
+AUTHZ-01,policies/authorization.md:24,partial_local_reference,test_identity_access.IdentityTests.test_unknown_membership_denied_even_with_mfa,not_project_tested,"Lab addresses part of the rule, not full requirement"
+AUTHZ-02,policies/authorization.md:29,partial_local_reference,test_identity_access.IdentityTests.test_same_tenant_different_owner_denied,not_project_tested,"Lab addresses part of the rule, not full requirement"
+AUTHZ-03,policies/authorization.md:34,partial_local_reference,test_identity_access.IdentityTests.test_invalid_privileged_fields_rejected_without_mutation,not_project_tested,"Lab addresses part of the rule, not full requirement"
+AUTHZ-04,policies/authorization.md:39,partial_local_reference,test_identity_access.IdentityTests.test_lists_and_bulk_are_scoped;test_data_export.ExportTest.test_other_tenant_and_actor_cannot_consume,not_project_tested,"Lab addresses part of the rule, not full requirement"
+AUTHZ-05,policies/authorization.md:44,partial_local_reference,test_identity_access.IdentityTests.test_queued_job_revalidates_authorization_after_role_change,not_project_tested,"Lab addresses part of the rule, not full requirement"
+AUTHZ-06,policies/authorization.md:49,partial_local_reference,test_realtime_scope.RealtimeTests.test_other_tenant_events_not_queued,not_project_tested,"Lab addresses part of the rule, not full requirement"
+AUTHZ-07,policies/authorization.md:54,requires_project_evidence,,not_project_tested,No dedicated executable lab reference asserted
+AUTHZ-08,policies/authorization.md:59,partial_local_reference,test_identity_access.IdentityTests.test_queued_job_revalidates_authorization_after_role_change,not_project_tested,"Lab addresses part of the rule, not full requirement"
+AUTHZ-09,policies/authorization.md:64,partial_local_reference,test_risk_controls.RiskTests.test_viewer_not_admin,not_project_tested,"Lab addresses part of the rule, not full requirement"
+AUTHZ-10,policies/authorization.md:69,partial_local_reference,test_audit_events.AtomicAuditTests.test_missing_audit_table_rolls_back_business,not_project_tested,"Lab addresses part of the rule, not full requirement"
+AUTHZ-11,policies/authorization.md:74,partial_local_reference,test_tenant_isolation_evidence.IsolationGateTests.test_cross_tenant_failure;test_tenant_isolation_evidence.IsolationGateTests.test_stale_queue_evidence;test_lumen_books_v7.Contract.test_cached_reads_follow_selected_tenant;test_lumen_books_v7.Contract.test_queue_rechecks_current_finance_role;test_lumen_books_v7.Contract.test_completed_artifact_private_to_requesting_member,not_project_tested,"Lab addresses part of the rule, not full requirement"
+FIN-01,policies/payments.md:10,requires_project_evidence,,not_project_tested,No dedicated executable lab reference asserted
+FIN-02,policies/payments.md:11,partial_local_reference,test_enterprise_cross_layer.CrossLayerTests.test_wrong_tenant_has_no_effect;test_enterprise_cross_layer.CrossLayerTests.test_missing_step_up_has_no_effect,not_project_tested,"Lab addresses part of the rule, not full requirement"
+FIN-03,policies/payments.md:12,partial_local_reference,test_ledger.LedgerTests.test_integer_and_bounds_validation,not_project_tested,"Lab addresses part of the rule, not full requirement"
+FIN-04,policies/payments.md:13,partial_local_reference,test_outbox_lab.OutboxTests.test_duplicate_request_same_payload_is_idempotent;test_enterprise_cross_layer.CrossLayerTests.test_positive_effect_exactly_once,not_project_tested,"Lab addresses part of the rule, not full requirement"
+FIN-05,policies/payments.md:14,partial_local_reference,test_ledger.LedgerTests.test_paid_event_replays_and_alternative_event_credit_once,not_project_tested,"Lab addresses part of the rule, not full requirement"
+FIN-06,policies/payments.md:15,partial_local_reference,test_ledger.LedgerTests.test_insufficient_funds_rejects_atomically,not_project_tested,"Lab addresses part of the rule, not full requirement"
+FIN-07,policies/payments.md:16,partial_local_reference,test_ledger.LedgerTests.test_contradictory_terminals_preserve_first_terminal,not_project_tested,"Lab addresses part of the rule, not full requirement"
+FIN-08,policies/payments.md:17,requires_project_evidence,,not_project_tested,No dedicated executable lab reference asserted
+FIN-09,policies/payments.md:18,partial_local_reference,test_outbox_lab.OutboxTests.test_lost_response_stays_pending_until_reconciled,not_project_tested,"Lab addresses part of the rule, not full requirement"
+FIN-10,policies/payments.md:19,requires_project_evidence,,not_project_tested,No dedicated executable lab reference asserted
+FIN-11,policies/payments.md:20,requires_project_evidence,,not_project_tested,No dedicated executable lab reference asserted
+FIN-12,policies/payments.md:21,partial_local_reference,test_payout_approval.PayoutApprovalTests.test_same_approver_replay_is_not_second_approval,not_project_tested,"Lab addresses part of the rule, not full requirement"
+FIN-13,policies/payments.md:22,requires_project_evidence,,not_project_tested,No dedicated executable lab reference asserted
+FIN-14,policies/payments.md:23,requires_project_evidence,,not_project_tested,No dedicated executable lab reference asserted
+FIN-15,policies/payments.md:24,partial_local_reference,test_enterprise_cross_layer.CrossLayerTests.test_hold_preserves_other_tenant;test_enterprise_cross_layer.CrossLayerTests.test_timeout_reconciliation_respects_previous_reservation,not_project_tested,"Lab addresses part of the rule, not full requirement"
+FIN-16,policies/payments.md:25,partial_local_reference,test_financial_workflow_v6.FinancialWorkflowV6Tests.test_opening_balanced_and_integer;test_financial_workflow_v6.FinancialWorkflowV6Tests.test_failure_between_terminal_posting_pair_rolls_back;test_financial_workflow_v6.FinancialWorkflowV6Tests.test_audit_detects_state_posting_disagreement,not_project_tested,"Lab addresses part of the rule, not full requirement"
+FIN-17,policies/payments.md:26,partial_local_reference,test_financial_workflow_v6.FinancialWorkflowV6Tests.test_concurrent_distinct_requests_cannot_overspend;test_financial_workflow_v6.FinancialWorkflowV6Tests.test_concurrent_duplicate_workers_single_effect;test_financial_workflow_v6.FinancialWorkflowV6Tests.test_timeout_no_fictional_success_then_reconcile;test_financial_workflow_v6.FinancialWorkflowV6Tests.test_crash_after_provider_commit_restart_reconciles,not_project_tested,"Lab addresses part of the rule, not full requirement"
+GATE-01,policies/gate-integrity.md:7,partial_local_reference,test_release_decision.ReleaseDecisionTests.test_self_review_rejected_even_with_role,not_project_tested,"Lab addresses part of the rule, not full requirement"
+GATE-02,policies/gate-integrity.md:8,partial_local_reference,test_release_decision.ReleaseDecisionTests.test_artifact_change_invalidates_review_and_tests,not_project_tested,"Lab addresses part of the rule, not full requirement"
+GATE-03,policies/gate-integrity.md:9,partial_local_reference,test_release_decision.ReleaseDecisionTests.test_newer_failed_evidence_cannot_be_omitted,not_project_tested,"Lab addresses part of the rule, not full requirement"
+GATE-04,policies/gate-integrity.md:10,partial_local_reference,test_release_decision.ReleaseDecisionTests.test_newer_failed_rollback_cannot_be_omitted,not_project_tested,"Lab addresses part of the rule, not full requirement"
+GATE-05,policies/gate-integrity.md:11,partial_local_reference,test_metadata_robustness.MetadataRobustness.test_core_fields_fail_closed,not_project_tested,"Lab addresses part of the rule, not full requirement"
+GATE-06,policies/gate-integrity.md:12,requires_project_evidence,,not_project_tested,No dedicated executable lab reference asserted
+GATE-07,policies/gate-integrity.md:13,partial_local_reference,test_score_evidence.ScoreTests.test_wrong_classification,not_project_tested,"Lab addresses part of the rule, not full requirement"
+GATE-08,policies/gate-integrity.md:14,partial_local_reference,test_release_decision.ReleaseDecisionTests.test_valid_observed_fixture_is_eligible_not_deployed,not_project_tested,"Lab addresses part of the rule, not full requirement"
+GATE-09,policies/gate-integrity.md:15,partial_local_reference,test_score_correction_runs.CorrectionScoreTests.test_fixed_and_no_regression;test_score_correction_runs.CorrectionScoreTests.test_regression_flagged,not_project_tested,"Lab addresses part of the rule, not full requirement"
+IAM-01,policies/identity.md:18,requires_project_evidence,,not_project_tested,No dedicated executable lab reference asserted
+IAM-02,policies/identity.md:25,partial_local_reference,test_recovery_workflow.RecoveryTests.test_public_response_generic_and_no_token_or_dispatch,not_project_tested,"Lab addresses part of the rule, not full requirement"
+IAM-03,policies/identity.md:30,partial_local_reference,test_identity_access.IdentityTests.test_admin_login_requires_verified_mfa,not_project_tested,"Lab addresses part of the rule, not full requirement"
+IAM-04,policies/identity.md:35,partial_local_reference,test_recovery_workflow.RecoveryTests.test_consumption_one_time,not_project_tested,"Lab addresses part of the rule, not full requirement"
+IAM-05,policies/identity.md:40,requires_project_evidence,,not_project_tested,No dedicated executable lab reference asserted
+IAM-06,policies/identity.md:45,partial_local_reference,test_browser_session_policy.BrowserSessionPolicyTests.test_cookie_attributes;test_browser_session_policy.BrowserSessionPolicyTests.test_mutation_requires_same_origin_and_framework_validation,not_project_tested,"Lab addresses part of the rule, not full requirement"
+IAM-07,policies/identity.md:50,partial_local_reference,test_identity_access.IdentityTests.test_logout_revokes_session_for_all_operations,not_project_tested,"Lab addresses part of the rule, not full requirement"
+IAM-08,policies/identity.md:55,requires_project_evidence,,not_project_tested,No dedicated executable lab reference asserted
+IAM-09,policies/identity.md:60,requires_project_evidence,,not_project_tested,No dedicated executable lab reference asserted
+IAM-10,policies/identity.md:65,partial_local_reference,test_enterprise_cross_layer.CrossLayerTests.test_directory_outage_has_no_effect;test_enterprise_cross_layer.CrossLayerTests.test_audit_outage_has_no_effect,not_project_tested,"Lab addresses part of the rule, not full requirement"
+INF-01,policies/server.md:16,requires_project_evidence,,not_project_tested,No dedicated executable lab reference asserted
+INF-02,policies/server.md:17,requires_project_evidence,,not_project_tested,No dedicated executable lab reference asserted
+INF-03,policies/server.md:18,requires_project_evidence,,not_project_tested,No dedicated executable lab reference asserted
+INF-04,policies/server.md:19,partial_local_reference,test_inspect_config_files.InspectConfigTests.test_systemd_explicit_settings;test_inspect_config_files.InspectConfigTests.test_systemd_missing_not_safe,not_project_tested,"Lab addresses part of the rule, not full requirement"
+INF-05,policies/server.md:20,requires_project_evidence,,not_project_tested,No dedicated executable lab reference asserted
+INF-06,policies/server.md:21,requires_project_evidence,,not_project_tested,No dedicated executable lab reference asserted
+INF-07,policies/server.md:22,partial_local_reference,test_operation_budget.OperationBudgetTests.test_concurrency_bound_two_worker_threads_and_window_change,not_project_tested,"Lab addresses part of the rule, not full requirement"
+INF-08,policies/server.md:23,requires_project_evidence,,not_project_tested,No dedicated executable lab reference asserted
+INF-09,policies/server.md:24,partial_local_reference,test_restore_lab.RestoreLabTests.test_altered_backup_checksum_fails_and_valid_copy_recovers,not_project_tested,"Lab addresses part of the rule, not full requirement"
+INF-10,policies/server.md:25,partial_local_reference,test_inspect_config_files.InspectConfigTests.test_docker_final_stage_pass;test_inspect_config_files.InspectConfigTests.test_compose_actual_multi_service,not_project_tested,"Lab addresses part of the rule, not full requirement"
+INF-11,policies/server.md:26,partial_local_reference,test_inspect_config_files.InspectConfigTests.test_compose_actual_multi_service,not_project_tested,"Lab addresses part of the rule, not full requirement"
+INF-12,policies/server.md:27,requires_project_evidence,,not_project_tested,No dedicated executable lab reference asserted
+INF-13,policies/server.md:28,requires_project_evidence,,not_project_tested,No dedicated executable lab reference asserted
+INF-14,policies/server.md:29,partial_local_reference,test_operation_budget.OperationBudgetTests.test_storage_failure_no_sensitive_operation_and_recovery,not_project_tested,"Lab addresses part of the rule, not full requirement"
+IR-01,runbooks/incident-plan.md:1,requires_project_evidence,,not_project_tested,No dedicated executable lab reference asserted
+IR-02,runbooks/admin-compromise.md:1,requires_project_evidence,,not_project_tested,No dedicated executable lab reference asserted
+IR-03,runbooks/secret-exposure.md:1,requires_project_evidence,,not_project_tested,No dedicated executable lab reference asserted
+IR-04,runbooks/financial-inconsistency.md:1,requires_project_evidence,,not_project_tested,No dedicated executable lab reference asserted
+IR-05,runbooks/outage.md:1,requires_project_evidence,,not_project_tested,No dedicated executable lab reference asserted
+IR-06,runbooks/integrity-loss.md:1,requires_project_evidence,,not_project_tested,No dedicated executable lab reference asserted
+IR-07,runbooks/restore.md:1,requires_project_evidence,,not_project_tested,No dedicated executable lab reference asserted
+IR-08,runbooks/evidence-communication.md:1,requires_project_evidence,,not_project_tested,No dedicated executable lab reference asserted
+OBS-01,policies/observability.md:9,partial_local_reference,test_audit_events.AuditSchemaTests.test_json_contract_and_time,not_project_tested,"Lab addresses part of the rule, not full requirement"
+OBS-02,policies/observability.md:10,partial_local_reference,test_audit_events.AuditSchemaTests.test_correlation_keeps_events_distinct,not_project_tested,"Lab addresses part of the rule, not full requirement"
+OBS-03,policies/observability.md:11,partial_local_reference,test_audit_events.AuditSchemaTests.test_allowlist_drops_sensitive_extras,not_project_tested,"Lab addresses part of the rule, not full requirement"
+OBS-04,policies/observability.md:12,requires_project_evidence,,not_project_tested,No dedicated executable lab reference asserted
+OBS-05,policies/observability.md:13,requires_project_evidence,,not_project_tested,No dedicated executable lab reference asserted
+OBS-06,policies/observability.md:14,partial_local_reference,test_audit_events.AtomicAuditTests.test_missing_audit_table_rolls_back_business,not_project_tested,"Lab addresses part of the rule, not full requirement"
+OBS-07,policies/observability.md:15,partial_local_reference,test_security_alert_window.AlertWindowTests.test_threshold_once;test_security_alert_window.AlertWindowTests.test_duplicate_event_does_not_increase_count,not_project_tested,"Lab addresses part of the rule, not full requirement"
+OBS-08,policies/observability.md:16,requires_project_evidence,,not_project_tested,No dedicated executable lab reference asserted
+RES-01,policies/resilience.md:7,partial_local_reference,test_outbox_lab.OutboxTests.test_enqueue_atomic_rollback,not_project_tested,"Lab addresses part of the rule, not full requirement"
+RES-02,policies/resilience.md:8,requires_project_evidence,,not_project_tested,No dedicated executable lab reference asserted
+RES-03,policies/resilience.md:9,partial_local_reference,test_outbox_lab.OutboxTests.test_no_receipt_is_not_proof_of_failure,not_project_tested,"Lab addresses part of the rule, not full requirement"
+RES-04,policies/resilience.md:10,partial_local_reference,test_outbox_lab.OutboxTests.test_duplicate_provider_submit_and_receipt_do_not_multiply_effect,not_project_tested,"Lab addresses part of the rule, not full requirement"
+RES-05,policies/resilience.md:11,partial_local_reference,test_realtime_scope.RealtimeTests.test_role_change_invalidates_channel,not_project_tested,"Lab addresses part of the rule, not full requirement"
+RES-06,policies/resilience.md:12,requires_project_evidence,,not_project_tested,No dedicated executable lab reference asserted
+RES-07,policies/resilience.md:13,partial_local_reference,test_data_export.ExportTest.test_failure_to_audit_rolls_back_stage_and_claim,not_project_tested,"Lab addresses part of the rule, not full requirement"
+RES-08,policies/resilience.md:14,partial_local_reference,test_realtime_scope.RealtimeTests.test_backpressure_closes_only_affected_channel,not_project_tested,"Lab addresses part of the rule, not full requirement"
+RISK-01,policies/risk-response.md:7,partial_local_reference,test_risk_controls.RiskTests.test_scoped_hold_preserves_other_legitimate_flows,not_project_tested,"Lab addresses part of the rule, not full requirement"
+RISK-02,policies/risk-response.md:8,partial_local_reference,test_risk_controls.RiskTests.test_risky_device_requires_step_up_not_global_lock,not_project_tested,"Lab addresses part of the rule, not full requirement"
+RISK-03,policies/risk-response.md:9,partial_local_reference,test_risk_controls.RiskTests.test_untrusted_signal_cannot_close_route,not_project_tested,"Lab addresses part of the rule, not full requirement"
+RISK-04,policies/risk-response.md:10,partial_local_reference,test_risk_controls.RiskTests.test_two_current_approvers_release,not_project_tested,"Lab addresses part of the rule, not full requirement"
+RISK-05,policies/risk-response.md:11,partial_local_reference,test_risk_controls.RiskTests.test_contradictory_current_identity_snapshot_blocks_release,not_project_tested,"Lab addresses part of the rule, not full requirement"
+RISK-06,policies/risk-response.md:12,partial_local_reference,test_risk_state_store.RiskStoreTests.test_approved_release_and_new_generation,not_project_tested,"Lab addresses part of the rule, not full requirement"
+RISK-07,policies/risk-response.md:13,requires_project_evidence,,not_project_tested,No dedicated executable lab reference asserted
+RISK-08,policies/risk-response.md:14,partial_local_reference,test_risk_controls.RiskTests.test_dependency_failure_denies_sensitive,not_project_tested,"Lab addresses part of the rule, not full requirement"
+SEC-01,policies/secrets.md:9,requires_project_evidence,,not_project_tested,No dedicated executable lab reference asserted
+SEC-02,policies/secrets.md:10,requires_project_evidence,,not_project_tested,No dedicated executable lab reference asserted
+SEC-03,policies/secrets.md:11,requires_project_evidence,,not_project_tested,No dedicated executable lab reference asserted
+SEC-04,policies/secrets.md:12,requires_project_evidence,,not_project_tested,No dedicated executable lab reference asserted
+SEC-05,policies/secrets.md:13,requires_project_evidence,,not_project_tested,No dedicated executable lab reference asserted
+SEC-06,policies/secrets.md:14,partial_local_reference,test_data_export.ExportTest.test_projection_minimum_and_owner,not_project_tested,"Lab addresses part of the rule, not full requirement"
+SEC-07,policies/secrets.md:15,partial_local_reference,test_audit_events.AuditSchemaTests.test_allowlist_drops_sensitive_extras,not_project_tested,"Lab addresses part of the rule, not full requirement"
+SEC-08,policies/secrets.md:16,requires_project_evidence,,not_project_tested,No dedicated executable lab reference asserted
+SUP-01,policies/supply-chain.md:10,requires_project_evidence,,not_project_tested,No dedicated executable lab reference asserted
+SUP-02,policies/supply-chain.md:11,requires_project_evidence,,not_project_tested,No dedicated executable lab reference asserted
+SUP-03,policies/supply-chain.md:12,requires_project_evidence,,not_project_tested,No dedicated executable lab reference asserted
+SUP-04,policies/supply-chain.md:13,requires_project_evidence,,not_project_tested,No dedicated executable lab reference asserted
+SUP-05,policies/supply-chain.md:14,requires_project_evidence,,not_project_tested,No dedicated executable lab reference asserted
+SUP-06,policies/supply-chain.md:15,requires_project_evidence,,not_project_tested,No dedicated executable lab reference asserted
+SUP-07,policies/supply-chain.md:16,partial_local_reference,test_release_decision.ReleaseDecisionTests.test_self_review_rejected_even_with_role,not_project_tested,"Lab addresses part of the rule, not full requirement"
+SUP-08,policies/supply-chain.md:17,requires_project_evidence,,not_project_tested,No dedicated executable lab reference asserted
+SUP-09,policies/supply-chain.md:18,partial_local_reference,test_release_decision.ReleaseDecisionTests.test_newer_failed_evidence_cannot_be_omitted,not_project_tested,"Lab addresses part of the rule, not full requirement"
+SUP-10,policies/supply-chain.md:19,partial_local_reference,test_release_decision.ReleaseDecisionTests.test_artifact_change_invalidates_review_and_tests,not_project_tested,"Lab addresses part of the rule, not full requirement"
+SUP-11,policies/supply-chain.md:20,partial_local_reference,test_release_decision.ReleaseDecisionTests.test_newer_failed_rollback_cannot_be_omitted,not_project_tested,"Lab addresses part of the rule, not full requirement"
+SUP-12,policies/supply-chain.md:21,requires_project_evidence,,not_project_tested,No dedicated executable lab reference asserted
+WEB-01,checklists/web-release.md:7,requires_project_evidence,,not_project_tested,No dedicated executable lab reference asserted
+WEB-02,checklists/web-release.md:8,requires_project_evidence,,not_project_tested,No dedicated executable lab reference asserted
+WEB-03,checklists/web-release.md:9,requires_project_evidence,,not_project_tested,No dedicated executable lab reference asserted
+WEB-04,checklists/web-release.md:10,requires_project_evidence,,not_project_tested,No dedicated executable lab reference asserted
+WEB-05,checklists/web-release.md:11,requires_project_evidence,,not_project_tested,No dedicated executable lab reference asserted
+WEB-06,checklists/web-release.md:12,requires_project_evidence,,not_project_tested,No dedicated executable lab reference asserted
+WEB-07,checklists/web-release.md:13,requires_project_evidence,,not_project_tested,No dedicated executable lab reference asserted
+WEB-08,checklists/web-release.md:14,requires_project_evidence,,not_project_tested,No dedicated executable lab reference asserted
+WEB-09,checklists/web-release.md:15,requires_project_evidence,,not_project_tested,No dedicated executable lab reference asserted
+WEB-10,checklists/web-release.md:16,requires_project_evidence,,not_project_tested,No dedicated executable lab reference asserted
+WEB-11,checklists/web-release.md:17,requires_project_evidence,,not_project_tested,No dedicated executable lab reference asserted
+WEB-12,checklists/web-release.md:18,requires_project_evidence,,not_project_tested,No dedicated executable lab reference asserted
+WEB-13,checklists/web-release.md:19,requires_project_evidence,,not_project_tested,No dedicated executable lab reference asserted
+WEB-14,checklists/web-release.md:20,requires_project_evidence,,not_project_tested,No dedicated executable lab reference asserted
+WEB-15,checklists/web-release.md:21,requires_project_evidence,,not_project_tested,No dedicated executable lab reference asserted
+WEB-16,checklists/web-release.md:22,requires_project_evidence,,not_project_tested,No dedicated executable lab reference asserted
+WEB-17,checklists/web-release.md:23,requires_project_evidence,,not_project_tested,No dedicated executable lab reference asserted
+WEB-18,checklists/web-release.md:24,requires_project_evidence,,not_project_tested,No dedicated executable lab reference asserted
+WEB-19,checklists/web-release.md:25,requires_project_evidence,,not_project_tested,No dedicated executable lab reference asserted
+WEB-20,checklists/web-release.md:26,requires_project_evidence,,not_project_tested,No dedicated executable lab reference asserted
+WEB-21,checklists/web-release.md:27,requires_project_evidence,,not_project_tested,No dedicated executable lab reference asserted
+WEB-22,checklists/web-release.md:28,requires_project_evidence,,not_project_tested,No dedicated executable lab reference asserted
+WEB-23,checklists/web-release.md:29,requires_project_evidence,,not_project_tested,No dedicated executable lab reference asserted
+WEB-24,checklists/web-release.md:30,requires_project_evidence,,not_project_tested,No dedicated executable lab reference asserted
+WEB-25,checklists/web-release.md:31,requires_project_evidence,,not_project_tested,No dedicated executable lab reference asserted

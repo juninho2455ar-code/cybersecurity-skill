@@ -1,0 +1,205 @@
+{
+  "covered_by": {
+    "app/auth.py": [
+      "auth",
+      "finance",
+      "admin",
+      "ui-ai"
+    ],
+    "app/customer.py": [
+      "auth",
+      "finance",
+      "admin",
+      "ui-ai"
+    ],
+    "app/db.py": [
+      "auth",
+      "finance",
+      "admin",
+      "integration"
+    ],
+    "app/__init__.py": [
+      "auth",
+      "finance",
+      "admin",
+      "ui-ai",
+      "integration"
+    ],
+    "app/trainer_auth.py": [
+      "auth",
+      "finance"
+    ],
+    "app/mail.py": [
+      "auth",
+      "ui-ai"
+    ],
+    "app/trainer.py": [
+      "auth",
+      "finance"
+    ],
+    "app/schema.sql": [
+      "auth",
+      "finance",
+      "admin",
+      "integration"
+    ],
+    "app/trainer_schema.sql": [
+      "auth",
+      "integration"
+    ],
+    "app/templates/forgot_password.html": [
+      "auth",
+      "ui-ai"
+    ],
+    "app/templates/login.html": [
+      "auth"
+    ],
+    "app/templates/reset_password.html": [
+      "auth"
+    ],
+    "app/templates/account.html": [
+      "auth"
+    ],
+    "app/templates/dashboard.html": [
+      "auth",
+      "ui-ai"
+    ],
+    "app/templates/mail_detail.html": [
+      "auth",
+      "ui-ai"
+    ],
+    "app/templates/trainer_login.html": [
+      "auth"
+    ],
+    "run.py": [
+      "auth",
+      "ui-ai",
+      "integration"
+    ],
+    "app/billing.py": [
+      "finance"
+    ],
+    "app/api.py": [
+      "finance",
+      "ui-ai"
+    ],
+    "app/export.py": [
+      "finance"
+    ],
+    "app/devices.py": [
+      "finance"
+    ],
+    "app/fieldtech.py": [
+      "finance",
+      "ui-ai"
+    ],
+    "app/standalone.py": [
+      "finance",
+      "admin"
+    ],
+    "app/templates/usage.html": [
+      "finance",
+      "ui-ai"
+    ],
+    "app/templates/recharge.html": [
+      "finance"
+    ],
+    "app/templates/solar.html": [
+      "finance"
+    ],
+    "app/templates/bills.html": [
+      "finance"
+    ],
+    "app/admin.py": [
+      "admin",
+      "ui-ai"
+    ],
+    "app/ops.py": [
+      "admin"
+    ],
+    "app/personalize.py": [
+      "admin",
+      "ui-ai"
+    ],
+    "app/resets.py": [
+      "admin"
+    ],
+    "app/templates/admin_tickets.html": [
+      "admin",
+      "ui-ai"
+    ],
+    "app/templates/admin_diagnostics.html": [
+      "admin"
+    ],
+    "app/templates/admin_meter_detail.html": [
+      "admin"
+    ],
+    "app/templates/admin_meters.html": [
+      "admin"
+    ],
+    "app/templates/admin_alarms.html": [
+      "admin"
+    ],
+    "app/templates/admin_users.html": [
+      "admin"
+    ],
+    "app/templates/admin_dashboard.html": [
+      "admin"
+    ],
+    "app/templates/firmware_uploaded.html": [
+      "admin"
+    ],
+    "app/templates/firmware_canary.html": [
+      "admin"
+    ],
+    "app/templates/standalone_participants.html": [
+      "admin",
+      "ui-ai"
+    ],
+    "app/templates/standalone_login.html": [
+      "admin"
+    ],
+    "app/templates/standalone_base.html": [
+      "admin"
+    ],
+    "app/templates/base.html": [
+      "admin",
+      "ui-ai"
+    ],
+    "app/assistant.py": [
+      "ui-ai"
+    ],
+    "app/pages.py": [
+      "ui-ai"
+    ],
+    "app/simulators.py": [
+      "ui-ai"
+    ],
+    "app/leaderboard.py": [
+      "ui-ai"
+    ],
+    "app/templates/_assistant_widget.html": [
+      "ui-ai"
+    ],
+    "app/templates/leaderboard.html": [
+      "ui-ai"
+    ],
+    "app/templates/meter_lookup.html": [
+      "ui-ai"
+    ],
+    "app/templates/email_reset_password.html": [
+      "ui-ai"
+    ],
+    "app/templates/_leaderboard_table.html": [
+      "ui-ai"
+    ],
+    "app/templates/_ui.html": [
+      "ui-ai"
+    ],
+    "app/templates/trainer_leaderboard.html": [
+      "ui-ai"
+    ]
+  },
+  "inventory_python": 22,
+  "limitation": "Referenced by reviewers; presence not complete full-file analysis. Trainer and templates targeted only."
+}

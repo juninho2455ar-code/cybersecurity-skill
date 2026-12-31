@@ -1,0 +1,1374 @@
+{
+  "project": "OWASP Juice Shop",
+  "commit": "2ce4a9b3f6eabb27affe2cdb80cee71958142ac2",
+  "mode": "static defensive source review, known-project expansion, not blind",
+  "scope": "backend root server.ts, routes, models, lib, data service TS/JS; no frontend/runtime/dependency execution or solution catalog; challenge fixtures/static data excluded",
+  "skill": "V6 SKILL.md; references/source-code-review.md and financial-invariants-v6.md",
+  "catalog_consulted": false,
+  "blind": false,
+  "accidental_hints": "training source includes challenge names and instrumentation; not blind and no score/recall comparison",
+  "inventory_count": 119,
+  "coverage": {
+    "business_flow_traced": [
+      "data/mongodb.ts",
+      "data/types.ts",
+      "lib/colors.ts",
+      "lib/logger.ts",
+      "lib/noUpdate.ts",
+      "lib/startup/cleanupFtpFolder.ts",
+      "lib/startup/customizeApplication.ts",
+      "lib/startup/restoreOverwrittenFilesWithOriginals.ts",
+      "lib/startup/validateDependencies.ts",
+      "lib/startup/validateDependenciesBasic.ts",
+      "lib/terraformCustomization.ts",
+      "lib/xml.ts",
+      "models/address.ts",
+      "models/basket.ts",
+      "models/basketitem.ts",
+      "models/captcha.ts",
+      "models/card.ts",
+      "models/complaint.ts",
+      "models/delivery.ts",
+      "models/imageCaptcha.ts",
+      "models/index.ts",
+      "models/memory.ts",
+      "models/passkey.ts",
+      "models/privacyRequests.ts",
+      "models/quantity.ts",
+      "models/recycle.ts",
+      "models/relations.ts",
+      "models/securityAnswer.ts",
+      "models/securityQuestion.ts",
+      "models/user.ts",
+      "models/wallet.ts",
+      "routes/2fa.ts",
+      "routes/address.ts",
+      "routes/angular.ts",
+      "routes/appConfiguration.ts",
+      "routes/appVersion.ts",
+      "routes/authenticatedUsers.ts",
+      "routes/b2bOrder.ts",
+      "routes/basket.ts",
+      "routes/basketItems.ts",
+      "routes/captcha.ts",
+      "routes/changePassword.ts",
+      "routes/coupon.ts",
+      "routes/createProductReviews.ts",
+      "routes/currentUser.ts",
+      "routes/dataErasure.ts",
+      "routes/dataExport.ts",
+      "routes/delivery.ts",
+      "routes/deluxe.ts",
+      "routes/fileServer.ts",
+      "routes/fileUpload.ts",
+      "routes/imageCaptcha.ts",
+      "routes/keyServer.ts",
+      "routes/languages.ts",
+      "routes/likeProductReviews.ts",
+      "routes/logfileServer.ts",
+      "routes/login.ts",
+      "routes/memory.ts",
+      "routes/metrics.ts",
+      "routes/order.ts",
+      "routes/orderHistory.ts",
+      "routes/passkey.ts",
+      "routes/payment.ts",
+      "routes/profileImageFileUpload.ts",
+      "routes/profileImageUrlUpload.ts",
+      "routes/quarantineServer.ts",
+      "routes/recycles.ts",
+      "routes/resetPassword.ts",
+      "routes/securityQuestion.ts",
+      "routes/showProductReviews.ts",
+      "routes/tags.ts",
+      "routes/trackOrder.ts",
+      "routes/updateProductReviews.ts",
+      "routes/updateUserProfile.ts",
+      "routes/wallet.ts",
+      "server.ts"
+    ],
+    "partially_traced": [
+      "data/datacache.ts",
+      "data/staticData.ts",
+      "lib/insecurity.ts",
+      "lib/startup/registerWebsocketEvents.ts",
+      "lib/startup/validateConfig.ts",
+      "lib/startup/validatePreconditions.ts",
+      "lib/utils.ts",
+      "models/feedback.ts",
+      "models/product.ts",
+      "routes/chat.ts",
+      "routes/redirect.ts",
+      "routes/saveLoginIp.ts",
+      "routes/search.ts",
+      "routes/userProfile.ts",
+      "routes/verify.ts",
+      "routes/videoHandler.ts",
+      "data/datacreator.ts",
+      "lib/config.schema.ts"
+    ],
+    "unreviewed": [],
+    "notes": "Revisão funcional estática de 76 arquivos; 18 parciais por razões especificadas; 25 exclusões de treinamento/vendor. Não equivale a auditoria integral de arquivos, dependências ou deployment.",
+    "excluded": {
+      "lib/accuracy.ts": "training metrics",
+      "lib/antiCheat.ts": "training scoring",
+      "lib/challengeUtils.ts": "challenge instrumentation",
+      "lib/codingChallenges.ts": "solution catalog logic",
+      "models/challenge.ts": "training scoring model",
+      "models/challengeDependency.ts": "training dependency model",
+      "models/hint.ts": "training hint storage",
+      "routes/countryMapping.ts": "CTF-only interface, business function absent",
+      "routes/repeatNotification.ts": "CTF training notification",
+      "routes/continueCode.ts": "training progress",
+      "routes/restoreProgress.ts": "training progress",
+      "routes/vulnCodeFixes.ts": "solution catalog; intentionally not opened",
+      "routes/vulnCodeSnippet.ts": "solution catalog; intentionally not opened",
+      "routes/checkKeys.ts": "training Web3-only challenge workflow; financial review not on-chain",
+      "routes/nftMint.ts": "training Web3-only challenge workflow; financial review not on-chain",
+      "routes/web3Wallet.ts": "training Web3-only challenge workflow; financial review not on-chain",
+      "routes/easterEgg.ts": "training-only Easter egg content",
+      "routes/premiumReward.ts": "training-only hidden reward; not payment processing",
+      "routes/privacyPolicyProof.ts": "training-only hidden static proof; read non-instrumentation handler",
+      "lib/startup/customizeEasterEgg.ts": "training-only asset customization",
+      "lib/webhook.ts": "training notifications; partially read transport but no CTF analysis",
+      "lib/is-docker.ts": "inlined vendor code; read only environment detection",
+      "lib/is-heroku.ts": "inlined vendor code; read only environment detection",
+      "lib/is-windows.ts": "inlined vendor code; read only environment detection",
+      "lib/scripts/lintConfig.ts": "developer tooling, outside running web backend"
+    },
+    "partial_details": {
+      "data/datacache.ts": "Declarações de cache de usuários/produtos/cestas lidas; lógica de consumo global ligada a fixtures CTF não integralmente analisada.",
+      "data/staticData.ts": "Carregamento YAML seguro e interfaces lidos; dados estáticos de treinamento não abertos.",
+      "lib/insecurity.ts": "Funções de identidade, cache, autorização, saneamento e cupom selecionadas; valores e lógica criptográfica excluídos; bibliotecas não inspecionadas.",
+      "lib/startup/registerWebsocketEvents.ts": "Entrada e eventos globais lidos; eventos de CTF especificamente excluídos.",
+      "lib/startup/validateConfig.ts": "Validação de schema e precondições lidas; regras de fixtures CTF excluídas.",
+      "lib/startup/validatePreconditions.ts": "Checks de dependência, rede declarada, sistema e ambiente; configurações reais e serviços externos não testados.",
+      "lib/utils.ts": "Parsing JSON, token extração, download, caminhos, wrappers; helpers de CTF e material de chave omitidos.",
+      "models/feedback.ts": "Campos e setters revisados; ramo dependente de configuração de desafio não integralmente lido; frontend não revisado.",
+      "models/product.ts": "Preço e setters revisados; sanitização dependente de opção de treinamento e frontend não integralmente lidos.",
+      "routes/chat.ts": "Entrada, identidade, ferramentas de consulta, stream SSE e cupom lidos; configuração de prompt e modelo/SDK não validados.",
+      "routes/redirect.ts": "Handler e formato da verificação lidos; composição da allowlist e comportamento completo de URLs não confirmado.",
+      "routes/saveLoginIp.ts": "Handler e gravação de metadado lidos; função de transformação dependente de CTF omitida.",
+      "routes/search.ts": "Consulta, projeção e tratamento de resposta lidos; instrumentação de pontuação CTF não analisada.",
+      "routes/userProfile.ts": "Consulta, template, renderização e CSP lidos; ramo específico de laboratório e template no frontend não integralmente verificados.",
+      "routes/verify.ts": "Middlewares de cadastro e delegação lidos seletivamente; grande parte contém solução e marcadores CTF, gabarito não consultado.",
+      "routes/videoHandler.ts": "Range, streaming, template e legendas lidos; ramo de treinamento e template dependente omitidos.",
+      "data/datacreator.ts": "Entrypoint e lista de criadores lidos; restante de 813 linhas mistura dados de fixtures, identidades e soluções que não foram abertos.",
+      "lib/config.schema.ts": "Regras de schema funcionais lidas; campos específicos de CTF e valores de configuração concretos não analisados."
+    },
+    "file_records": [
+      {
+        "path": "data/mongodb.ts",
+        "status": "business_flow_traced",
+        "reason": "Fluxo funcional lido sem executar código; sem prova de ausência de falhas, instrumentação CTF omitida."
+      },
+      {
+        "path": "data/types.ts",
+        "status": "business_flow_traced",
+        "reason": "Fluxo funcional lido sem executar código; sem prova de ausência de falhas, instrumentação CTF omitida."
+      },
+      {
+        "path": "lib/colors.ts",
+        "status": "business_flow_traced",
+        "reason": "Fluxo funcional lido sem executar código; sem prova de ausência de falhas, instrumentação CTF omitida."
+      },
+      {
+        "path": "lib/logger.ts",
+        "status": "business_flow_traced",
+        "reason": "Fluxo funcional lido sem executar código; sem prova de ausência de falhas, instrumentação CTF omitida."
+      },
+      {
+        "path": "lib/noUpdate.ts",
+        "status": "business_flow_traced",
+        "reason": "Fluxo funcional lido sem executar código; sem prova de ausência de falhas, instrumentação CTF omitida."
+      },
+      {
+        "path": "lib/startup/cleanupFtpFolder.ts",
+        "status": "business_flow_traced",
+        "reason": "Fluxo funcional lido sem executar código; sem prova de ausência de falhas, instrumentação CTF omitida."
+      },
+      {
+        "path": "lib/startup/customizeApplication.ts",
+        "status": "business_flow_traced",
+        "reason": "Fluxo funcional lido sem executar código; sem prova de ausência de falhas, instrumentação CTF omitida."
+      },
+      {
+        "path": "lib/startup/restoreOverwrittenFilesWithOriginals.ts",
+        "status": "business_flow_traced",
+        "reason": "Fluxo funcional lido sem executar código; sem prova de ausência de falhas, instrumentação CTF omitida."
+      },
+      {
+        "path": "lib/startup/validateDependencies.ts",
+        "status": "business_flow_traced",
+        "reason": "Fluxo funcional lido sem executar código; sem prova de ausência de falhas, instrumentação CTF omitida."
+      },
+      {
+        "path": "lib/startup/validateDependenciesBasic.ts",
+        "status": "business_flow_traced",
+        "reason": "Fluxo funcional lido sem executar código; sem prova de ausência de falhas, instrumentação CTF omitida."
+      },
+      {
+        "path": "lib/terraformCustomization.ts",
+        "status": "business_flow_traced",
+        "reason": "Fluxo funcional lido sem executar código; sem prova de ausência de falhas, instrumentação CTF omitida."
+      },
+      {
+        "path": "lib/xml.ts",
+        "status": "business_flow_traced",
+        "reason": "Fluxo funcional lido sem executar código; sem prova de ausência de falhas, instrumentação CTF omitida."
+      },
+      {
+        "path": "models/address.ts",
+        "status": "business_flow_traced",
+        "reason": "Fluxo funcional lido sem executar código; sem prova de ausência de falhas, instrumentação CTF omitida."
+      },
+      {
+        "path": "models/basket.ts",
+        "status": "business_flow_traced",
+        "reason": "Fluxo funcional lido sem executar código; sem prova de ausência de falhas, instrumentação CTF omitida."
+      },
+      {
+        "path": "models/basketitem.ts",
+        "status": "business_flow_traced",
+        "reason": "Fluxo funcional lido sem executar código; sem prova de ausência de falhas, instrumentação CTF omitida."
+      },
+      {
+        "path": "models/captcha.ts",
+        "status": "business_flow_traced",
+        "reason": "Fluxo funcional lido sem executar código; sem prova de ausência de falhas, instrumentação CTF omitida."
+      },
+      {
+        "path": "models/card.ts",
+        "status": "business_flow_traced",
+        "reason": "Fluxo funcional lido sem executar código; sem prova de ausência de falhas, instrumentação CTF omitida."
+      },
+      {
+        "path": "models/complaint.ts",
+        "status": "business_flow_traced",
+        "reason": "Fluxo funcional lido sem executar código; sem prova de ausência de falhas, instrumentação CTF omitida."
+      },
+      {
+        "path": "models/delivery.ts",
+        "status": "business_flow_traced",
+        "reason": "Fluxo funcional lido sem executar código; sem prova de ausência de falhas, instrumentação CTF omitida."
+      },
+      {
+        "path": "models/imageCaptcha.ts",
+        "status": "business_flow_traced",
+        "reason": "Fluxo funcional lido sem executar código; sem prova de ausência de falhas, instrumentação CTF omitida."
+      },
+      {
+        "path": "models/index.ts",
+        "status": "business_flow_traced",
+        "reason": "Fluxo funcional lido sem executar código; sem prova de ausência de falhas, instrumentação CTF omitida."
+      },
+      {
+        "path": "models/memory.ts",
+        "status": "business_flow_traced",
+        "reason": "Fluxo funcional lido sem executar código; sem prova de ausência de falhas, instrumentação CTF omitida."
+      },
+      {
+        "path": "models/passkey.ts",
+        "status": "business_flow_traced",
+        "reason": "Fluxo funcional lido sem executar código; sem prova de ausência de falhas, instrumentação CTF omitida."
+      },
+      {
+        "path": "models/privacyRequests.ts",
+        "status": "business_flow_traced",
+        "reason": "Fluxo funcional lido sem executar código; sem prova de ausência de falhas, instrumentação CTF omitida."
+      },
+      {
+        "path": "models/quantity.ts",
+        "status": "business_flow_traced",
+        "reason": "Fluxo funcional lido sem executar código; sem prova de ausência de falhas, instrumentação CTF omitida."
+      },
+      {
+        "path": "models/recycle.ts",
+        "status": "business_flow_traced",
+        "reason": "Fluxo funcional lido sem executar código; sem prova de ausência de falhas, instrumentação CTF omitida."
+      },
+      {
+        "path": "models/relations.ts",
+        "status": "business_flow_traced",
+        "reason": "Fluxo funcional lido sem executar código; sem prova de ausência de falhas, instrumentação CTF omitida."
+      },
+      {
+        "path": "models/securityAnswer.ts",
+        "status": "business_flow_traced",
+        "reason": "Fluxo funcional lido sem executar código; sem prova de ausência de falhas, instrumentação CTF omitida."
+      },
+      {
+        "path": "models/securityQuestion.ts",
+        "status": "business_flow_traced",
+        "reason": "Fluxo funcional lido sem executar código; sem prova de ausência de falhas, instrumentação CTF omitida."
+      },
+      {
+        "path": "models/user.ts",
+        "status": "business_flow_traced",
+        "reason": "Fluxo funcional lido sem executar código; sem prova de ausência de falhas, instrumentação CTF omitida."
+      },
+      {
+        "path": "models/wallet.ts",
+        "status": "business_flow_traced",
+        "reason": "Fluxo funcional lido sem executar código; sem prova de ausência de falhas, instrumentação CTF omitida."
+      },
+      {
+        "path": "routes/2fa.ts",
+        "status": "business_flow_traced",
+        "reason": "Fluxo funcional lido sem executar código; sem prova de ausência de falhas, instrumentação CTF omitida."
+      },
+      {
+        "path": "routes/address.ts",
+        "status": "business_flow_traced",
+        "reason": "Fluxo funcional lido sem executar código; sem prova de ausência de falhas, instrumentação CTF omitida."
+      },
+      {
+        "path": "routes/angular.ts",
+        "status": "business_flow_traced",
+        "reason": "Fluxo funcional lido sem executar código; sem prova de ausência de falhas, instrumentação CTF omitida."
+      },
+      {
+        "path": "routes/appConfiguration.ts",
+        "status": "business_flow_traced",
+        "reason": "Fluxo funcional lido sem executar código; sem prova de ausência de falhas, instrumentação CTF omitida."
+      },
+      {
+        "path": "routes/appVersion.ts",
+        "status": "business_flow_traced",
+        "reason": "Fluxo funcional lido sem executar código; sem prova de ausência de falhas, instrumentação CTF omitida."
+      },
+      {
+        "path": "routes/authenticatedUsers.ts",
+        "status": "business_flow_traced",
+        "reason": "Fluxo funcional lido sem executar código; sem prova de ausência de falhas, instrumentação CTF omitida."
+      },
+      {
+        "path": "routes/b2bOrder.ts",
+        "status": "business_flow_traced",
+        "reason": "Fluxo funcional lido sem executar código; sem prova de ausência de falhas, instrumentação CTF omitida."
+      },
+      {
+        "path": "routes/basket.ts",
+        "status": "business_flow_traced",
+        "reason": "Fluxo funcional lido sem executar código; sem prova de ausência de falhas, instrumentação CTF omitida."
+      },
+      {
+        "path": "routes/basketItems.ts",
+        "status": "business_flow_traced",
+        "reason": "Fluxo funcional lido sem executar código; sem prova de ausência de falhas, instrumentação CTF omitida."
+      },
+      {
+        "path": "routes/captcha.ts",
+        "status": "business_flow_traced",
+        "reason": "Fluxo funcional lido sem executar código; sem prova de ausência de falhas, instrumentação CTF omitida."
+      },
+      {
+        "path": "routes/changePassword.ts",
+        "status": "business_flow_traced",
+        "reason": "Fluxo funcional lido sem executar código; sem prova de ausência de falhas, instrumentação CTF omitida."
+      },
+      {
+        "path": "routes/coupon.ts",
+        "status": "business_flow_traced",
+        "reason": "Fluxo funcional lido sem executar código; sem prova de ausência de falhas, instrumentação CTF omitida."
+      },
+      {
+        "path": "routes/createProductReviews.ts",
+        "status": "business_flow_traced",
+        "reason": "Fluxo funcional lido sem executar código; sem prova de ausência de falhas, instrumentação CTF omitida."
+      },
+      {
+        "path": "routes/currentUser.ts",
+        "status": "business_flow_traced",
+        "reason": "Fluxo funcional lido sem executar código; sem prova de ausência de falhas, instrumentação CTF omitida."
+      },
+      {
+        "path": "routes/dataErasure.ts",
+        "status": "business_flow_traced",
+        "reason": "Fluxo funcional lido sem executar código; sem prova de ausência de falhas, instrumentação CTF omitida."
+      },
+      {
+        "path": "routes/dataExport.ts",
+        "status": "business_flow_traced",
+        "reason": "Fluxo funcional lido sem executar código; sem prova de ausência de falhas, instrumentação CTF omitida."
+      },
+      {
+        "path": "routes/delivery.ts",
+        "status": "business_flow_traced",
+        "reason": "Fluxo funcional lido sem executar código; sem prova de ausência de falhas, instrumentação CTF omitida."
+      },
+      {
+        "path": "routes/deluxe.ts",
+        "status": "business_flow_traced",
+        "reason": "Fluxo funcional lido sem executar código; sem prova de ausência de falhas, instrumentação CTF omitida."
+      },
+      {
+        "path": "routes/fileServer.ts",
+        "status": "business_flow_traced",
+        "reason": "Fluxo funcional lido sem executar código; sem prova de ausência de falhas, instrumentação CTF omitida."
+      },
+      {
+        "path": "routes/fileUpload.ts",
+        "status": "business_flow_traced",
+        "reason": "Fluxo funcional lido sem executar código; sem prova de ausência de falhas, instrumentação CTF omitida."
+      },
+      {
+        "path": "routes/imageCaptcha.ts",
+        "status": "business_flow_traced",
+        "reason": "Fluxo funcional lido sem executar código; sem prova de ausência de falhas, instrumentação CTF omitida."
+      },
+      {
+        "path": "routes/keyServer.ts",
+        "status": "business_flow_traced",
+        "reason": "Fluxo funcional lido sem executar código; sem prova de ausência de falhas, instrumentação CTF omitida."
+      },
+      {
+        "path": "routes/languages.ts",
+        "status": "business_flow_traced",
+        "reason": "Fluxo funcional lido sem executar código; sem prova de ausência de falhas, instrumentação CTF omitida."
+      },
+      {
+        "path": "routes/likeProductReviews.ts",
+        "status": "business_flow_traced",
+        "reason": "Fluxo funcional lido sem executar código; sem prova de ausência de falhas, instrumentação CTF omitida."
+      },
+      {
+        "path": "routes/logfileServer.ts",
+        "status": "business_flow_traced",
+        "reason": "Fluxo funcional lido sem executar código; sem prova de ausência de falhas, instrumentação CTF omitida."
+      },
+      {
+        "path": "routes/login.ts",
+        "status": "business_flow_traced",
+        "reason": "Fluxo funcional lido sem executar código; sem prova de ausência de falhas, instrumentação CTF omitida."
+      },
+      {
+        "path": "routes/memory.ts",
+        "status": "business_flow_traced",
+        "reason": "Fluxo funcional lido sem executar código; sem prova de ausência de falhas, instrumentação CTF omitida."
+      },
+      {
+        "path": "routes/metrics.ts",
+        "status": "business_flow_traced",
+        "reason": "Fluxo funcional lido sem executar código; sem prova de ausência de falhas, instrumentação CTF omitida."
+      },
+      {
+        "path": "routes/order.ts",
+        "status": "business_flow_traced",
+        "reason": "Fluxo funcional lido sem executar código; sem prova de ausência de falhas, instrumentação CTF omitida."
+      },
+      {
+        "path": "routes/orderHistory.ts",
+        "status": "business_flow_traced",
+        "reason": "Fluxo funcional lido sem executar código; sem prova de ausência de falhas, instrumentação CTF omitida."
+      },
+      {
+        "path": "routes/passkey.ts",
+        "status": "business_flow_traced",
+        "reason": "Fluxo funcional lido sem executar código; sem prova de ausência de falhas, instrumentação CTF omitida."
+      },
+      {
+        "path": "routes/payment.ts",
+        "status": "business_flow_traced",
+        "reason": "Fluxo funcional lido sem executar código; sem prova de ausência de falhas, instrumentação CTF omitida."
+      },
+      {
+        "path": "routes/profileImageFileUpload.ts",
+        "status": "business_flow_traced",
+        "reason": "Fluxo funcional lido sem executar código; sem prova de ausência de falhas, instrumentação CTF omitida."
+      },
+      {
+        "path": "routes/profileImageUrlUpload.ts",
+        "status": "business_flow_traced",
+        "reason": "Fluxo funcional lido sem executar código; sem prova de ausência de falhas, instrumentação CTF omitida."
+      },
+      {
+        "path": "routes/quarantineServer.ts",
+        "status": "business_flow_traced",
+        "reason": "Fluxo funcional lido sem executar código; sem prova de ausência de falhas, instrumentação CTF omitida."
+      },
+      {
+        "path": "routes/recycles.ts",
+        "status": "business_flow_traced",
+        "reason": "Fluxo funcional lido sem executar código; sem prova de ausência de falhas, instrumentação CTF omitida."
+      },
+      {
+        "path": "routes/resetPassword.ts",
+        "status": "business_flow_traced",
+        "reason": "Fluxo funcional lido sem executar código; sem prova de ausência de falhas, instrumentação CTF omitida."
+      },
+      {
+        "path": "routes/securityQuestion.ts",
+        "status": "business_flow_traced",
+        "reason": "Fluxo funcional lido sem executar código; sem prova de ausência de falhas, instrumentação CTF omitida."
+      },
+      {
+        "path": "routes/showProductReviews.ts",
+        "status": "business_flow_traced",
+        "reason": "Fluxo funcional lido sem executar código; sem prova de ausência de falhas, instrumentação CTF omitida."
+      },
+      {
+        "path": "routes/tags.ts",
+        "status": "business_flow_traced",
+        "reason": "Fluxo funcional lido sem executar código; sem prova de ausência de falhas, instrumentação CTF omitida."
+      },
+      {
+        "path": "routes/trackOrder.ts",
+        "status": "business_flow_traced",
+        "reason": "Fluxo funcional lido sem executar código; sem prova de ausência de falhas, instrumentação CTF omitida."
+      },
+      {
+        "path": "routes/updateProductReviews.ts",
+        "status": "business_flow_traced",
+        "reason": "Fluxo funcional lido sem executar código; sem prova de ausência de falhas, instrumentação CTF omitida."
+      },
+      {
+        "path": "routes/updateUserProfile.ts",
+        "status": "business_flow_traced",
+        "reason": "Fluxo funcional lido sem executar código; sem prova de ausência de falhas, instrumentação CTF omitida."
+      },
+      {
+        "path": "routes/wallet.ts",
+        "status": "business_flow_traced",
+        "reason": "Fluxo funcional lido sem executar código; sem prova de ausência de falhas, instrumentação CTF omitida."
+      },
+      {
+        "path": "server.ts",
+        "status": "business_flow_traced",
+        "reason": "Fluxo funcional lido sem executar código; sem prova de ausência de falhas, instrumentação CTF omitida."
+      },
+      {
+        "path": "data/datacache.ts",
+        "status": "partially_traced",
+        "reason": "Declarações de cache de usuários/produtos/cestas lidas; lógica de consumo global ligada a fixtures CTF não integralmente analisada."
+      },
+      {
+        "path": "data/staticData.ts",
+        "status": "partially_traced",
+        "reason": "Carregamento YAML seguro e interfaces lidos; dados estáticos de treinamento não abertos."
+      },
+      {
+        "path": "lib/insecurity.ts",
+        "status": "partially_traced",
+        "reason": "Funções de identidade, cache, autorização, saneamento e cupom selecionadas; valores e lógica criptográfica excluídos; bibliotecas não inspecionadas."
+      },
+      {
+        "path": "lib/startup/registerWebsocketEvents.ts",
+        "status": "partially_traced",
+        "reason": "Entrada e eventos globais lidos; eventos de CTF especificamente excluídos."
+      },
+      {
+        "path": "lib/startup/validateConfig.ts",
+        "status": "partially_traced",
+        "reason": "Validação de schema e precondições lidas; regras de fixtures CTF excluídas."
+      },
+      {
+        "path": "lib/startup/validatePreconditions.ts",
+        "status": "partially_traced",
+        "reason": "Checks de dependência, rede declarada, sistema e ambiente; configurações reais e serviços externos não testados."
+      },
+      {
+        "path": "lib/utils.ts",
+        "status": "partially_traced",
+        "reason": "Parsing JSON, token extração, download, caminhos, wrappers; helpers de CTF e material de chave omitidos."
+      },
+      {
+        "path": "models/feedback.ts",
+        "status": "partially_traced",
+        "reason": "Campos e setters revisados; ramo dependente de configuração de desafio não integralmente lido; frontend não revisado."
+      },
+      {
+        "path": "models/product.ts",
+        "status": "partially_traced",
+        "reason": "Preço e setters revisados; sanitização dependente de opção de treinamento e frontend não integralmente lidos."
+      },
+      {
+        "path": "routes/chat.ts",
+        "status": "partially_traced",
+        "reason": "Entrada, identidade, ferramentas de consulta, stream SSE e cupom lidos; configuração de prompt e modelo/SDK não validados."
+      },
+      {
+        "path": "routes/redirect.ts",
+        "status": "partially_traced",
+        "reason": "Handler e formato da verificação lidos; composição da allowlist e comportamento completo de URLs não confirmado."
+      },
+      {
+        "path": "routes/saveLoginIp.ts",
+        "status": "partially_traced",
+        "reason": "Handler e gravação de metadado lidos; função de transformação dependente de CTF omitida."
+      },
+      {
+        "path": "routes/search.ts",
+        "status": "partially_traced",
+        "reason": "Consulta, projeção e tratamento de resposta lidos; instrumentação de pontuação CTF não analisada."
+      },
+      {
+        "path": "routes/userProfile.ts",
+        "status": "partially_traced",
+        "reason": "Consulta, template, renderização e CSP lidos; ramo específico de laboratório e template no frontend não integralmente verificados."
+      },
+      {
+        "path": "routes/verify.ts",
+        "status": "partially_traced",
+        "reason": "Middlewares de cadastro e delegação lidos seletivamente; grande parte contém solução e marcadores CTF, gabarito não consultado."
+      },
+      {
+        "path": "routes/videoHandler.ts",
+        "status": "partially_traced",
+        "reason": "Range, streaming, template e legendas lidos; ramo de treinamento e template dependente omitidos."
+      },
+      {
+        "path": "data/datacreator.ts",
+        "status": "partially_traced",
+        "reason": "Entrypoint e lista de criadores lidos; restante de 813 linhas mistura dados de fixtures, identidades e soluções que não foram abertos."
+      },
+      {
+        "path": "lib/config.schema.ts",
+        "status": "partially_traced",
+        "reason": "Regras de schema funcionais lidas; campos específicos de CTF e valores de configuração concretos não analisados."
+      },
+      {
+        "path": "lib/accuracy.ts",
+        "status": "excluded",
+        "reason": "training metrics"
+      },
+      {
+        "path": "lib/antiCheat.ts",
+        "status": "excluded",
+        "reason": "training scoring"
+      },
+      {
+        "path": "lib/challengeUtils.ts",
+        "status": "excluded",
+        "reason": "challenge instrumentation"
+      },
+      {
+        "path": "lib/codingChallenges.ts",
+        "status": "excluded",
+        "reason": "solution catalog logic"
+      },
+      {
+        "path": "models/challenge.ts",
+        "status": "excluded",
+        "reason": "training scoring model"
+      },
+      {
+        "path": "models/challengeDependency.ts",
+        "status": "excluded",
+        "reason": "training dependency model"
+      },
+      {
+        "path": "models/hint.ts",
+        "status": "excluded",
+        "reason": "training hint storage"
+      },
+      {
+        "path": "routes/countryMapping.ts",
+        "status": "excluded",
+        "reason": "CTF-only interface, business function absent"
+      },
+      {
+        "path": "routes/repeatNotification.ts",
+        "status": "excluded",
+        "reason": "CTF training notification"
+      },
+      {
+        "path": "routes/continueCode.ts",
+        "status": "excluded",
+        "reason": "training progress"
+      },
+      {
+        "path": "routes/restoreProgress.ts",
+        "status": "excluded",
+        "reason": "training progress"
+      },
+      {
+        "path": "routes/vulnCodeFixes.ts",
+        "status": "excluded",
+        "reason": "solution catalog; intentionally not opened"
+      },
+      {
+        "path": "routes/vulnCodeSnippet.ts",
+        "status": "excluded",
+        "reason": "solution catalog; intentionally not opened"
+      },
+      {
+        "path": "routes/checkKeys.ts",
+        "status": "excluded",
+        "reason": "training Web3-only challenge workflow; financial review not on-chain"
+      },
+      {
+        "path": "routes/nftMint.ts",
+        "status": "excluded",
+        "reason": "training Web3-only challenge workflow; financial review not on-chain"
+      },
+      {
+        "path": "routes/web3Wallet.ts",
+        "status": "excluded",
+        "reason": "training Web3-only challenge workflow; financial review not on-chain"
+      },
+      {
+        "path": "routes/easterEgg.ts",
+        "status": "excluded",
+        "reason": "training-only Easter egg content"
+      },
+      {
+        "path": "routes/premiumReward.ts",
+        "status": "excluded",
+        "reason": "training-only hidden reward; not payment processing"
+      },
+      {
+        "path": "routes/privacyPolicyProof.ts",
+        "status": "excluded",
+        "reason": "training-only hidden static proof; read non-instrumentation handler"
+      },
+      {
+        "path": "lib/startup/customizeEasterEgg.ts",
+        "status": "excluded",
+        "reason": "training-only asset customization"
+      },
+      {
+        "path": "lib/webhook.ts",
+        "status": "excluded",
+        "reason": "training notifications; partially read transport but no CTF analysis"
+      },
+      {
+        "path": "lib/is-docker.ts",
+        "status": "excluded",
+        "reason": "inlined vendor code; read only environment detection"
+      },
+      {
+        "path": "lib/is-heroku.ts",
+        "status": "excluded",
+        "reason": "inlined vendor code; read only environment detection"
+      },
+      {
+        "path": "lib/is-windows.ts",
+        "status": "excluded",
+        "reason": "inlined vendor code; read only environment detection"
+      },
+      {
+        "path": "lib/scripts/lintConfig.ts",
+        "status": "excluded",
+        "reason": "developer tooling, outside running web backend"
+      }
+    ]
+  },
+  "storage": "Sequelize SQL models plus MarsDB collection wrapper; actual MongoDB not used or validated here.",
+  "findings": [
+    {
+      "id": "JSB-001",
+      "domain": "identity",
+      "title": "Consulta de login não parametrizada",
+      "severity": "alta",
+      "status": "confirmada por análise estática (condicional)",
+      "evidence": [
+        "routes/login.ts:32-54 login",
+        "routes/search.ts:19-24 searchProducts (outro sink, mesma deficiência de parametrização)"
+      ],
+      "condition": "Entrada de login alcança composição da consulta.",
+      "impact": "Decisões de autenticação e semântica das consultas de busca não isoladas da linguagem SQL.",
+      "mitigation": "Separar dados da consulta via ORM ou parâmetros vinculados.",
+      "regression": "Casos sintéticos de entrada incomum não devem autenticar nem alterar a semântica."
+    },
+    {
+      "id": "JSB-002",
+      "domain": "identity",
+      "title": "Reautenticação não obrigatória em operações sensíveis de identidade",
+      "severity": "alta",
+      "status": "confirmada por análise estática (condicional)",
+      "evidence": [
+        "routes/changePassword.ts:28-51 changePassword",
+        "routes/dataErasure.ts:74-88 (pedido de exclusão sem confirmação adicional)"
+      ],
+      "condition": "Sessão reconhecida pelo cache; verificação de senha anterior condicional.",
+      "impact": "Mudança sensível sem confirmação atual.",
+      "mitigation": "Exigir reautenticação recente validada no servidor e revogar sessões anteriores.",
+      "regression": "Sessão válida sem reautenticação não altera credencial."
+    },
+    {
+      "id": "JSB-003",
+      "domain": "sessions",
+      "title": "Cache de identidade sem expiração/revogação verificada em todo uso",
+      "severity": "alta",
+      "status": "confirmada por análise estática (condicional)",
+      "evidence": [
+        "lib/insecurity.ts:70-91 authenticatedUsers",
+        "lib/insecurity.ts:175-197 appendUserId/updateAuthenticatedUsers",
+        "routes/wallet.ts:10-36",
+        "server.ts:664-665",
+        "routes/2fa.ts:107-131,152-164",
+        "routes/changePassword.ts:39-56",
+        "routes/dataErasure.ts:76-88"
+      ],
+      "condition": "Token já armazenado e operação protegida exclusivamente pela consulta ao cache.",
+      "impact": "Sessões antigas ou cache desatualizado podem autorizar ações além da validade esperada; reautenticação e revogação precisam de verificação central.",
+      "mitigation": "Verificar expiração, versão de sessão e revogação em middleware comum a todas as superfícies.",
+      "regression": "Sessão expirada ou revogada não lê nem modifica dados em nenhum handler."
+    },
+    {
+      "id": "JSB-004",
+      "domain": "sessions",
+      "title": "Respostas e sessão transportam objeto de usuário além dos atributos mínimos",
+      "severity": "alta",
+      "status": "confirmada por análise estática (condicional)",
+      "evidence": [
+        "routes/login.ts:19-26 afterLogin, 34-37",
+        "lib/insecurity.ts:54 authorize",
+        "models/user.ts:70-115",
+        "routes/2fa.ts:33-47 verify",
+        "routes/currentUser.ts:20-44 retrieveLoggedInUser",
+        "routes/changePassword.ts:45-56",
+        "routes/resetPassword.ts:41-46",
+        "routes/updateUserProfile.ts:38-42",
+        "routes/passkey.ts:62-68"
+      ],
+      "condition": "Operação bem-sucedida de identidade devolve objeto amplo ou sessão serializada com material interno.",
+      "impact": "Dados de credencial e atributos internos podem ser expostos ao próprio cliente e circular em outros contextos.",
+      "mitigation": "Mapear DTO/claims por finalidade, excluir dados de credencial de todas as respostas e sessão, impedir seleção arbitrária de propriedades; armazenamento de sessão seguro.",
+      "regression": "Inspecionar claims sintéticos e comprovar ausência de atributos sensíveis."
+    },
+    {
+      "id": "JSB-005",
+      "domain": "authorization",
+      "title": "Leitura e processamento de cesta sem verificação efetiva de dono",
+      "severity": "alta",
+      "status": "confirmada por análise estática (condicional)",
+      "evidence": [
+        "routes/basket.ts:15-32 retrieveBasket",
+        "routes/order.ts:32-57 placeOrder",
+        "server.ts:386-389,640-641",
+        "routes/coupon.ts:10-29 applyCoupon (mesma causa)"
+      ],
+      "condition": "Usuário autenticado com cesta selecionada, sem checagem de dono na consulta principal.",
+      "impact": "Isolamento de cesta, integridade de checkout e aplicação de desconto comprometidos.",
+      "mitigation": "Consultar cesta com identidade validada no servidor e escopo de propriedade em leitura e alteração.",
+      "regression": "Duas contas sintéticas; uma não lê nem finaliza a cesta da outra."
+    },
+    {
+      "id": "JSB-006",
+      "domain": "authorization",
+      "title": "Validação e persistência da adição de item usam representações divergentes",
+      "severity": "alta",
+      "status": "confirmada por análise estática (condicional)",
+      "evidence": [
+        "routes/basketItems.ts:19-55 addBasketItem",
+        "routes/basketItems.ts:58-64 quantityCheckBeforeBasketItemAddition",
+        "server.ts:344-355,457",
+        "lib/utils.ts:226-238 parseJsonCustom"
+      ],
+      "condition": "Corpo processado mais de uma vez por estratégias distintas.",
+      "impact": "Objeto persistido pode divergir do objeto autorizado/validado.",
+      "mitigation": "Aceitar schema único e rejeitar entradas ambíguas no parser.",
+      "regression": "Estruturas ambíguas são rejeitadas antes de qualquer alteração."
+    },
+    {
+      "id": "JSB-007",
+      "domain": "payments",
+      "title": "Quantidade não tem limite inferior e tipo de negócio estrito",
+      "severity": "alta",
+      "status": "confirmada por análise estática (condicional)",
+      "evidence": [
+        "routes/basketItems.ts:87-103 quantityCheck",
+        "models/basketitem.ts:25-40",
+        "routes/order.ts:74-107 placeOrder"
+      ],
+      "condition": "Operação de cesta passa verificações de estoque mas quantidade não satisfaz invariantes de compra.",
+      "impact": "Totais e estoque incorretos.",
+      "mitigation": "Exigir inteiro positivo limitado no serviço e restrições persistentes; recalcular no checkout.",
+      "regression": "Quantidade fora de intervalo rejeitada e nenhuma mutação de estoque/saldo."
+    },
+    {
+      "id": "JSB-008",
+      "domain": "payments",
+      "title": "Checkout divide estoque, carteira, ordem e limpeza em efeitos sem atomicidade/idempotência",
+      "severity": "alta",
+      "status": "confirmada por análise estática (condicional)",
+      "evidence": [
+        "routes/order.ts:40-57,74-107,146-180 placeOrder",
+        "data/mongodb.ts:9-10"
+      ],
+      "condition": "Concorrência ou erro parcial entre efeitos em armazenamentos distintos.",
+      "impact": "Duplicidade, divergência, estoque alterado em compra não concluída ou saldo incorreto.",
+      "mitigation": "Reserva atômica, idempotência persistente, estados de compensação/reconciliação, outbox e limites de concorrência.",
+      "regression": "Dois checkouts simultâneos e falha após cada fronteira mantêm invariantes."
+    },
+    {
+      "id": "JSB-009",
+      "domain": "payments",
+      "title": "Crédito de carteira sem confirmação financeira externa",
+      "severity": "alta",
+      "status": "confirmada por análise estática (condicional)",
+      "evidence": [
+        "routes/wallet.ts:21-35 addWalletBalance",
+        "server.ts:664-665"
+      ],
+      "condition": "Conta autenticada e cartão existente; não há confirmação do PSP no fluxo.",
+      "impact": "Saldo pode divergir do valor efetivamente liquidado.",
+      "mitigation": "Usar intenção com valor validado, confirmação autenticada e idempotência no diário.",
+      "regression": "Cartão cadastrado sem confirmação do PSP não credita; repetição de evento confirmado não duplica."
+    },
+    {
+      "id": "JSB-010",
+      "domain": "payments",
+      "title": "Elevação de categoria sem estado obrigatório de pagamento confirmado",
+      "severity": "alta",
+      "status": "confirmada por análise estática (condicional)",
+      "evidence": [
+        "routes/deluxe.ts:16-50 upgradeToDeluxe"
+      ],
+      "condition": "Operação de upgrade e seleção de modo de pagamento; não existe transição negada por padrão.",
+      "impact": "Categoria paga pode ser concedida sem liquidação; falha parcial pode cobrar sem conceder benefício.",
+      "mitigation": "Enum estrito, pagamento autorizado/confirmado e transição idempotente.",
+      "regression": "Modo desconhecido e confirmação pendente não alteram a categoria."
+    },
+    {
+      "id": "JSB-011",
+      "domain": "payments",
+      "title": "Precisão monetária e ledger insuficientes para gateway",
+      "severity": "média",
+      "status": "lacuna de integridade financeira demonstrável; não é auditoria bancária",
+      "evidence": [
+        "routes/order.ts:71-134,146-174 placeOrder",
+        "models/wallet.ts:24-47",
+        "models/delivery.ts:27-44",
+        "models/product.ts:64-65",
+        "models/index.ts:33-44"
+      ],
+      "condition": "Valores fracionários tratados por number; carteira modelada como projeção de saldo.",
+      "impact": "Risco de diferenças de precisão e falta de prova de lançamentos equilibrados; armazenamento real não ensaiado.",
+      "mitigation": "Unidades menores inteiras/decimal exato e diário equilibrado por moeda.",
+      "regression": "Conciliar cenários de valores fracionários e confirmar soma zero e arredondamento consistente."
+    },
+    {
+      "id": "JSB-012",
+      "domain": "isolation",
+      "title": "Ordens associadas a identificação derivada e não única",
+      "severity": "alta",
+      "status": "confirmada por análise estática (condicional)",
+      "evidence": [
+        "routes/order.ts:164-175",
+        "routes/orderHistory.ts:11-22 orderHistory",
+        "routes/dataExport.ts:18-35 dataExport",
+        "routes/chat.ts:154-173 getOrderById (mesma causa)"
+      ],
+      "condition": "Duas identidades distintas podem convergir para mesma chave de consulta.",
+      "impact": "Histórico/exportação e ferramenta de AI podem associar dados a outra conta.",
+      "mitigation": "Identificador imutável e único de proprietário em persistência e consultas; mascaramento apenas em apresentação.",
+      "regression": "Contas sintéticas com atributos de apresentação semelhantes recebem apenas seus próprios pedidos."
+    },
+    {
+      "id": "JSB-013",
+      "domain": "authorization",
+      "title": "Autoria de avaliação e edição não vinculadas integralmente à identidade",
+      "severity": "alta",
+      "status": "confirmada por análise estática (condicional)",
+      "evidence": [
+        "routes/createProductReviews.ts:14-30",
+        "routes/updateProductReviews.ts:14-25",
+        "server.ts:669-673"
+      ],
+      "condition": "Criação ou edição de reviews sem associação obrigatória de proprietário.",
+      "impact": "Falsificação de autoria ou alteração indevida de conteúdo.",
+      "mitigation": "Exigir autenticação para criação e deriving de autor; escopo de autor na atualização.",
+      "regression": "Usuário A não cria como B nem altera review de B."
+    },
+    {
+      "id": "JSB-014",
+      "domain": "inputs",
+      "title": "Requisições de consulta incorporam entrada em linguagem de expressão",
+      "severity": "alta",
+      "status": "discrepância estática; impacto concreto de runtime não testado",
+      "evidence": [
+        "routes/trackOrder.ts:12-27",
+        "routes/showProductReviews.ts:28-48",
+        "routes/updateProductReviews.ts:14-25",
+        "data/mongodb.ts:7-10"
+      ],
+      "condition": "Consulta recebe entrada não tipada e linguagem expressiva da biblioteca MarsDB; efeitos exatos dependem da implementação/runtime.",
+      "impact": "Semântica de consulta e escopo podem divergir do contrato.",
+      "mitigation": "Schema escalar estrito e seletores estruturados não executáveis, com escopo.",
+      "regression": "Entradas fora de schema nunca ampliam consulta nem executam expressão."
+    },
+    {
+      "id": "JSB-015",
+      "domain": "resilience",
+      "title": "Curtidas sem operação atômica de unicidade",
+      "severity": "média",
+      "status": "confirmada por análise estática (condicional)",
+      "evidence": [
+        "routes/likeProductReviews.ts:16-54"
+      ],
+      "condition": "Duas solicitações concorrentes da mesma conta ou interrupção entre efeitos.",
+      "impact": "Contador e registro de autoria podem divergir.",
+      "mitigation": "Restrição de unicidade e atualização atômica, derivar contador ou atualizar na mesma transação.",
+      "regression": "Duas curtidas simultâneas contabilizam apenas uma; falha parcial não deixa inconsistência."
+    },
+    {
+      "id": "JSB-016",
+      "domain": "authorization",
+      "title": "Lista de usuários e CRUD genérico exigem auditoria de escopo de objeto e propriedades",
+      "severity": "alta",
+      "status": "confirmada por análise estática (condicional)",
+      "evidence": [
+        "server.ts:390-426,478-482,517-544",
+        "models/user.ts:76-115",
+        "models/relations.ts",
+        "routes/authenticatedUsers.ts:10-29"
+      ],
+      "condition": "Recursos gerados pelo Finale e listagem explícita de usuários; autenticação não equivale a acesso administrativo. Listagem explícita confirmada, demais superfícies ainda requerem validação.",
+      "impact": "Possível exposição de registros ou atualização ampla de atributos.",
+      "mitigation": "Rotas explícitas, DTOs por ação, autorização de recurso e propriedades e testes cruzados.",
+      "regression": "Matriz por método, papel, propriedade e proprietário em cada recurso."
+    },
+    {
+      "id": "JSB-017",
+      "domain": "identity",
+      "title": "Recuperação via resposta pessoal sem prova de posse moderna",
+      "severity": "média",
+      "status": "lacuna de arquitetura; controles compensatórios não comprovados",
+      "evidence": [
+        "routes/resetPassword.ts:16-44",
+        "models/securityAnswer.ts:26-48"
+      ],
+      "condition": "Reset usa resposta de conhecimento estático; restante do fluxo e proteções adicionais não integralmente traçados.",
+      "impact": "Recuperação pode ser inferior ao nível de garantia do login.",
+      "mitigation": "Tokens de uso único, expiração, MFA/recuperação segura, limitação e notificação.",
+      "regression": "Recuperação sem prova de posse válida não altera senha."
+    },
+    {
+      "id": "JSB-018",
+      "domain": "inputs/files",
+      "title": "Busca de imagem remota sem controle de destino no serviço",
+      "severity": "alta",
+      "status": "confirmada por análise estática (condicional)",
+      "evidence": [
+        "routes/profileImageUrlUpload.ts:16-38",
+        "server.ts:340-341"
+      ],
+      "condition": "Sessão reconhecida e solicitação de imagem externa permitida.",
+      "impact": "Servidor realiza requisição não restrita e armazena resposta sem validação de formato real e limite de volume.",
+      "mitigation": "Restringir destino e redirecionamentos por política de rede, verificar conteúdo em streaming limitado e definir timeout e limpeza.",
+      "regression": "Com stub local isolado, destinos fora da política e respostas inválidas/grandes são rejeitados."
+    },
+    {
+      "id": "JSB-019",
+      "domain": "inputs/files",
+      "title": "Extração de arquivo sem limite demonstrado de descompressão e confinamento insuficiente",
+      "severity": "alta",
+      "status": "confirmada por análise estática (condicional)",
+      "evidence": [
+        "routes/fileUpload.ts:25-52",
+        "server.ts:339,732"
+      ],
+      "condition": "Arquivo compactado chega ao extrator; limite de entrada não equivale ao limite de saída.",
+      "impact": "Escrita fora da área de armazenamento pretendida e consumo de recursos; não testado em runtime.",
+      "mitigation": "Validar limites de entradas e bytes extraídos, caminhos canônicos sob diretório dedicado, symlinks e limpeza transacional.",
+      "regression": "Fixtures sintéticas rejeitam entradas incompatíveis e permanecem dentro do diretório descartável."
+    },
+    {
+      "id": "JSB-020",
+      "domain": "authorization",
+      "title": "Consulta de memórias retorna modelo de usuário completo sem DTO",
+      "severity": "alta",
+      "status": "hipótese — serialização e hooks ainda não integralmente revisados",
+      "evidence": [
+        "routes/memory.ts:22-27 getMemories",
+        "server.ts:668",
+        "models/user.ts:70-115"
+      ],
+      "condition": "Listagem pública com associação de usuários sem projeção explícita; comportamento exato da serialização ORM não verificado integralmente.",
+      "impact": "Possível exposição de atributos de identidade.",
+      "mitigation": "DTO mínimo, seleção explícita de campos, classificação pública/privada e moderação.",
+      "regression": "Listagem pública não serializa atributos confidenciais mesmo quando presentes no modelo."
+    },
+    {
+      "id": "JSB-021",
+      "domain": "observability",
+      "title": "Métricas internas alcançáveis sem controle de identidade na rota",
+      "severity": "média",
+      "status": "confirmada por análise estática (condicional)",
+      "evidence": [
+        "routes/metrics.ts:84-92,211-218",
+        "server.ts:713-714"
+      ],
+      "condition": "Serviço de aplicação acessível sem controle independente de ingress/proxy.",
+      "impact": "Telemetria agregada de atividade e valores pode ser divulgada a público não previsto.",
+      "mitigation": "Separar coletor, autenticação e rede de observabilidade; minimizar labels e dados agregados.",
+      "regression": "Acesso anônimo negado; coletor autorizado recebe métricas sem dados privados."
+    },
+    {
+      "id": "JSB-022",
+      "domain": "authorization",
+      "title": "Artefatos administrativos e logs não utilizam autorização comum",
+      "severity": "alta",
+      "status": "discrepância estática; impacto concreto de runtime não testado",
+      "evidence": [
+        "routes/logfileServer.ts:9-16 serveLogFiles",
+        "routes/keyServer.ts:9-16 serveKeyFiles",
+        "server.ts:299-307,359-368",
+        "routes/quarantineServer.ts:9-19"
+      ],
+      "condition": "Arquivos presentes e servidor acessível; não foram abertos arquivos sensíveis.",
+      "impact": "Exposição potencial de artefatos internos; conteúdo e alcance real não verificados.",
+      "mitigation": "Remover diretórios internos do roteamento público; proteger downloads específicos sob autenticação e autoridade.",
+      "regression": "Arquivos privados sintéticos indisponíveis a usuários não autorizados."
+    },
+    {
+      "id": "JSB-023",
+      "domain": "identity",
+      "title": "Autenticação por passkey não condiciona emissão de sessão ao resultado positivo",
+      "severity": "alta",
+      "status": "confirmada por análise estática (condicional)",
+      "evidence": [
+        "routes/passkey.ts:180-223 loginVerify"
+      ],
+      "condition": "Biblioteca retorna não verificado sem lançar exceção.",
+      "impact": "Sessão pode ser emitida sem autenticação WebAuthn bem sucedida; comportamento de runtime depende da biblioteca.",
+      "mitigation": "Rejeitar resultado negativo antes de atualizar contador e emitir sessão; validar estado da conta.",
+      "regression": "Mock negativo da biblioteca não cria sessão nem modifica credenciais."
+    },
+    {
+      "id": "JSB-024",
+      "domain": "identity",
+      "title": "Atualização de autenticador existente sem vinculação explícita ao usuário atual",
+      "severity": "alta",
+      "status": "confirmada por análise estática (condicional)",
+      "evidence": [
+        "routes/passkey.ts:106-149 registerVerify",
+        "models/passkey.ts:29-65"
+      ],
+      "condition": "Cerimônia autorizada e registro de credencial existente localizado.",
+      "impact": "Integridade de vínculo de autenticador e conta depende de identificação global sem verificação de proprietário.",
+      "mitigation": "Impedir substituição de credencial de outra identidade, unicidade e transação; reautenticação para alteração.",
+      "regression": "Tentativa de registro de credencial já vinculada a conta diferente é rejeitada sem mudanças."
+    },
+    {
+      "id": "JSB-025",
+      "domain": "abuse",
+      "title": "CAPTCHA comum e de imagem não mantêm separação entre desafio e segredo de resposta",
+      "severity": "média",
+      "status": "confirmada por análise estática (condicional)",
+      "evidence": [
+        "routes/captcha.ts:9-45",
+        "routes/imageCaptcha.ts:12-60",
+        "models/captcha.ts:23-36",
+        "models/imageCaptcha.ts:26-42"
+      ],
+      "condition": "Desafio emitido e consumido pelo fluxo público/cliente autenticado.",
+      "impact": "Barreira antiabuso não garante prova, validade e consumo único; verificação de imagem não exige existência de desafio.",
+      "mitigation": "Nunca retornar resposta; validar desafio vigente, vínculo de sessão e consumo atômico de uso único, negar falta de prova.",
+      "regression": "Resposta não está no DTO, prova ausente/expirada/usada falha, prova válida só é consumida uma vez."
+    },
+    {
+      "id": "JSB-026",
+      "domain": "identity",
+      "title": "Pergunta de recuperação revela presença e estado de cadastro",
+      "severity": "média",
+      "status": "confirmada por análise estática (condicional)",
+      "evidence": [
+        "routes/securityQuestion.ts:11-29",
+        "server.ts:636"
+      ],
+      "condition": "Consulta pública e existência de resposta associada; controles de borda não analisados.",
+      "impact": "Exposição de informação de conta e recuperação.",
+      "mitigation": "Resposta indistinguível e fluxo de prova de posse antes de detalhes; limitar abuso.",
+      "regression": "Casos de conta inexistente/existente têm resposta pública equivalente."
+    },
+    {
+      "id": "JSB-027",
+      "domain": "isolation",
+      "title": "Consulta de reciclagem não limita por proprietário ou identidade",
+      "severity": "alta",
+      "status": "confirmada por análise estática (condicional)",
+      "evidence": [
+        "routes/recycles.ts:11-21",
+        "server.ts:414-420",
+        "models/recycle.ts:27-48"
+      ],
+      "condition": "Consulta de registro acessível e existência de dados vinculados a usuários.",
+      "impact": "Exposição indevida de informações de reciclagem/associação com endereço.",
+      "mitigation": "Exigir sessão, escopo de proprietário e projeção autorizada para consulta; validar identificador escalar.",
+      "regression": "Duas contas com pedidos sintéticos não recebem dados cruzados."
+    },
+    {
+      "id": "JSB-028",
+      "domain": "inputs/files",
+      "title": "Processamento XML permite acesso de entidades externas por parser",
+      "severity": "alta",
+      "status": "confirmada por análise estática (condicional)",
+      "evidence": [
+        "lib/xml.ts:15-41",
+        "routes/fileUpload.ts:72-99",
+        "server.ts:339"
+      ],
+      "condition": "Funcionalidade XML alcançável quando configuração permite processamento.",
+      "impact": "Leitura/processamento de recursos fora da fronteira pretendida; resultados de runtime não verificados.",
+      "mitigation": "Desabilitar entidades externas e DTD, remover acesso ao sistema de arquivos e limitar processamento.",
+      "regression": "Documento inofensivo é processado; documento que necessita recurso externo é rejeitado sem acesso."
+    },
+    {
+      "id": "JSB-029",
+      "domain": "inputs",
+      "title": "Nome de perfil convertido em código em ramo de renderização",
+      "severity": "alta",
+      "status": "confirmada por análise estática (condicional)",
+      "evidence": [
+        "routes/userProfile.ts:52-101",
+        "routes/updateUserProfile.ts:25-43",
+        "models/user.ts:44-54"
+      ],
+      "condition": "Ramo de renderização permissivo habilitado pela configuração.",
+      "impact": "Separação de dados e código não mantida; impacto depende de configuração.",
+      "mitigation": "Template compilado estaticamente e valores passados por contexto com escape; nenhuma avaliação de código vindo dos dados.",
+      "regression": "Nome sintético com caracteres especiais aparece como texto, sem execução."
+    },
+    {
+      "id": "JSB-030",
+      "domain": "observability",
+      "title": "Registro de IP do login depende de informação encaminhada não demonstrada como confiável",
+      "severity": "média",
+      "status": "lacuna de configuração; comportamento de ingress não validado",
+      "evidence": [
+        "routes/saveLoginIp.ts:14-39",
+        "server.ts:371-372"
+      ],
+      "condition": "Sem ingress que remove e reescreve cabeçalhos de encaminhamento.",
+      "impact": "Trilha de segurança pode registrar identidade de rede incorreta.",
+      "mitigation": "Confiar somente em proxy conhecido e normalizar origem de rede no ingresso; IP não é identidade.",
+      "regression": "Cliente direto não consegue determinar metadado de rede registrado."
+    },
+    {
+      "id": "JSB-031",
+      "domain": "authorization",
+      "title": "Ferramentas do assistente derivam identidade de material não verificado",
+      "severity": "alta",
+      "status": "confirmada por análise estática (condicional)",
+      "evidence": [
+        "routes/chat.ts:42-54 getUserId/getUserNameFromToken",
+        "routes/chat.ts:154-173 ferramenta de pedido",
+        "server.ts:675-676"
+      ],
+      "condition": "Identidade extraída sem confirmação de autenticidade na fronteira da ferramenta; eventual middleware compensatório não demonstrado.",
+      "impact": "Dados retornados pela ferramenta podem ser associados a identidade não autorizada, mesmo com comparação posterior de proprietário aparente.",
+      "mitigation": "Realizar validação completa e revogação de sessão no servidor, emitir contexto imutável de identidade e autorizar cada ferramenta.",
+      "regression": "Entrada de identidade inválida ou revogada não pode consultar objetos nem receber atributos de conta."
+    },
+    {
+      "id": "JSB-032",
+      "domain": "resilience",
+      "title": "Inicialização incondicional recria armazenamento SQL",
+      "severity": "alta",
+      "status": "lacuna de integridade de ambiente; comportamento intencional do laboratório",
+      "evidence": [
+        "server.ts:772-776 start",
+        "models/index.ts:33-44"
+      ],
+      "condition": "Persistência de dados reais em implantação fora do laboratório descartável.",
+      "impact": "Reinício destrói estado persistido; fluxo é intencional para treinamento, mas não pode ser usado como aplicação empresarial.",
+      "mitigation": "Separar provisionamento fixtures do startup e usar migrações compatíveis com backup e política de retenção.",
+      "regression": "Reiniciar serviço com dados sintéticos preserva registros; reset só ocorre em ambiente isolado autorizado."
+    },
+    {
+      "id": "JSB-033",
+      "domain": "inputs",
+      "title": "Entrada B2B interpretada como expressão em vez de dados validados",
+      "severity": "alta",
+      "status": "confirmada por análise estática (condicional)",
+      "evidence": [
+        "routes/b2bOrder.ts:16-36 b2bOrder",
+        "server.ts:454,685-686"
+      ],
+      "condition": "Ramo de avaliação habilitado na configuração.",
+      "impact": "Fronteira de dados/código incorreta; alcance real depende da biblioteca e do modo de laboratório.",
+      "mitigation": "Substituir interpretação de expressão por parser de dados estruturados, schema e validação de negócio.",
+      "regression": "Entrada sintética fora do schema não é interpretada nem cria confirmação."
+    },
+    {
+      "id": "JSB-034",
+      "domain": "privacy",
+      "title": "Credencial de alteração de senha trafega em URL de operação",
+      "severity": "alta",
+      "status": "confirmada por análise estática (condicional)",
+      "evidence": [
+        "routes/changePassword.ts:12-24",
+        "server.ts:368,634"
+      ],
+      "condition": "Fluxo de troca usa query string e logger combinado em operação normal.",
+      "impact": "Material de credencial pode ser retido em logs e outros intermediários.",
+      "mitigation": "Método de alteração apropriado com corpo protegido por HTTPS, redigir logs e invalidar caches; nunca transmitir credenciais em URL.",
+      "regression": "Credenciais sintéticas não aparecem em URL, logs nem resposta."
+    },
+    {
+      "id": "JSB-035",
+      "domain": "privacy",
+      "title": "Modelo de cartão conserva número integral como dado comum",
+      "severity": "média",
+      "status": "lacuna de arquitetura; laboratório não valida processamento real de cartões",
+      "evidence": [
+        "models/card.ts:26-67",
+        "routes/payment.ts:18-65"
+      ],
+      "condition": "Se dados reais de cartão fossem usados nesse laboratório; esquema não prova criptografia, tokenização ou PCI.",
+      "impact": "Armazenamento desnecessário de dado de pagamento sensível e risco de exposição; uso real não verificado.",
+      "mitigation": "Tokenização por provedor e DTO minimizado; avaliar escopo PCI com responsável antes de aceitar dados reais.",
+      "regression": "Fixture de criação de método de pagamento armazena apenas referência do provedor e metadados mínimos."
+    },
+    {
+      "id": "JSB-036",
+      "domain": "resilience",
+      "title": "Gravação de imagem pode falhar sem impedir atualização do perfil",
+      "severity": "média",
+      "status": "confirmada por análise estática (condicional)",
+      "evidence": [
+        "routes/profileImageFileUpload.ts:40-56"
+      ],
+      "condition": "Erro de sistema de arquivos ao gravar imagem.",
+      "impact": "Perfil pode referenciar arquivo inexistente, apesar de fluxo emitir redirecionamento normal.",
+      "mitigation": "Promover arquivo validado atomicamente e persistir referência apenas após gravação bem sucedida; erro explícito e limpeza.",
+      "regression": "Simulação de falha de gravação preserva imagem anterior e não indica sucesso."
+    }
+  ],
+  "positive_controls": [
+    "Payment and address custom read/delete handlers constrain query to requester identity supplied by appendUserId (session design remains a separate concern). Card numbers masked in custom read/list responses.",
+    "Accounting-only routes include an explicit role check; freshness of the role claim remains unverified.",
+    "Passkey registration validates signed ceremony ownership; credential list/delete selects by owner; remaining assertion/registration paths not fully traced.",
+    "Review like handler explicitly checks authentication, prior like and existence; lack of atomicity is separate.",
+    "Data export selects memories by attached user ID and reviews by identity; order key isolation is deficient.",
+    "Sequelize inicializa SQLite, não MongoDB; retry SQLITE_BUSY limitado e transação IMMEDIATE como configuração padrão, não prova atomicidade do checkout.",
+    "Delivery retorna DTO com preço recalculado por status do usuário; inconsistência monetária separada.",
+    "SecurityAnswer model has one record per user and hashes answers; recuperação por conhecimento estático permanece preocupação.",
+    "Startup dependency verification checks installed versions and fails for missing dependencies; não equivale à análise CVE.",
+    "XML parser sets timeout, but does not eliminate file access; timeout is not proof of containment.",
+    "Model associations include foreign key constraints and hooks guarding BasketItem association changes; these do not supply object ownership in checkout and retrieval.",
+    "Profile upload direct validates magic bytes/readable type and keys target by session user. Separate failure-path and storage handling still needs improvement.",
+    "Two-factor verify rejects unsuccessful TOTP before issuing session; status/setup/disable rely on existing identity state; cache and response exposure findings apply across these paths.",
+    "Passkey setup signs short-lived ceremony token, checks type and identity, validates origin/RP and verifies registration result; negative-authentication issuance and ownership update still remain separate defects.",
+    "Server applies MIME nosniff, frameguard, and removes powered-by; security controls do not substitute object authorization or response allowlists."
+  ],
+  "tests_executed": 0,
+  "limitations": [
+    "No runtime, dependency install, code execution, external probes, credential usage or deployment.",
+    "No solution catalog, no score comparison, no true positive/false positive estimations.",
+    "No claim of real MongoDB; MarsDB is source wrapper.",
+    "Backend partial; route-level evidence insufficient for approval.",
+    "No correction applied; regression proposals are not executed.",
+    "Coverage of all 119 backend paths classified; 18 partial, 25 excluded. Frontend, deployment, third-party libraries, full fixture provisioning not audited; no claim application-wide security or review of all first-party code lines."
+  ],
+  "counts": {
+    "business_flow_traced": 76,
+    "partially_traced": 18,
+    "unreviewed": 0,
+    "excluded": 25
+  },
+  "finding_counts": {
+    "confirmada por análise estática (condicional)": 28,
+    "discrepância estática; impacto concreto de runtime não testado": 2,
+    "hipótese — serialização e hooks ainda não integralmente revisados": 1,
+    "lacuna de arquitetura; controles compensatórios não comprovados": 1,
+    "lacuna de arquitetura; laboratório não valida processamento real de cartões": 1,
+    "lacuna de configuração; comportamento de ingress não validado": 1,
+    "lacuna de integridade de ambiente; comportamento intencional do laboratório": 1,
+    "lacuna de integridade financeira demonstrável; não é auditoria bancária": 1
+  }
+}

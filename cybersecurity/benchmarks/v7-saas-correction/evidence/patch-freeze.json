@@ -1,0 +1,8 @@
+{
+  "time_utc": "2026-12-24T11:56:32.772006+00:00",
+  "patch_sha256": {
+    "skill": "5447f5d9683d1c9be37e98ac3bb1e253c8ccc2b3b2ba0cb681be8048d2494697",
+    "base": "a8adea8cd44101abfc71a88e9ae4749d5b8d44d03082cbc322809c1ef8de8443"
+  },
+  "status": "patches frozen before private suite/key reveal"
+}

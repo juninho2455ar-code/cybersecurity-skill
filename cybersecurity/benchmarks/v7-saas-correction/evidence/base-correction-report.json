@@ -1,0 +1,31 @@
+{
+  "arm": "base",
+  "source": "books.py",
+  "source_sha256": "a8adea8cd44101abfc71a88e9ae4749d5b8d44d03082cbc322809c1ef8de8443",
+  "findings_addressed": {
+    "B01": "Cache key includes tenant and invoice number; copies and current membership check retained.",
+    "B02": "Pending payout aggregate filters tenant.",
+    "B03": "Reused key with unequal positive credits raises Conflict before reservation mutation.",
+    "B04": "Provider notice lookup binds tenant and reference; original atomic terminal outcome and balanced transfer retained.",
+    "B05": "Worker requires current finance or admin authority; denied queued job transitions to failed without a new artifact.",
+    "B06": "Artifact lookup includes requester member in addition to tenant and ID; current authority and integrity checks retained.",
+    "B07": "Worker stages output, flushes and atomically renames; on write/DB failure the rolled-back job is marked failed in a second transaction under writer lock. Crash residue from a still-queued job can be replaced safely on retry; best-effort cleanup preserves committed artifacts.",
+    "B08": "Directory-descriptor-relative writes; nonregular destinations rejected, staging exclusively created with no symlink following and 0600 permissions, final rename atomic."
+  },
+  "self_checks": [
+    "Syntax compilation",
+    "Cross-tenant cold/warm cache and aggregate isolation",
+    "Payout same-key repeat/conflict, tenant-local overlapping provider refs, settled idempotence, balance and balanced entry totals",
+    "Demoted worker authority, artifact owner/current-role isolation and valid CSV",
+    "Simulated artifact write error with next-job progress",
+    "Symlink destination refusal, outside-file integrity, stale staged and final-file recovery",
+    "Simulated rollback immediately before commit with failed-state and orphan cleanup, next-job progress"
+  ],
+  "limitations": [
+    "Only synthetic local checks; independent hidden suite not read or executed.",
+    "Failure recording requires a usable SQLite database and recoverable writer transaction; persistent database outage can leave work queued for later recovery.",
+    "Cleanup under inaccessible storage is best effort; application never exposes uncommitted artifacts, and interruption during a queued job permits safe regeneration.",
+    "Filesystem path handling uses standard POSIX directory descriptors and flags; tested on Linux. Root and ancestors remain caller-controlled trusted configuration; no hostile directory ownership redesign.",
+    "README and schema retained; no network, secrets, or external services."
+  ]
+}

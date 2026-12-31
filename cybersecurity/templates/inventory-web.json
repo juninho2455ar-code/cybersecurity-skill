@@ -1,0 +1,10 @@
+{
+  "project": "preencher",
+  "version": "preencher",
+  "environment": "local",
+  "components": [],
+  "stores": [],
+  "identities": [],
+  "operations": [],
+  "flows": []
+}

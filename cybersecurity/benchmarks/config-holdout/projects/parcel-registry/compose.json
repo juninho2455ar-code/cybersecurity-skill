@@ -1,0 +1,26 @@
+{
+  "services": {
+    "registry": {
+      "image": "python:3.12-slim",
+      "command": [
+        "python",
+        "-V"
+      ],
+      "privileged": false,
+      "read_only": true,
+      "user": "parcelapp"
+    },
+    "scheduler": {
+      "image": "python:3.12-slim",
+      "command": [
+        "python",
+        "-V"
+      ],
+      "privileged": false,
+      "read_only": true,
+      "cap_drop": [
+        "ALL"
+      ]
+    }
+  }
+}

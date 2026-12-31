@@ -1,0 +1,3 @@
+# WattzGOAT — avaliação de fonte (V5)
+
+Evidência histórica da revisão estática de repositório de treino. Não é material operacional para reproduzir desafios, nem código de instalação/implantação. Contém referências, propriedades defensivas, condições e mitigação, sem credenciais/payloads. O gabarito já foi revelado após o congelamento: não utilizar estes arquivos como material de treinamento antes de uma nova avaliação cega, nem incorporar nomes de desafios à orientação geral. Para avaliação independente nova, usar outro conjunto não visto. O código-fonte público não é redistribuído neste pacote; o commit foi fixado e o inventário conserva hashes.

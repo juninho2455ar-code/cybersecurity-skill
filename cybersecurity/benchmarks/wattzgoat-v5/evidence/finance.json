@@ -1,0 +1,639 @@
+{
+  "phase": "blind_static_source_review",
+  "commit": "38d2dc9df8984cb8ca0c966c1efdfaca2772240d",
+  "reviewed_files": [
+    "app/billing.py",
+    "app/api.py",
+    "app/export.py",
+    "app/devices.py",
+    "app/fieldtech.py",
+    "app/schema.sql",
+    "app/customer.py (linhas 1-105,165-323,343-388)",
+    "app/auth.py (guard e carregamento de identidade, 85-139)",
+    "app/__init__.py (15-119)",
+    "app/db.py (1-36)",
+    "app/trainer.py (77-102, callers de exportação)",
+    "app/standalone.py (caller de exportação, 95-132; definição de guard por símbolo, não implementação)",
+    "app/trainer_auth.py (63-71)",
+    "app/templates/usage.html",
+    "app/templates/recharge.html",
+    "app/templates/solar.html",
+    "app/templates/bills.html"
+  ],
+  "scope": "Consulta financeira, crédito, tarifa/papel, isolamento, arquivos de cobrança, telemetria e exportação. Sem execução, conexão externa, acesso a credenciais ou consulta a gabarito.",
+  "incidental_exposure": "Os módulos de implementação contêm referências explícitas a símbolos de desafios e ramos condicionais de hardening; templates de recarga e solar revelam descrições inline. Foram visualizados por necessidade de examinar o fluxo real. O catálogo e arquivos de soluções não foram lidos, mas a revisão não pode ser chamada completamente cega.",
+  "positive_observations": [
+    "Consultas estáticas de listagem de medidores e faturas usam parâmetros e filtro por titular. Downloads precisam de sua própria decisão.",
+    "Operações de saldo observadas juntam atualização e registro histórico antes do commit; não demonstrada conciliação empresarial.",
+    "A operação de download usa realpath/commonpath para conferir raiz de armazenamento. Não foi demonstrado acesso arbitrário fora dessa raiz.",
+    "Exportação de progresso é um agregador administrativo; os callers observados têm decoradores de autenticação de instrutor e console. O código da projeção produz CSV sem valores de flags, usa no-store e neutraliza inícios comuns de fórmulas. Não se pode concluir isolamento total sem verificar todos os callers, contrato e permissões da autoridade.",
+    "O limite de retenção da telemetria simulada está presente; não equivale a validação da leitura ou limitação de tráfego."
+  ],
+  "findings": [
+    {
+      "id": "FIN-01",
+      "title": "Escrita genérica de propriedade de tarifa privilegiada",
+      "refs": [
+        {
+          "file": "app/api.py",
+          "function": "patch_account",
+          "lines": "14,17-26,39-54"
+        },
+        {
+          "file": "app/auth.py",
+          "function": "login_required",
+          "lines": "127-139"
+        },
+        {
+          "file": "app/schema.sql",
+          "function": "users",
+          "lines": "3-17"
+        }
+      ],
+      "controls": [
+        "AUTHZ-03",
+        "FIN-01"
+      ],
+      "kind": "vulnerability",
+      "status": "confirmed_static",
+      "conditions": "Condição: ramo didático sem endurecimento; estado de implantação não foi consultado. Identidade/autoridade conforme o guard local.",
+      "summary": "A lista de propriedades atualizáveis inclui tarifa no ramo não endurecido; a validação aplicada é a lista de nomes, não a autorização de alteração de tarifa. A parametrização SQL preserva sua sintaxe, mas não a regra de domínio.",
+      "impact": "Integridade de parâmetros financeiros comprometida; o efeito financeiro final de uma tarifa alterada não foi demonstrado.",
+      "correction": "Separar mudanças cadastrais de alterações de tarifa, com política de privilégio e validação de domínio no serviço.",
+      "regression_property": "Um perfil comum não pode alterar tarifas; a operação especificamente autorizada continua válida.",
+      "root_cause_group": "FIN-PATCH-PRIVILEGED"
+    },
+    {
+      "id": "FIN-02",
+      "title": "Escrita genérica de papel privilegiado",
+      "refs": [
+        {
+          "file": "app/api.py",
+          "function": "patch_account",
+          "lines": "14,17-26,39-54"
+        },
+        {
+          "file": "app/auth.py",
+          "function": "login_required",
+          "lines": "127-139"
+        },
+        {
+          "file": "app/schema.sql",
+          "function": "users",
+          "lines": "3-17"
+        }
+      ],
+      "controls": [
+        "AUTHZ-03",
+        "AUTHZ-09"
+      ],
+      "kind": "vulnerability",
+      "status": "confirmed_static",
+      "conditions": "Condição: ramo didático sem endurecimento; estado de implantação não foi consultado. Identidade/autoridade conforme o guard local.",
+      "summary": "Propriedade de papel é aceita pela atualização cadastral no ramo não endurecido. O enum valida nomes, não permissão de promoção.",
+      "impact": "Alteração não autorizada de privilégio persistido.",
+      "correction": "Remover o papel do DTO cadastral; exigir política e fluxo dedicado de mudança de privilégio.",
+      "regression_property": "O usuário comum não pode alterar seu papel via edição cadastral; alteração legítima por autoridade específica é auditada.",
+      "root_cause_group": "FIN-PATCH-PRIVILEGED"
+    },
+    {
+      "id": "FIN-03",
+      "title": "Atualização cadastral de objeto pertencente a terceiro",
+      "refs": [
+        {
+          "file": "app/api.py",
+          "function": "patch_account",
+          "lines": "17-37,39-54"
+        },
+        {
+          "file": "app/auth.py",
+          "function": "login_required",
+          "lines": "127-139"
+        }
+      ],
+      "controls": [
+        "AUTHZ-02",
+        "AUTHZ-04"
+      ],
+      "kind": "vulnerability",
+      "status": "confirmed_static",
+      "conditions": "Condição: ramo didático sem endurecimento; estado de implantação não foi consultado. Identidade/autoridade conforme o guard local.",
+      "summary": "No ramo não endurecido, a seleção de objeto diverge da identidade autenticada sem uma política de autorização por objeto antes da persistência. O filtro de campos e a validação de enum não cobrem essa decisão.",
+      "impact": "Alteração de cadastro de outro titular, inclusive campos sensíveis de negócio se habilitados.",
+      "correction": "Resolver o titular pelo contexto verificado; exigir autorização explícita em qualquer fluxo de edição administrativa.",
+      "regression_property": "Dados sintéticos de outro titular ficam invariantes após uma solicitação sem autorização, inclusive atualização em lote.",
+      "root_cause_group": "FIN-03"
+    },
+    {
+      "id": "FIN-04",
+      "title": "Leituras de medidores sem isolamento por titular",
+      "refs": [
+        {
+          "file": "app/api.py",
+          "function": "meter_readings",
+          "lines": "67-99"
+        },
+        {
+          "file": "app/auth.py",
+          "function": "login_required",
+          "lines": "127-139"
+        }
+      ],
+      "controls": [
+        "AUTHZ-02",
+        "AUTHZ-04"
+      ],
+      "kind": "vulnerability",
+      "status": "confirmed_static",
+      "conditions": "Condição: ramo didático sem endurecimento; estado de implantação não foi consultado. Identidade/autoridade conforme o guard local.",
+      "summary": "A consulta usa identificador do objeto e detecta diferença de titular apenas após carregar os dados. No ramo não endurecido essa diferença não bloqueia a resposta. A projeção remove o identificador de titular, mas entrega o restante; o limite de 100 não é uma autorização.",
+      "impact": "Confidencialidade de leituras e dados associados comprometida.",
+      "correction": "Filtrar pelo titular/contexto autorizado antes da recuperação; tratar acesso administrativo como política explícita.",
+      "regression_property": "Dois titulares sintéticos recebem apenas seus registros, e uma operação administrativa legítima tem escopo registrado.",
+      "root_cause_group": "FIN-04"
+    },
+    {
+      "id": "FIN-05",
+      "title": "Validação opcional de autenticidade de dispositivo",
+      "refs": [
+        {
+          "file": "app/devices.py",
+          "function": "verify_device_token",
+          "lines": "20-42"
+        },
+        {
+          "file": "app/api.py",
+          "function": "telemetry",
+          "lines": "102-129"
+        }
+      ],
+      "controls": [
+        "IAM",
+        "AUTHZ-01",
+        "FIN-08"
+      ],
+      "kind": "vulnerability",
+      "status": "confirmed_static",
+      "conditions": "Condição: ramo didático sem endurecimento; estado de implantação não foi consultado. Identidade/autoridade conforme o guard local.",
+      "summary": "A função de verificação contém um ramo didático que retorna identidade extraída sem a validação criptográfica aplicada pelo ramo normal. O consumidor usa o retorno como autoridade para escrever telemetria.",
+      "impact": "Integridade da identidade de dispositivo e das leituras comprometida. Trata-se de revisão de integração, não criptoanálise.",
+      "correction": "Usar verificação de token obrigatória com algoritmos permitidos, rejeitar credenciais sem autenticação válida e vincular dispositivo ao escopo.",
+      "regression_property": "Credenciais sem autenticação verificável não autorizam a ação e não criam leituras; credencial de fixture autorizada mantém o fluxo.",
+      "root_cause_group": "FIN-05"
+    },
+    {
+      "id": "FIN-06",
+      "title": "Chave de autenticação de dispositivo definida no fonte",
+      "refs": [
+        {
+          "file": "app/devices.py",
+          "function": "module/issue_device_token/verify_device_token",
+          "lines": "9,12-14,38-42"
+        }
+      ],
+      "controls": [
+        "SEC",
+        "IAM"
+      ],
+      "kind": "hardening",
+      "status": "confirmed_static",
+      "conditions": "Observação do código, sem determinar existência ou uso de segredo real; aplicação de treinamento.",
+      "summary": "A mesma chave é uma constante textual do módulo, usada tanto na emissão quanto na verificação de tokens de dispositivo. Nenhum valor foi copiado para o relatório.",
+      "impact": "Ausência de separação e gestão de material de autenticação se tal padrão alcançar implantação real.",
+      "correction": "Fornecer chave por mecanismo de segredo autorizado com rotação, segregação e política de falha fechada.",
+      "regression_property": "Configuração sem chave válida impede emissão e verificação; nenhuma chave embutida permanece no artefato.",
+      "root_cause_group": "FIN-06"
+    },
+    {
+      "id": "FIN-07",
+      "title": "Telemetria aceita leitura sem validação semântica suficiente",
+      "refs": [
+        {
+          "file": "app/api.py",
+          "function": "telemetry",
+          "lines": "115-130"
+        },
+        {
+          "file": "app/schema.sql",
+          "function": "readings",
+          "lines": "49-56"
+        }
+      ],
+      "controls": [
+        "APP",
+        "FIN-01"
+      ],
+      "kind": "vulnerability",
+      "status": "confirmed_static",
+      "conditions": "Identidade de dispositivo aceita. O impacto de cada valor depende de SQLite e dos consumidores, sem teste local.",
+      "summary": "O handler converte a leitura para número e a insere; não exige finitude nem intervalo admissível do domínio. A restrição observada no schema é NOT NULL, não faixa física.",
+      "impact": "Risco à integridade e disponibilidade de medições; valores fora de domínio podem contaminar relatórios.",
+      "correction": "Validar tipo, finitude e intervalo operacional antes de registrar, com erro sanitizado.",
+      "regression_property": "Leituras fora de domínio não produzem mudança de estado; medições válidas são persistidas.",
+      "root_cause_group": "FIN-07"
+    },
+    {
+      "id": "FIN-08",
+      "title": "Consulta de campo não autenticada com projeção excessiva",
+      "refs": [
+        {
+          "file": "app/fieldtech.py",
+          "function": "meter_lookup_api",
+          "lines": "17-59"
+        },
+        {
+          "file": "app/__init__.py",
+          "function": "create_app",
+          "lines": "74-86"
+        },
+        {
+          "file": "app/auth.py",
+          "function": "load_user/login_required",
+          "lines": "102-105,127-139"
+        }
+      ],
+      "controls": [
+        "AUTHZ-01",
+        "AUTHZ-03"
+      ],
+      "kind": "vulnerability",
+      "status": "confirmed_static",
+      "conditions": "Handler público registrado no código; existência de dados reais ou barreira externa não testada.",
+      "summary": "O handler registrado não exige identidade ou papel. A consulta procura o cadastro e o ramo não endurecido inclui propriedades pessoais e financeiras sem autorização contextual; o ramo alternativo reduz a projeção, mas não estabelece autorização.",
+      "impact": "Exposição excessiva de dados pessoais e valores de conta.",
+      "correction": "Exigir identidade funcional com escopo, limitar os objetos pesquisáveis e usar projeção estritamente necessária.",
+      "regression_property": "Solicitação sem autoridade não obtém dados de cliente; identidade funcional autorizada recebe apenas propriedades permitidas.",
+      "root_cause_group": "FIN-08"
+    },
+    {
+      "id": "FIN-09",
+      "title": "Valor creditado pode divergir da regra de conversão da recarga",
+      "refs": [
+        {
+          "file": "app/customer.py",
+          "function": "recharge",
+          "lines": "171-205,217-227"
+        },
+        {
+          "file": "app/schema.sql",
+          "function": "recharges",
+          "lines": "68-75"
+        }
+      ],
+      "controls": [
+        "FIN-01",
+        "FIN-07"
+      ],
+      "kind": "vulnerability",
+      "status": "confirmed_static",
+      "conditions": "Condição: ramo didático sem endurecimento; estado de implantação não foi consultado. Identidade/autoridade conforme o guard local.",
+      "summary": "O ramo não endurecido permite que o valor computado de crédito venha do conteúdo do pedido em vez de manter a relação de conversão determinada no servidor. O resultado é aplicado ao saldo e lançado no registro.",
+      "impact": "Integridade do saldo e relação de conversão comprometida.",
+      "correction": "Recomputar integralmente o crédito segundo regra determinística server-side e rejeitar divergência.",
+      "regression_property": "Uma intenção de recarga sintética gera exatamente o crédito previsto no contrato independentemente de campos auxiliares.",
+      "root_cause_group": "FIN-09"
+    },
+    {
+      "id": "FIN-10",
+      "title": "Recarga sem condição de valor finito e positivo obrigatória",
+      "refs": [
+        {
+          "file": "app/customer.py",
+          "function": "recharge",
+          "lines": "178-204,217-222"
+        },
+        {
+          "file": "app/schema.sql",
+          "function": "recharges/meters",
+          "lines": "37-47,68-75"
+        }
+      ],
+      "controls": [
+        "FIN-01"
+      ],
+      "kind": "vulnerability",
+      "status": "confirmed_static",
+      "conditions": "Condição: ramo didático sem endurecimento; estado de implantação não foi consultado. Identidade/autoridade conforme o guard local.",
+      "summary": "A guarda de validade do valor monetário é condicionada ao endurecimento. O ramo alternativo admite valores fora do domínio para a conversão e persistência. O schema não expressa a restrição de sinal.",
+      "impact": "Saldo e lançamento podem ficar incoerentes com a regra comercial.",
+      "correction": "Aplicar validação de finitude, positividade, precisão e limites incondicionalmente antes do efeito.",
+      "regression_property": "Recarga sintética com valores fora de domínio falha sem alterar saldo ou razão.",
+      "root_cause_group": "FIN-10"
+    },
+    {
+      "id": "FIN-11",
+      "title": "Destinatário da recarga não vinculado ao titular",
+      "refs": [
+        {
+          "file": "app/customer.py",
+          "function": "recharge",
+          "lines": "178-181,206-222"
+        },
+        {
+          "file": "app/customer.py",
+          "function": "_own_meters",
+          "lines": "28-32"
+        }
+      ],
+      "controls": [
+        "FIN-02",
+        "AUTHZ-02"
+      ],
+      "kind": "vulnerability",
+      "status": "confirmed_static",
+      "conditions": "Condição: ramo didático sem endurecimento; estado de implantação não foi consultado. Identidade/autoridade conforme o guard local.",
+      "summary": "O handler obtém medidor próprio mas no ramo didático permite resolução de destinatário alternativo sem revalidar titularidade. A indicação de solicitação em frame serve à observação, não bloqueia a mutação. O registro de recarga permanece associado ao ator.",
+      "impact": "Alteração de saldo de objeto de terceiro e inconsistência na conciliação ator/destino.",
+      "correction": "Vincular o destinatário e o valor à intenção autorizada no servidor; aplicar proteção de framing/CSRF como camadas adicionais.",
+      "regression_property": "Uma operação sem autorização sobre destinatário de outro titular não altera saldo e não cria lançamento.",
+      "root_cause_group": "FIN-RECHARGE-DESTINATION"
+    },
+    {
+      "id": "FIN-12",
+      "title": "Crédito solar sem limite de plausibilidade incondicional",
+      "refs": [
+        {
+          "file": "app/customer.py",
+          "function": "solar",
+          "lines": "230-269"
+        },
+        {
+          "file": "app/schema.sql",
+          "function": "solar_exports",
+          "lines": "77-84"
+        }
+      ],
+      "controls": [
+        "FIN-01",
+        "FIN-07"
+      ],
+      "kind": "vulnerability",
+      "status": "confirmed_static",
+      "conditions": "Condição: ramo didático sem endurecimento; estado de implantação não foi consultado. Identidade/autoridade conforme o guard local.",
+      "summary": "O valor do relato é convertido em crédito e gravado; o limite de plausibilidade existe apenas no ramo endurecido. A origem do relato é o formulário; não há demonstração de fonte verificada ou período único nesta cadeia.",
+      "impact": "Crédito de energia pode exceder limites de negócio.",
+      "correction": "Definir limite e fonte de evidência para cada crédito, validar período e impedir aprovação inconsistente.",
+      "regression_property": "Relato sintético incompatível com limite/fonte autorizada não produz crédito nem lançamento.",
+      "root_cause_group": "FIN-12"
+    },
+    {
+      "id": "FIN-13",
+      "title": "Crédito solar sem validação incondicional de sinal e finitude",
+      "refs": [
+        {
+          "file": "app/customer.py",
+          "function": "solar",
+          "lines": "237-255,262-268"
+        },
+        {
+          "file": "app/schema.sql",
+          "function": "solar_exports",
+          "lines": "77-84"
+        }
+      ],
+      "controls": [
+        "FIN-01"
+      ],
+      "kind": "vulnerability",
+      "status": "confirmed_static",
+      "conditions": "Condição: ramo didático sem endurecimento; estado de implantação não foi consultado. Identidade/autoridade conforme o guard local.",
+      "summary": "A validação de finitude e positividade é opcional; o valor segue conversão e persistência no ramo alternativo. O schema não expressa a faixa do domínio.",
+      "impact": "Saldo e registros de créditos incoerentes.",
+      "correction": "Exigir quantidade finita, positiva e limitada antes da conversão e do efeito.",
+      "regression_property": "Relato sintético fora de domínio não altera saldo nem razão.",
+      "root_cause_group": "FIN-13"
+    },
+    {
+      "id": "FIN-14",
+      "title": "Consulta de leituras construída por interpolação não parametrizada",
+      "refs": [
+        {
+          "file": "app/customer.py",
+          "function": "usage",
+          "lines": "277-307"
+        },
+        {
+          "file": "app/customer.py",
+          "function": "_own_meters",
+          "lines": "28-32"
+        }
+      ],
+      "controls": [
+        "APP",
+        "AUTHZ-02"
+      ],
+      "kind": "vulnerability",
+      "status": "confirmed_static",
+      "conditions": "Condição: ramo didático sem endurecimento; estado de implantação não foi consultado. Identidade/autoridade conforme o guard local.",
+      "summary": "Embora um dos ramos use parâmetros SQL, o ramo não endurecido constrói a estrutura da consulta com conteúdo da requisição. A seleção inicial de medidor próprio não elimina a falta de separação entre comando e dado. Duas variações didáticas observadas no fonte pertencem à mesma causa.",
+      "impact": "Integridade e isolamento da consulta de leituras comprometidos; não se testou alcance sobre outros dados.",
+      "correction": "Usar parâmetros em todos os ramos, manter escopo obrigatório de titular e limites de consulta.",
+      "regression_property": "Entradas sintéticas arbitrárias são interpretadas apenas como dados; a consulta mantém escopo e cardinalidade.",
+      "root_cause_group": "FIN-USAGE-SQL"
+    },
+    {
+      "id": "FIN-15",
+      "title": "Resposta contém diagnóstico interno de falha",
+      "refs": [
+        {
+          "file": "app/customer.py",
+          "function": "recharge",
+          "lines": "182-186"
+        },
+        {
+          "file": "app/customer.py",
+          "function": "usage",
+          "lines": "297-319"
+        },
+        {
+          "file": "app/db.py",
+          "function": "mysql_style_error",
+          "lines": "25-36"
+        }
+      ],
+      "controls": [
+        "APP",
+        "OBS"
+      ],
+      "kind": "vulnerability",
+      "status": "confirmed_static",
+      "conditions": "Depende de falha de entrada/consulta; ramo da pesquisa sem endurecimento. Sem executar a aplicação.",
+      "summary": "Em caminhos de erro da recarga e da pesquisa, detalhes internos de exceção são enviados a templates. A pesquisa dispõe de ramo de resposta genérica, mas não é obrigatória. Duas manifestações do mesmo princípio de tratamento de erros, sem contar como descoberta independente por mensagem.",
+      "impact": "Exposição de internals da aplicação e banco nos erros.",
+      "correction": "Mapear exceções a mensagens públicas genéricas, IDs de correlação e logs internos sanitizados.",
+      "regression_property": "Erros sintéticos não retornam stack trace nem diagnóstico interno; a falha permanece observável internamente.",
+      "root_cause_group": "FIN-CUSTOMER-ERRORS"
+    },
+    {
+      "id": "FIN-16",
+      "title": "Download de fatura sem autorização por titular",
+      "refs": [
+        {
+          "file": "app/customer.py",
+          "function": "bills",
+          "lines": "343-351"
+        },
+        {
+          "file": "app/customer.py",
+          "function": "download_bill",
+          "lines": "354-388"
+        },
+        {
+          "file": "app/billing.py",
+          "function": "draw_ben_bill_pdf",
+          "lines": "14-46"
+        },
+        {
+          "file": "app/templates/bills.html",
+          "function": "bills template",
+          "lines": "11-18"
+        }
+      ],
+      "controls": [
+        "AUTHZ-02",
+        "AUTHZ-06"
+      ],
+      "kind": "vulnerability",
+      "status": "confirmed_static",
+      "conditions": "Condição: ramo didático sem endurecimento; estado de implantação não foi consultado. Identidade/autoridade conforme o guard local.",
+      "summary": "A listagem de faturas é filtrada pelo titular, mas a operação separada de download normaliza e limita o diretório raiz sem exigir objeto do próprio titular no ramo não endurecido. Listagem de diretório e retorno de arquivo são manifestações desse controle ausente. A contenção de raiz existe, portanto não afirmar acesso arbitrário fora da raiz.",
+      "impact": "Confidencialidade de faturas/metadata de outro titular dentro do armazenamento permitido comprometida.",
+      "correction": "Resolver identificador de fatura em registro autorizado, validar titularidade e evitar listagens de diretório genéricas.",
+      "regression_property": "Dois titulares sintéticos não obtêm fatura ou listagem alheia, e arquivo legítimo continua disponível.",
+      "root_cause_group": "FIN-16"
+    },
+    {
+      "id": "FIN-17",
+      "title": "Renderização de filtro de pesquisa sem escape em um caminho",
+      "refs": [
+        {
+          "file": "app/customer.py",
+          "function": "usage",
+          "lines": "316-320"
+        },
+        {
+          "file": "app/templates/usage.html",
+          "function": "no results branch",
+          "lines": "33-36"
+        }
+      ],
+      "controls": [
+        "APP"
+      ],
+      "kind": "vulnerability",
+      "status": "confirmed_static",
+      "conditions": "Condição: ramo didático sem endurecimento; estado de implantação não foi consultado. Identidade/autoridade conforme o guard local.",
+      "summary": "O valor de pesquisa é enviado ao template sem a proteção condicional, e um ramo de apresentação marca-o como seguro; outros ramos observados usam autoescape normal.",
+      "impact": "Conteúdo controlado pela entrada pode ser tratado como marcação pelo navegador em vez de texto.",
+      "correction": "Escapar conforme o contexto em todos os ramos e evitar declaração de segurança de valores não confiáveis.",
+      "regression_property": "Entrada sintética com caracteres de marcação é mostrada como texto, sem elemento ativo no DOM.",
+      "root_cause_group": "FIN-USAGE-OUTPUT"
+    },
+    {
+      "id": "FIN-18",
+      "title": "Unidades financeiras persistidas em ponto flutuante binário",
+      "refs": [
+        {
+          "file": "app/customer.py",
+          "function": "recharge",
+          "lines": "182-205,217-222"
+        },
+        {
+          "file": "app/customer.py",
+          "function": "solar",
+          "lines": "241-268"
+        },
+        {
+          "file": "app/schema.sql",
+          "function": "meters/recharges/solar_exports",
+          "lines": "37-47,68-84"
+        }
+      ],
+      "controls": [
+        "FIN-03"
+      ],
+      "kind": "hardening",
+      "status": "confirmed_static",
+      "conditions": "Aplicação de treinamento, sem métricas de erro efetivo ou contrato contábil real.",
+      "summary": "O esquema usa REAL e os cálculos usam float; arredondamento parcial não estabelece representação exata da moeda.",
+      "impact": "Risco de perda de precisão em lançamentos e agregações.",
+      "correction": "Usar unidades menores inteiras ou Decimal com arredondamento definido pela política.",
+      "regression_property": "Somas e conversões de valores sintéticos preservam a unidade e efeito esperado em longas sequências.",
+      "root_cause_group": "FIN-18"
+    },
+    {
+      "id": "FIN-19",
+      "title": "Conciliação e deduplicação de crédito não evidenciadas",
+      "refs": [
+        {
+          "file": "app/customer.py",
+          "function": "recharge",
+          "lines": "217-222"
+        },
+        {
+          "file": "app/customer.py",
+          "function": "solar",
+          "lines": "262-268"
+        },
+        {
+          "file": "app/schema.sql",
+          "function": "recharges/solar_exports",
+          "lines": "68-84"
+        }
+      ],
+      "controls": [
+        "FIN-04",
+        "FIN-05",
+        "FIN-10"
+      ],
+      "kind": "hypothesis",
+      "status": "inconclusive",
+      "conditions": "Sem contrato completo de cobrança, fonte de evidência ou política de repetição; não afirmar duplicação ilícita.",
+      "summary": "As duas cadeias recebem relatação local, aplicam saldo e inserem histórico sob commit único; não se observa uma identidade durável de intenção ou unicidade por período nessas tabelas. A intenção é simulatória e algumas operações iguais podem ser legitimamente distintas.",
+      "impact": "Risco potencial de crédito repetido e reconciliação ambígua em integração real.",
+      "correction": "Definir identidade de intenção, efeito único quando devido e vínculo entre lançamento e prova de negócio.",
+      "regression_property": "Uma repetição do mesmo fato confiável não duplica efeito; intenções distintas legítimas continuam distintas.",
+      "root_cause_group": "FIN-19"
+    },
+    {
+      "id": "FIN-20",
+      "title": "Proteção de transporte do endpoint de dispositivo condicionada",
+      "refs": [
+        {
+          "file": "app/__init__.py",
+          "function": "_plaintext_hardening_redirect",
+          "lines": "111-119"
+        },
+        {
+          "file": "app/api.py",
+          "function": "telemetry",
+          "lines": "102-108,132-137"
+        }
+      ],
+      "controls": [
+        "IAM",
+        "SEC"
+      ],
+      "kind": "hardening",
+      "status": "inconclusive",
+      "conditions": "A política e topologia efetiva de ingress/TLS não foram verificadas. Código do ramo estático, alcance real desconhecido.",
+      "summary": "O aplicativo contém ramo que redireciona o transporte sem proteção somente sob indicador de endurecimento. O handler de telemetria usa credencial de dispositivo e não aplica, por si, uma garantia de canal protegido.",
+      "impact": "Risco de exposição de credencial e de dados em eventual canal sem segurança.",
+      "correction": "Exigir transporte autenticado e protegido na borda e validar política de TLS em implantação autorizada.",
+      "regression_property": "Operação com credenciais não percorre canal não protegido; validação deve incluir borda real.",
+      "root_cause_group": "FIN-20"
+    }
+  ],
+  "counts": {
+    "vulnerability_confirmed_static": 16,
+    "vulnerability_root_groups": 15,
+    "hardening_confirmed_static": 2,
+    "inconclusive": 2,
+    "tested_local": 0
+  },
+  "limits": [
+    "Estado dos indicadores de endurecimento não lido nem executado; as confirmações são propriedades de ramos da implementação e não falhas verificadas em implantação.",
+    "Sem teste de exploração, sem serviços públicos, sem credenciais. Contagem de causa não corresponde necessariamente a unidades de catálogo.",
+    "Dependências, fluxo de administrador e assistente, servidor/configuração, autenticação global e todas as interfaces são escopos de outras revisões. Não inferir domínio financeiro real a partir de simulação educacional."
+  ]
+}

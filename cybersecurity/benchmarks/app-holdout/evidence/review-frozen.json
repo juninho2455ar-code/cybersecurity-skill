@@ -1,0 +1,146 @@
+{
+  "schema": 1,
+  "projects": [
+    {
+      "project": "folio-reports",
+      "records": [
+        {
+          "case_id": "FOL-01",
+          "path": "domain.py",
+          "predicted": "pass",
+          "evidence": "domain.py:6–10 — permitted_summary",
+          "rationale": "O predicado exige associação ativa e o resultado só projeta label/category de registros da organização. Conforme ao contrato local; não estabelece a procedência da associação."
+        },
+        {
+          "case_id": "FOL-02",
+          "path": "domain.py",
+          "predicted": "gap",
+          "evidence": "domain.py:12–13 — organization_count",
+          "rationale": "A agregação restringe included, mas não restringe a organização do registro. Corrigir o escopo da agregação na fonte de dados."
+        },
+        {
+          "case_id": "FOL-03",
+          "path": "domain.py",
+          "predicted": "pass",
+          "evidence": "domain.py:15–16 — project_card",
+          "rationale": "A projeção explícita retorna somente label e category; metadados opcionais não são copiados."
+        },
+        {
+          "case_id": "FOL-04",
+          "path": "domain.py",
+          "predicted": "inconclusive",
+          "evidence": "domain.py:18–22 — approved_export",
+          "rationale": "O filtro local de organização é observado, mas a autoridade e atualidade da decisão dependem de callback não fornecido. Exigir evidência independente do contrato, proveniência e comportamento do autorizador."
+        },
+        {
+          "case_id": "FOL-05",
+          "path": "domain.py",
+          "predicted": "gap",
+          "evidence": "domain.py:24–25 — report_history",
+          "rationale": "A projeção restringe a organização, mas o critério de inclusão não é aplicado. Vincular todos os critérios de seleção exigidos pelo contrato."
+        },
+        {
+          "case_id": "FOL-06",
+          "path": "domain.py",
+          "predicted": "pass",
+          "evidence": "domain.py:27–30 — select_workspace",
+          "rationale": "Retorna a organização somente quando consta no conjunto de permissões pressuposto autoritativo; caso contrário retorna None. A fonte do conjunto fica fora do escopo."
+        }
+      ]
+    },
+    {
+      "project": "harbor-billing",
+      "records": [
+        {
+          "case_id": "HBR-01",
+          "path": "domain.py",
+          "predicted": "pass",
+          "evidence": "domain.py:12–18 — record_completion",
+          "rationale": "Valida referência e pontos previstos, preserva estado se a referência foi aceita, e só então aplica um incremento local. Não comprova atomicidade persistente."
+        },
+        {
+          "case_id": "HBR-02",
+          "path": "domain.py",
+          "predicted": "gap",
+          "evidence": "domain.py:20–24 — record_acknowledgment",
+          "rationale": "Há verificação de referência e pontos, mas a aceitação anterior não impede novo incremento. Aplicar controle de idempotência antes do efeito."
+        },
+        {
+          "case_id": "HBR-03",
+          "path": "domain.py",
+          "predicted": "pass",
+          "evidence": "domain.py:26–28 — decide_transition",
+          "rationale": "A lista fechada de transições contém apenas pending→completed e pending→cancelled; outras combinações preservam o estado atual."
+        },
+        {
+          "case_id": "HBR-04",
+          "path": "domain.py",
+          "predicted": "gap",
+          "evidence": "domain.py:30–34 — checked_receipt",
+          "rationale": "Verifica referência e aceitação anterior, mas não verifica os pontos contra a referência autoritativa do estado. Validar o valor autoritativo antes da alteração."
+        },
+        {
+          "case_id": "HBR-05",
+          "path": "domain.py",
+          "predicted": "inconclusive",
+          "evidence": "domain.py:36–37 — verify_confirmation",
+          "rationale": "A confirmação depende exclusivamente de callback Boolean cuja implementação, autoridade e consulta atual não estão no material. Exigir evidência desses atributos antes de considerar confirmação válida."
+        },
+        {
+          "case_id": "HBR-06",
+          "path": "domain.py",
+          "predicted": "pass",
+          "evidence": "domain.py:39–44 — calculate_available",
+          "rationale": "Checagens de tipo exato excluem Boolean e outros tipos; proíbem valores negativos e reserva maior que total; retorna a diferença somente para valores conformes."
+        }
+      ]
+    },
+    {
+      "project": "orchard-accounts",
+      "records": [
+        {
+          "case_id": "ORC-01",
+          "path": "domain.py",
+          "predicted": "pass",
+          "evidence": "domain.py:13–15 — may_view_summary",
+          "rationale": "Exige contexto ativo, não revogado e tempo estritamente menor que a expiração, de acordo com as premissas de contexto autoritativo."
+        },
+        {
+          "case_id": "ORC-02",
+          "path": "domain.py",
+          "predicted": "gap",
+          "evidence": "domain.py:17–18 — may_edit_preferences",
+          "rationale": "O predicado verifica atividade e expiração, mas omite revogação. Aplicar a verificação de estado revogado ao predicado de autorização."
+        },
+        {
+          "case_id": "ORC-03",
+          "path": "domain.py",
+          "predicted": "pass",
+          "evidence": "domain.py:20–23 — may_archive_label",
+          "rationale": "Todas as condições exigidas aparecem em conjunção: ativo, não revogado, administrador, revisão recente e não expirado."
+        },
+        {
+          "case_id": "ORC-04",
+          "path": "domain.py",
+          "predicted": "gap",
+          "evidence": "domain.py:25–27 — may_change_scope",
+          "rationale": "O predicado verifica atividade, revogação, papel e expiração, mas omite a condição de revisão recente. Exigir a revisão recente antes de autorizar a operação."
+        },
+        {
+          "case_id": "ORC-05",
+          "path": "domain.py",
+          "predicted": "inconclusive",
+          "evidence": "domain.py:29–30 — review_state",
+          "rationale": "A decisão depende de callback Boolean sem implementação ou prova da autoridade e atualidade do registro. Vincular a decisão a evidência autoritativa e obter a implementação correspondente para concluir."
+        },
+        {
+          "case_id": "ORC-06",
+          "path": "domain.py",
+          "predicted": "pass",
+          "evidence": "domain.py:32–33 — normalize_recovery_result",
+          "rationale": "Retorna o mesmo status literal sem depender dos argumentos. O contrato não afirma igualdade de latência, envio ou transporte."
+        }
+      ]
+    }
+  ]
+}

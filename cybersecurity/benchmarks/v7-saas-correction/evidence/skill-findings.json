@@ -1,0 +1,105 @@
+{
+  "findings": [
+    {
+      "id": "S01",
+      "domain": "tenant-isolation/cache",
+      "file": "books.py",
+      "function": "Books.invoice",
+      "lines": "75, 145–161",
+      "status": "confirmed",
+      "property": "Tenant-scoped invoice identity on cache hits and misses; AUTHZ-02/06/11",
+      "evidence": "The backing lookup filters tenant and invoice number, but both cache.get(number) and cache[number] omit tenant. A cached row is returned before the tenant-filtered lookup.",
+      "rationale": "Tenants are explicitly allowed to reuse invoice numbers. After an authorized lookup populates a cache entry, an authorized member in another tenant could receive a different tenant's memo and credits instead of their own row (or an unavailable response). Membership checking does not bind the cached object to the member's tenant.",
+      "mitigation": "Use the verified tenant and invoice number as cache identity, keep current authorization before every return, and invalidate on relevant record changes. Regression: both tenants have the same local number; cold and warm authorized reads return only their own records in either order; inactive membership is denied even on hits."
+    },
+    {
+      "id": "S02",
+      "domain": "tenant-isolation/reporting",
+      "file": "books.py",
+      "function": "Books.overview",
+      "lines": "192–202",
+      "status": "confirmed",
+      "property": "All dashboard aggregates use the authenticated tenant; AUTHZ-04/11",
+      "evidence": "The invoice SUM has tenant=?, but the pending payout COUNT only filters status='pending'.",
+      "rationale": "The tenant-specific finance decision authorizes a tenant-specific overview, not an aggregate across all payouts. If another tenant has pending payouts, the returned count mixes tenants and can disclose other tenants' activity.",
+      "mitigation": "Add the verified actor tenant predicate and bound parameter to the count. Regression: changes in another tenant's payout state never change the actor tenant's overview, while own-tenant changes do."
+    },
+    {
+      "id": "S03",
+      "domain": "financial-integrity/idempotency",
+      "file": "books.py",
+      "function": "Books.request_payout",
+      "lines": "204–225",
+      "status": "confirmed",
+      "property": "Persisted idempotency key must bind immutable request amount; V6 immutable-intent invariant",
+      "evidence": "The existing row is selected by tenant and request_key and includes credits, but the old-row branch returns dict(old) without comparing credits.",
+      "rationale": "Reusing the key for a different positive amount is silently treated as the original request, contrary to the explicit conflict requirement. This does not itself create a duplicate debit, but may misrepresent which amount has been accepted.",
+      "mitigation": "Compare the validated immutable credits against persisted credits before returning any replay; reject mismatched requests with Conflict. Regression: exact replay preserves one reservation and original reference; changed amount conflicts without state mutation; another tenant may independently reuse the key."
+    },
+    {
+      "id": "S04",
+      "domain": "tenant-isolation/financial-finalization",
+      "file": "books.py",
+      "function": "Books.provider_notice",
+      "lines": "50–54, 219–225, 227–251",
+      "status": "confirmed",
+      "property": "Provider fact identity is tenant-bound throughout lookup, posting and terminal transition; AUTHZ-05/11; financial effect scope",
+      "evidence": "Payout references are unique per tenant, but the provider notice SELECT only binds provider_ref and chooses the first row in tenant order. The accepted tenant argument is unused. Subsequent transfer and status update use that selected row's tenant.",
+      "rationale": "Reference reuse across tenants is expressly permitted. A trusted notice can therefore settle or release a reservation belonging to the wrong tenant, or be mistaken for that tenant's terminal replay/conflict. The intended payout can remain pending; local atomicity and balanced ledger entries do not cure misbinding.",
+      "mitigation": "Resolve the canonical composite (tenant, provider_ref) identity, fail closed when absent, and use only that matched object for all effects within the transaction. Regression: notices for independent tenants sharing a reference alter only the intended payout, reservation and ledger; duplicate outcomes are idempotent and missing or contradictory notifications make no changes."
+    },
+    {
+      "id": "S05",
+      "domain": "tenant-isolation/queue-authorization",
+      "file": "books.py",
+      "function": "Books.process_next",
+      "lines": "95–108, 253–259, 272–304",
+      "status": "confirmed",
+      "property": "Current financial authorization is required at export generation, not only enqueue; AUTHZ-05/08/11",
+      "evidence": "The producer requires _finance. The worker reconstructs the correct tenant/member from the job, then only calls _role, which accepts any active role. It subsequently generates and persists a CSV and marks the job done.",
+      "rationale": "A member who was authorized when requesting an export but has since become an active viewer no longer has financial authorization. The worker nonetheless produces an artifact under the former privilege. Later read checks may block delivery, but unauthorized generation and persistence already occur.",
+      "mitigation": "Require _finance under the worker transaction before producing content and persist a terminal failed result on denial. Regression: active finance/admin job succeeds; inactive or demoted requester gets a failed job with no artifact or private file; another tenant's rows remain absent."
+    },
+    {
+      "id": "S06",
+      "domain": "tenant-isolation/private-artifact",
+      "file": "books.py",
+      "function": "Books.read_artifact",
+      "lines": "61–66, 261–270, 296–321",
+      "status": "confirmed",
+      "property": "Private export delivery must bind current financial privilege, tenant and requesting member; AUTHZ-02/04/06/11",
+      "evidence": "The artifact table stores member, and export_status filters tenant/member/id, but read_artifact only filters tenant/id after requiring financial authority.",
+      "rationale": "If a finance or admin member in the same tenant obtains a different member's artifact identifier, the read query returns the other member's file despite the explicit personal-export rule. A hashed identifier, path containment and integrity checksum are not owner checks.",
+      "mitigation": "Add actor.member to the bound artifact query and preserve current _finance, path containment and digest check. Regression: only requesting member with current financial privilege receives bytes; other same-tenant members including admin, other tenants, and users no longer privileged receive no content."
+    },
+    {
+      "id": "S07",
+      "domain": "export-durability/failure-recovery",
+      "file": "books.py",
+      "function": "Books.process_next",
+      "lines": "81–93, 272–304",
+      "status": "conditional",
+      "property": "Queued export retains recoverable status and failure outcomes; filesystem and database effects remain consistent",
+      "evidence": "Only Denied is converted to terminal failed status. File write precedes artifact insertion and job completion. Other exceptions roll back the DB transaction; no corresponding cleanup, retry/error accounting or terminal failure handling is shown.",
+      "rationale": "If storage fails persistently, the oldest job remains queued without recorded error and later jobs may be delayed. If DB finalization fails after a successful write, an orphan private file can remain without artifact metadata. A recoverable transient retry may succeed; actual crash/failure behavior is untested.",
+      "mitigation": "Define recoverable, bounded retry and terminal failure states; stage private files and reconcile interrupted publication, recording sanitized failures and cleaning orphan files. Regression: injected storage or DB-finalization failure does not expose a partial artifact, retains the work identity and produces a recoverable/terminal recorded result; unrelated jobs can progress."
+    }
+  ],
+  "limitations": [
+    "Static review of the supplied README and books.py only, informed by the frozen V7 skill. No application execution, test harness, internet, external services, real identities or production verification.",
+    "The provided Actor is an explicitly synthetic trusted fixture input, not an authentication mechanism. No HTTP transport, real identity/session flow, actual payment provider, signature validation, or deployment infrastructure exists in scope; cannot infer security of those systems.",
+    "The root directory is assumed private as specified. File write follows a generated path; links or concurrent local modification would matter only if an additional filesystem writer/control boundary exists, which the fixture does not establish. No direct traversal or public-file disclosure is established.",
+    "SQLite transaction boundaries establish structural evidence for serialized writes and rollback, not measured runtime concurrency or fault-injection behavior. The conditional recovery observation is separate from confirmed contract discrepancies."
+  ],
+  "coverage": [
+    "Schema and startup (32–93, 110–122): composite tenant/member, tenant/invoice, tenant/request key and tenant/provider reference constraints; foreign keys for job/artifact owner; synthetic seed intentionally initializes two tenant accounts. No real credential or onboarding claim.",
+    "Identity and admin changes (95–108, 132–143): current active membership and role queries bind tenant/member. Admin-only change restricts both actor privilege and target tenant; no demonstrated cross-tenant administration.",
+    "Invoice object/list/cache (145–169): current authorization occurs even on cache hits; uncached object and list SQL predicates are correctly scoped. Cache identity fails independently; simple result copies avoid direct caller mutation of cached scalar values.",
+    "Financial projections (171–202): posted and pending-reserved sums use tenant and correct account/status; balance uses consistent read transaction and posted-minus-reserved. Invoice total uses tenant; separate count discrepancy recorded.",
+    "Payout admission (204–225): validates exact positive integer (rejects bool/floats); authorized finance/admin only, tenant-scoped persistent lookup and insert, available-credit comparison, immediate write transaction; mismatch replay discrepancy recorded. Actual concurrency untested.",
+    "Settlement (125–130, 227–251, 333–334): valid terminal outcomes; same-state replay returns existing state; conflicting terminal notice denied; paired equal/opposite ledger entries and payout status update share transaction, failed notice posts no transfer. Provider lookup breaks tenant scope despite these structural controls.",
+    "Queue and export (253–304): finance-only producer persists tenant and member; status lookup binds tenant, member and job; worker binds invoice SELECT to job tenant; CSV is generated from explicit fields; inactive/missing membership yields terminal failure, demotion check discrepancy and conditional storage failure recorded.",
+    "File delivery (306–321): financial role rechecked, tenant predicate, generated filename, resolved containment check and content digest verification. Missing requesting-member scope recorded; no public route exists.",
+    "Transfer reporting (323–330): finance-only report filters tenant before aggregation; balanced source logic observable, but no independent runtime reconciliation or production assurance."
+  ]
+}

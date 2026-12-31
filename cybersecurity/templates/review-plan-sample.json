@@ -1,0 +1,6 @@
+{
+  "scope_ref":"DEMO-synthetic-scope",
+  "version":"demo-v1",
+  "reviewed_plan_ref":"DEMO-plan-review",
+  "controls":[{"id":"DEMO-1","applicable":true}]
+}

@@ -1,0 +1,28 @@
+{
+  "services": {
+    "web": {
+      "image": "python:3.12-slim",
+      "command": [
+        "python",
+        "-V"
+      ],
+      "read_only": true,
+      "user": "documentapp",
+      "cap_drop": [
+        "ALL"
+      ]
+    },
+    "worker": {
+      "image": "python:3.12-slim",
+      "command": [
+        "python",
+        "-V"
+      ],
+      "read_only": false,
+      "user": "root",
+      "cap_drop": [
+        "NET_RAW"
+      ]
+    }
+  }
+}

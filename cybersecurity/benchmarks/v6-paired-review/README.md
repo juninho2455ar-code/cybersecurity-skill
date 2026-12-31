@@ -1,0 +1,2 @@
+# V6 — comparação prospectiva por fonte, chave separada
+Benchmarks históricos; não consultar respostas em futuras avaliações cegas. O corpus original público não é redistribuído. Manifestos, commits, hashes, resultados congelados, labels e métricas permitem reprodução por checkout autorizado. Use os critérios e código publicados apenas em ambiente controlado; não execute fontes intencionalmente vulneráveis. Os resultados não são auditoria integral ou certificação.
