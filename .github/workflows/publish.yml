@@ -11,7 +11,7 @@ jobs:
           ref: main
       - run: |
           unzip -o cybersecurity-skill.zip
-          rm -f cybersecurity-skill.zip .github/workflows/publish.yml
+          rm -f cybersecurity-skill.zip .github/workflows/publish.yml .github/workflows/ci.yml
           git config user.name juninho2455ar-code
           git config user.email juninho2455ar@gmail.com
           git add -A
